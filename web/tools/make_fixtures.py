@@ -230,7 +230,9 @@ def build():
             nxt = blocks[path[1]]
             end = a if key(a) in (key(nxt["a"]), key(nxt["b"])) else b
             snap = (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
-            length = dist_ft(snap, end) + sum(blocks[i]["length_ft"] for i in path[1:])
+            # Round-3 contract: the route stops where it reaches the exit block (blocks[-1] == exit_id),
+            # so length, counts and on_route cover first_leg + blocks[:-1] only.
+            length = dist_ft(snap, end) + sum(blocks[i]["length_ft"] for i in path[1:-1])
             routes[route_id] = {
                 "first_block": blk["block_id"],
                 "first_leg": [[round(snap[0], 6), round(snap[1], 6)], [round(end[0], 6), round(end[1], 6)]],
@@ -240,7 +242,7 @@ def build():
                 "exit_lonlat": [round(ramp["node"][0], 6), round(ramp["node"][1], 6)],
                 "length_ft": round(length, 0),
             }
-            for i in path:
+            for i in path[:-1]:
                 blocks[i]["on_route"] = 1
             addresses.append({
                 "id": f"a{len(addresses) + 1:05d}",
@@ -353,7 +355,8 @@ def extend(blocks, routes, addresses, poles, ramps, areas, meta):
     by_id = {b["block_id"]: b for b in blocks}
     weight = {"Extreme": 3, "High": 2, "Moderate": 1, "Community": 1}
     for r in routes.values():
-        rb = [by_id[i] for i in ([r["first_block"]] if r.get("first_block") else []) + r["blocks"]]
+        driven = r["blocks"][:-1] if r["blocks"] and r["blocks"][-1] == r.get("exit_id") else r["blocks"]
+        rb = [by_id[i] for i in ([r["first_block"]] if r.get("first_block") else []) + driven]
         trees = sum(round(b["tree_exp"] * b["length_ft"] / 100 * 0.35) for b in rb
                     if b["road_class"] != "motorway")
         npoles = sum(1 for p in poles

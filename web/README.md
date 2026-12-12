@@ -45,7 +45,15 @@ scripts and range requests there.
    checkboxes, and a click popup on any street with the per-factor values (trees, flood, poles)
    and percentiles. Top-right (i) opens data sources and dates from `meta.json`.
 4. **PDF**: `window.print()` with a print stylesheet: the map snapshot (house, exposure-colored roads,
-   route, gas/grocery/freeway points) plus short directions. Choose "Save as PDF" in the print dialog.
+   route, gas/grocery/freeway points) plus short directions, legend and safety footer, all on one
+   Letter page. Choose "Save as PDF" in the print dialog.
+
+**Route drawing** (`routes.json`, contract round 3): a short connector from the home marker to the
+snapped point, then `first_leg`, then the driven whole blocks `blocks[0 .. n-2]`; the last element of
+`blocks` is the exit block (the destination, not driven), and the exit is marked at `exit_lonlat`.
+Block counts on the cards count the driven blocks plus the partial first block. The route looks the
+same in every step: a dark casing (`#1f2933`) around a teal core (`#0e7c86`); only in the flood step
+the core is orange (`#e66101`) so it stands apart from the blue flood coloring.
 
 Wording follows `docs/ux-addendum.md`: exposure, "watch for", possible not certain. No road is
 ever drawn as closed or impassable.
