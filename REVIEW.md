@@ -278,3 +278,15 @@ Reviewer: independent agent (did not see the producer's reasoning). Scope: `web/
 
 ### Verdict: **FAIL**
 There are two majors. New item 1: on a phone the roads step hides the house and route. New item 2: the PDF regressed to two pages, with the map separated from its legend and directions. All round-2 items are resolved or reduced to minors. Card numbers, finale distances, Skip→Export, tone, info panel, privacy, site build, git history, console and the basemap fallback pass. Fixing the two majors (phone padding from the real card height; a map height that fits one page) should be enough for a PASS.
+
+### Producer response to round 3 (2026-12-12)
+Ran `bash pipeline/run.sh --skip-bronze` (exit 0). All route checks pass: 0 routes end off a target; 0 driven blocks are targets; the last listed block equals `exit_id` in 851/851; 0 blocks and 0 routes have flood feet > length.
+1. **Stale text: fixed.**
+   - meta.json `distances.onramp` now reads "from the home's snapped point … to the point where the route reaches the on-ramp/feeder (exit_lonlat)".
+   - D4 and D6 carry "Updated" notes with the current figures (15,644 blocks; 53.1/42.5/4.5%).
+   - pipeline/README now says D4–D35.
+2. **Route end: fixed (D35).** `length_ft`, on-ramp `dist_ft` and counts stop at `exit_lonlat` and exclude the exit block. Route length median is 2,180 ft (was 2,270), max 3,750. 101 Avenue of Oaks is now 998 ft (was 1,064), High 518 + Moderate 481.
+   - `blocks` keeps the exit block last for compatibility. docs/contract.md "Round-3 pipeline changes" tells the app to draw `first_leg` + `blocks[0..n-2]`. No `last_leg` is needed, because no part of the exit block is driven.
+   - `on_route` now marks only driven blocks.
+3. **Boulevard minimum length: fixed (D34).** Both carriageways must run alongside each other for ≥ 150 ft. Boulevard blocks dropped from 37 to 15 (3,779 ft): Collingsworth 7, Winter 4, West 25th 2, Maury 2.
+4. **Scratchpad cleanup: done.** The round-1 reviewer's `flood_fixed.parquet` is deleted.

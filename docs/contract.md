@@ -85,3 +85,15 @@ a divided roadway (two opposite one-way carriageways). Same rank as tertiary, di
 
 **`area_id`** is `cc-<CivicID>` / `sn-<POLYID>` where that id is unique and positive, else
 `cc-o<OBJECTID>` / `sn-o<OBJECTID>`. Always unique and non-null.
+
+### Round-3 pipeline changes (2026-12-12): where a route stops
+- A route stops at `exit_lonlat`: the point where it first reaches the exit block (the feeder or on-ramp).
+  `length_ft`, `addresses[].nearest.onramp.dist_ft` and all `counts` cover `first_leg` plus every block
+  in `blocks` **except the last one**.
+- `blocks` is unchanged for compatibility: its last element is still the exit block (`== exit_id`).
+  **To draw the driven route, draw `first_leg` + `blocks[0 .. n-2]`**, then mark the exit at `exit_lonlat`.
+  Optionally draw the exit block as the destination, but not as driven road. When `blocks` is empty
+  (the home is already on the feeder), `first_block == exit_id` and `first_leg` is 2 identical points.
+- No `last_leg` field: the route never drives any part of the exit block, so nothing needs trimming.
+- `roads.pmtiles` `on_route` = 1 only for driven blocks: the first block when its leg has length, plus
+  the whole blocks before the exit. The exit block is 0 unless another route drives it.

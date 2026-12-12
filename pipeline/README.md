@@ -35,7 +35,7 @@ named streets around the pilot).
 | gold | `gold.py` | `web/data/*` per `docs/contract.md`, `web/private/flood.pmtiles`, size check (< 100 MB each) |
 | check | `report.py` | self-check printout |
 
-Every choice and parameter is logged in `DECISIONS.md` (D4–D32).
+Every choice and parameter is logged in `DECISIONS.md` (D4–D35).
 
 ## Boulevard override list
 

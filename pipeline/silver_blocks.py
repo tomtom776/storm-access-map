@@ -28,7 +28,8 @@ FREEWAY_NAMES = {
 ROUTE_REFS = {"45": "I-45", "610": "I-610", "10": "I-10", "59": "I-69/US-59", "69": "I-69/US-59"}
 TARGET_HIGHWAYS = ("I-45", "I-610", "I-10", "I-69/US-59")
 BOULEVARDS_CSV = Path(__file__).resolve().parent / "config" / "boulevards.csv"
-BOULEVARD_DIST_FT = 82.0  # ~25 m between the two carriageways of a divided street
+BOULEVARD_DIST_FT = 82.0
+BOULEVARD_MIN_PAIRED_FT = 150.0  # min length of a carriageway that runs alongside its opposite pair  # ~25 m between the two carriageways of a divided street
 
 
 def _values(d: dict) -> str:
@@ -140,12 +141,22 @@ def run() -> None:
         AND s.class IN ('residential', 'unclassified', 'living_street', 'tertiary', 'secondary', 'primary')
     ) WHERE fwd <> bwd;
     CREATE TABLE boulevard_seg AS
-    SELECT DISTINCT a.id FROM ow a JOIN ow b
-      ON a.name = b.name AND a.id <> b.id
-     AND ST_DWithin(a.mid, b.geom_ft, {BOULEVARD_DIST_FT})
-     -- opposite travel directions: angle between direction vectors > 120 degrees
-     AND (a.dx * b.dx + a.dy * b.dy) < -0.5 * sqrt(a.dx*a.dx + a.dy*a.dy) * sqrt(b.dx*b.dx + b.dy*b.dy)
-    WHERE a.class IN ('residential', 'unclassified', 'living_street');
+    SELECT id FROM (
+      SELECT a.id,
+             -- paired length: how far the two carriageways run alongside each other (the shorter of
+             -- a-near-b and b-near-a, so a long cul-de-sac loop next to a stub does not count)
+             least(ST_Length(ST_Intersection(a.geom_ft, ST_Buffer(b.geom_ft, {BOULEVARD_DIST_FT}))),
+                   ST_Length(ST_Intersection(b.geom_ft, ST_Buffer(a.geom_ft, {BOULEVARD_DIST_FT})))) AS paired_ft
+      FROM ow a JOIN ow b
+        ON a.name = b.name AND a.id <> b.id
+       AND ST_DWithin(a.mid, b.geom_ft, {BOULEVARD_DIST_FT})
+       -- opposite travel directions: angle between direction vectors > 120 degrees
+       AND (a.dx * b.dx + a.dy * b.dy) < -0.5 * sqrt(a.dx*a.dx + a.dy*a.dy) * sqrt(b.dx*b.dx + b.dy*b.dy)
+      WHERE a.class IN ('residential', 'unclassified', 'living_street')
+    )
+    GROUP BY id
+    -- cul-de-sac bulbs and short entrance medians fall below the minimum
+    HAVING max(paired_ft) >= {BOULEVARD_MIN_PAIRED_FT};
     """)
 
     # --- 2c. explicit boulevard override list (pipeline/config/boulevards.csv: name, area_id, note).

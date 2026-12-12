@@ -204,9 +204,12 @@ def run(area: str) -> None:
              100 * homes.route_id.notna().mean())
 
     # route_blocks: seq 0 = the (partial) first block, seq 1.. = whole blocks
-    rb = pd.DataFrame([(rid, 0, r["first_block"], True) for rid, r in routes.items()] +
-                      [(rid, i + 1, bid, False) for rid, r in routes.items() for i, bid in enumerate(r["blocks"])],
-                      columns=["route_id", "seq", "block_id", "partial"])
+    # `driven`: the route stops at exit_lonlat, the point where it reaches the exit block, so the
+    # exit block itself is not driven; the first block is driven only along the first leg.
+    rb = pd.DataFrame([(rid, 0, r["first_block"], True, r["dir"] != "none") for rid, r in routes.items()] +
+                      [(rid, i + 1, bid, False, i + 1 < len(r["blocks"]))
+                       for rid, r in routes.items() for i, bid in enumerate(r["blocks"])],
+                      columns=["route_id", "seq", "block_id", "partial", "driven"])
     rt = pd.DataFrame([{k: v for k, v in r.items() if k != "blocks"} for r in routes.values()])
     con.register("rb_df", rb)
     con.register("rt_df", rt)
@@ -244,11 +247,11 @@ def run(area: str) -> None:
                   ELSE hw || ' on-ramp' || coalesce(' from ' || from_street, '') END AS exit_name,
              ST_X(entry_geom) AS lon, ST_Y(entry_geom) AS lat
       FROM exits""").df()
-    # length = first leg + whole blocks after it
+    # length = first leg + whole blocks after it, up to (not including) the exit block
     rlen = con.execute("""
       SELECT l.route_id, ST_Length(l.g) AS first_leg_ft,
              ST_Length(l.g) + coalesce((SELECT sum(b.length_ft) FROM route_blocks r JOIN bl b USING (block_id)
-                                       WHERE r.route_id = l.route_id AND NOT r.partial), 0) AS length_ft,
+                                       WHERE r.route_id = l.route_id AND NOT r.partial AND r.driven), 0) AS length_ft,
              ST_AsGeoJSON(ST_Transform(l.g, '{crs}', 'EPSG:4326', always_xy := true)) AS first_leg_geojson
       FROM legs l""".format(crs=CRS_FT)).df()
 
@@ -257,7 +260,7 @@ def run(area: str) -> None:
     CREATE TABLE t AS SELECT tree_id, height_m * 3.280839895 AS h_ft, {tr('geometry')} AS g FROM '{SILVER / "trees.parquet"}';
     CREATE TABLE p AS SELECT pole_id, {tr('geometry')} AS g FROM '{SILVER / "poles.parquet"}';
     CREATE TABLE fx AS SELECT zone, {tr('geometry')} AS g FROM '{SILVER / "flood_exclusive.parquet"}';
-    CREATE TABLE rest AS SELECT route_id, block_id FROM route_blocks WHERE NOT partial;
+    CREATE TABLE rest AS SELECT route_id, block_id FROM route_blocks WHERE NOT partial AND driven;
     CREATE TABLE r_trees AS
       SELECT route_id, count(DISTINCT tree_id) AS trees FROM (
         SELECT r.route_id, k.tree_id FROM rest r JOIN '{SILVER / "block_trees.parquet"}' k USING (block_id)

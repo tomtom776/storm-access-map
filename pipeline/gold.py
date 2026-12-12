@@ -67,7 +67,8 @@ def _run(area: str, tmp: Path) -> None:
     # ---------------- roads.pmtiles
     blocks = gpd.read_parquet(SILVER / "blocks_scored.parquet")
     rb = pd.read_parquet(SILVER / "route_blocks.parquet")
-    blocks["on_route"] = blocks.block_id.isin(set(rb.block_id)).astype(int)
+    # on_route: blocks actually driven (any part); the exit block is reached, not driven
+    blocks["on_route"] = blocks.block_id.isin(set(rb[rb.driven].block_id)).astype(int)
     cols = ["block_id", "name", "road_class", "subclass", "crit_rank", "crit_label", "length_ft",
             "tree_exp", "flood_exp", "pole_exp", "tree_pct", "flood_pct", "pole_pct", "total_pct",
             "total_level", "on_route", "highway", "is_target"]
@@ -185,7 +186,8 @@ def _run(area: str, tmp: Path) -> None:
             "flood_weights": {"Extreme": 3, "High": 2, "Moderate": 1, "Community": 1},
         },
         "distances": {"gas": "straight-line feet from the address", "grocery": "straight-line feet from the address",
-                      "onramp": "network feet along the route out (full length of each block on the route)"},
+                      "onramp": "network feet along the route out: from the home's snapped point on its street to the "
+                                "point where the route reaches the on-ramp/feeder (exit_lonlat)"},
         "note": "Layers come from different years (canopy imagery 2019, Overture 2026, MAAPNext current service).",
         "sources": [
             {"name": "Roads, addresses, buildings, places, poles", "provider": "Overture Maps Foundation",

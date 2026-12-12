@@ -104,6 +104,15 @@ def run(area: str) -> None:
     print("  [8] homes snapped to a block of a different street: %d of %d" % con.execute(
         f"SELECT sum((NOT same_street OR same_street IS NULL)::INT), count(*) FROM '{h}'").fetchone())
 
+    rbp = SILVER / "route_blocks.parquet"
+    print("  [R3] driven blocks that are freeway-entry targets (should be 0): %d" % con.execute(f"""
+        SELECT count(*) FROM '{rbp}' r JOIN '{SILVER / "blocks.parquet"}' b USING (block_id)
+        WHERE r.driven AND NOT r.partial AND b.is_target""").fetchone()[0])
+    print("  [R3] routes whose last listed block != exit_id: %d" % sum(
+        (r["blocks"][-1] if r["blocks"] else r["first_block"]) != r["exit_id"] for r in rj.values()))
+    print("  [R3] boulevard blocks by street: %s" % con.execute(
+        f"SELECT list(name || ' ' || n) FROM (SELECT name, count(*) n FROM '{s}' WHERE crit_label='Boulevard' GROUP BY 1 ORDER BY 2 DESC)").fetchone()[0])
+
     # Thomas's check by eye: criticality of named streets inside the pilot area
     con.execute(f"""CREATE TABLE pilot AS SELECT ST_Union_Agg(geometry::GEOMETRY) g FROM '{BRONZE / "coh_civic_clubs.parquet"}'
                     WHERE lower(CivicName) LIKE '%{area.lower()}%'""")
