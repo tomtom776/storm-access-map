@@ -119,3 +119,111 @@ Re-verified with Playwright on the real gold data in `web/data` (desktop 1280x80
 9. **Fixed.** The PDF map renders at 880x760 CSS px and pixel ratio 3 with larger labels, then restores the screen view. The punctuation now reads "…, and part of it is in a 100-year (high-risk) flood zone. If water is on the road, find another way." The subtitle shows the build date. D75.
 - **Route format:** the app draws `first_leg` from the home's snapped point, then `first_block`/`blocks`, and falls back to the old `blocks`-only format. Counts include `first_block`. 101 Avenue of Oaks now draws north from the house to the I-610 feeder. Fixtures were regenerated in the new format (one route per address). D76.
 - **Not changed:** the poles step still shows 0 on real data. That is the upstream OSM limit noted in the pipeline response, and the card wording is honest.
+
+## Round 3 — Milestone 1 (pipeline) re-review — 2026-12-12
+
+Reviewer: independent agent (did not see the producer's reasoning). Scope: `pipeline/`, `data/`, `web/data/`, `web/private/`, README/DECISIONS for the pipeline. The rest of `web/` is out of scope. Spec order: `docs/ux-addendum.md` > `docs/brief.md` (no design.md/ux-spec.md), contract `docs/contract.md` incl. "Additions" and "Round-1 pipeline changes".
+
+### What was checked
+- `bash pipeline/run.sh --skip-bronze`: exit 0, 48 s wall. Gold md5 before/after: only `web/data/meta.json` changed (`built_at`); `roads.pmtiles`, `buildings.pmtiles`, `web/private/flood.pmtiles`, all JSON/GeoJSON byte-identical. Ran 3 times in total (normal, override test, after removing the test row); the same held each time. Restored with `git checkout web/data`. The tree is as found (the pre-existing uncommitted `web/*` and `DECISIONS.md` edits are not mine).
+- Decoded `roads.pmtiles` at z16 (`tippecanoe-decode`): all 15,644 blocks present, the fields and types match the contract (plus `highway`, `is_target`), and gold equals silver within the 2-decimal rounding.
+- Independent recomputes in my own scripts (geopandas/shapely, not the pipeline's SQL): flood exposure for all 15,644 blocks from the bronze polygons with priority differencing; percentiles, total and level for all blocks; connectivity, one-way, target and length for all 851 routes; 3 routes recomputed by hand (length, trees from `trees.parquet` crowns, poles, flood_ft by zone); split points against Overture connectors; node degrees; area id uniqueness; PMTiles metadata; git history (objects, secrets, blob sizes).
+- Boulevard override test: added `Avenue of Oaks Street,cc-567,test`, ran, checked, removed it, re-ran, `git checkout web/data`.
+- Renders (matplotlib via `uv run --with`, the project is not changed): `/tmp/claude-0/s/261542117081/scratchpad/review_m1r3_crit.png` and `/tmp/claude-0/s/261542117081/scratchpad/review_m1r3_level.png`, each with 101 Avenue of Oaks and 511 Fairbanks (first_leg + blocks, home star, exit square) and all 851 homes.
+
+### Round-1 findings, re-verified
+1. **Flood overlap: RESOLVED.** Independent recompute: 0 blocks with zone feet > length (max ratio 1.00000002). flood_exp equals mine for all 15,644 blocks (max diff < 0.0001, 0 blocks > 0.01). Silver `block_flood_zone`: 0 over (max excess 2.6e-7 ft). Routes: 0 of 851 with flood_ft sum > length_ft. Ties: percentiles rank values rounded to 4 decimals. 0 tie groups get more than one pct for tree, flood or pole. All 5,023 blocks with flood_exp = 1 get flood_pct 43.72, and zero exposure always gets 0.
+2. **area_id: RESOLVED.** areas.geojson has 41 ids (41 unique, 0 null, 1 built = cc-567). all_areas.geojson has 557 ids (557 unique, 0 null); 470 + 88 = 558 bronze rows, and one civic club with a null geometry is dropped. addresses.json: 851 addresses, all `cc-567`, 0 null. `area_sql` aborts on null or duplicate ids.
+3. **Route from the home: RESOLVED.** 851 routes for 851 homes, all checked:
+   - `first_leg[0]` is the home's projection onto `first_block` (all within 1 ft), and `first_block` equals the silver snap block.
+   - The leg ends at a block end whose direction is allowed (0 one-way violations).
+   - The chain is connected: the leg end equals the start node of `blocks[0]`, and consecutive blocks share nodes. 0 broken chains, 0 one-way violations, 0 repeated blocks, the first block is never reused, and no mainline lanes are driven.
+   - The last block is a target in every route, and no target appears earlier in a route. `exit_id` is the last block, and `exit_lonlat` is the entry end of that block.
+   - `length_ft` equals the first leg plus the whole blocks (0 mismatches > 1 ft). The on-ramp `dist_ft` equals `length_ft`.
+   - First leg: median 470 ft, max 1,296 ft, 23.5% of total length. One home (718 North Loop East) sits on the I-610 feeder and gets a zero-length route with 2 identical points, as the contract says.
+   - Exits: 559 on North Loop East Frontage Rd (I-610), 292 on North Freeway Frontage Rd (I-45).
+   - Hand recomputes:
+
+     | address | route | length_ft | trees | poles | flood_ft | mine | path |
+     |---|---|---|---|---|---|---|---|
+     | 101 Avenue of Oaks | r387eaa0462 | 1,064 | 1 | 0 | High 583 / Moderate 481 | identical | 90 ft first leg west to Fulton, 6 Fulton blocks north, 65 ft feeder block |
+     | 511 Fairbanks | re8be6b837a | 2,350 | 23 | 0 | Moderate 2,024 / Community 325 | identical | 947 ft east to Irvington, north to the I-610 feeder |
+     | 205 Graceland | r8a5543b0ad | 2,245 | 3 | 0 | High 583 / Moderate 1,662 | 2,244 ft and Moderate 1,661 (rounding) | |
+
+     The render shows both drawn routes starting at the house and heading the right way: 101 Avenue of Oaks goes west then north, which fixes the round-1 "900 ft east" problem.
+4. **Boulevards / check by eye: MECHANISM WORKS; result still open for Thomas.**
+   - The divided-roadway rule (D29) gives 37 blocks / 1.1 mi in the bbox, none within 1,500 ft of the club.
+   - Overture confirms that Avenue of Oaks Street (5 segments) and Lindale Street (9 segments) are two-way single centerlines with no width data. The rule cannot catch them, and that is not a producer bug.
+   - Override test: one CSV row moved 4 blocks (2,715 ft, all the Avenue of Oaks blocks that touch cc-567) to rank 2 "Boulevard", in silver and in decoded `roads.pmtiles`. The log reads `boulevards.csv: 1 rows -> 4 blocks`. Routes, scores and every other gold file are unchanged, so criticality does not feed routing.
+   - After removing the row, gold is byte-identical to HEAD except `built_at`.
+   - The mechanism is documented in README.md, pipeline/README.md and D33.
+   - By eye now (blocks touching the club polygon): every side street, including Avenue of Oaks, is 1; English St is 2 (tertiary); Fulton St and Irvington Blvd are 3; the I-610 and I-45 frontage roads are 5. Side streets < main roads < freeway access holds, but boulevards do not rise until Thomas fills the CSV.
+   - Notes for Thomas: Lindale Street is not in Lindale Park's polygon (it is in North Lindale `cc-639` / `sn-51`), so its row needs `cc-639`. The Avenue of Oaks blocks outside cc-567 (1,126 ft and 486 ft) stay rank 1 unless a row for that area is added.
+5. **City-wide percentiles: unchanged, accepted** (bbox extent stated in meta.json `scoring_extent`).
+6. **Split points: RESOLVED.**
+   - Block end to connector offset: max 0.0016 ft, 0 blocks > 3 ft. 382 block ends have their connector outside the bronze connector file (segments crossing the bbox edge), so they were not measured.
+   - All 4,330 interior split nodes are shared with another drivable segment.
+   - 274 of 11,008 block-boundary nodes (2.5%) are degree-2 pass-throughs (Overture segment ends, 180 with the same name on both sides), not intersections. This is acceptable.
+7. **Short blocks: RESOLVED.** 1,638 of 15,644 (10.5%, was 27%) are < 50 ft. Most are service (734) and secondary (376), at divided-road intersections. Only 92 touch a degree-2 node.
+8. **Snapping: RESOLVED.** 4 of 851 (0.5%) are flagged as a different street. 3 of those are only spelling ("GRACELAND" vs Graceland Street, "MCEWEN" vs Mc Ewen Street). One (718 North Loop East) snaps to the I-610 frontage, which is correct. Snap distance median 83 ft, max 136 ft.
+9. **Temp leftovers / metadata paths: RESOLVED.**
+   - No `/tmp/gold_*` or other temp folder after 3 runs.
+   - The only flood polygon files in the repo are `data/bronze/flood_maapnext.parquet` (+ mosaic), `data/silver/flood_exclusive.parquet` (new, gitignored under `data/`, local) and `web/private/flood.pmtiles` (gitignored).
+   - PMTiles metadata has no `/home`, `/tmp` or `gold_` strings in any of the 3 files. `generator_options` uses relative names.
+   - Reruns are byte-identical.
+   - One leftover is not the producer's: `/tmp/claude-0/s/261542117081/scratchpad/flood_fixed.parquet` is the round-1 reviewer's recompute (`q5.py`/`q6.py`) and holds flood polygons outside `web/private`. Delete it.
+10. **README + deps: RESOLVED.**
+    - README.md and pipeline/README.md are present and accurate: one command, `--skip-bronze`/`--refresh`/`--mapillary`, tippecanoe v2.82 built from source, D1 extensions, the flood privacy rule, the boulevard CSV.
+    - `networkx` and `pillow` are gone, every declared dependency is used, and `uv lock --check` passes.
+    - meta.json dates are ISO and plausible: Overture 2026-11-18, canopy 2019-11-06, MAAPNext pulled 2026-12-12, COH 2025-06-04 / 2025-05-28, `built_at` ISO with offset. OSM and Mapillary are null, with explaining notes.
+
+### Core re-check
+- total_pct = 0.45·tree + 0.45·flood + 0.10·pole: max error 0.
+- Percentiles (share strictly lower ÷ (n−1), on 4-decimal values): max error 1.4e-14 on all three.
+- Levels <40 / 40–70 / ≥70: 0 mismatches; 53.1% low, 42.5% moderate, 4.5% high.
+- crit_rank by class is correct:
+
+  | crit_rank | label | blocks |
+  |---|---|---|
+  | 1 | Residential (residential/service/unclassified/unknown) | 11,123 |
+  | 2 | Tertiary | 953 |
+  | 2 | Boulevard | 37 |
+  | 3 | Secondary | 2,689 |
+  | 4 | Primary | 2 |
+  | 5 | Freeway access (motorway 290 + 550 frontage blocks of secondary/tertiary/unclassified) | 840 |
+
+- Routing cost is length/speed by class only. It reads `blocks.parquet`, not the scores, and the override test showed crit changes do not move routes. No gold file contains "closed" or "impassable".
+- MAAPNext is one smoothed GeoParquet. It feeds analysis (through a priority-differenced copy, `flood_exclusive.parquet`, which is the same polygons made disjoint) and display (`flood.pmtiles` is built straight from it).
+- Git history: no `web/private`, flood or `data/` object. No token, key or secret pattern outside vendored JS; the Mapillary token comes only from the environment. The largest blob ever is 9.2 MB, and the largest current file is `buildings.pmtiles` at 9.2 MB (`web/data` is 17 MB).
+- Contract fields and types:
+  - roads: 18 fields, ints and floats as specified.
+  - routes: `first_block`, `first_leg`, `blocks`, `exit`, `exit_id`, `exit_lonlat`, `length_ft` (int), and `counts` {trees, poles, flood_ft with 4 zones, flood_worst}.
+  - addresses: `nearest` has gas, grocery and onramp for all 851.
+  - areas: `area_id`, `name`, `kind`, `bbox`, `built` (bool).
+  - poles: `pole_id`, `source`, `corner`.
+  - places: `place_id`, `name`, `kind`, `address` (80 gas, 58 grocery).
+  - onramps: `exit_id`, `name`, `highway` (5 points).
+
+### Renders
+- `review_m1r3_crit.png`: inside the dashed club outline every E-W street, Avenue of Oaks included, is gray (1). English St is light purple (2). Fulton (west edge) and Irvington (east edge) are mid purple (3). I-610 along the north edge and I-45 to the west are dark (5). The cyan route leaves 101 Avenue of Oaks, goes a few feet west to Fulton, then north to the 610 feeder. The magenta route runs east along Fairbanks from the house to Irvington, then north to the feeder. Neither route draws road behind the house. The ordering reads side streets < tertiary < main roads < freeway, with no boulevard tier.
+- `review_m1r3_level.png`: the club's E-W streets are almost all moderate. Fulton and the freeway lanes are low, Irvington is moderate, and a few high blocks lie west of Fulton and outside the club. This is plausible.
+
+### New findings
+1. **minor: stale numbers and text after the revision.**
+   - meta.json `distances.onramp` says "full length of each block on the route", but the route now starts at the home's snapped point. The app shows this string (D67).
+   - DECISIONS D4 still says "All 20,678 drivable blocks" (now 15,644), and D6 says "56% low / 39% moderate / 5% high" (now 53/42.5/4.5).
+   - pipeline/README.md says "D4–D32" (D33 exists).
+2. **minor: the route and on-ramp distance include the whole target feeder block past `exit_lonlat`.** `exit_lonlat` is the entry end of the target block, but `length_ft` (= on-ramp `dist_ft`) and the counts include that block's full length: median 99 ft, max 128 ft, 4.2% of total route length. This is small. Either trim at the entry point or document it.
+3. **minor: the divided-roadway rule has no minimum length**, so it also labels cul-de-sac bulbs and entrance medians as "Boulevard". Examples: Strawberry Pines Court 4 blocks / 197 ft (21–80 ft pieces), Norview Drive pieces of 9–10 ft, Linder St 2 × 41 ft. None are near Lindale Park, so the check by eye is unaffected. Consider a minimum paired length (e.g. ≥ 300 ft) before calling a street a boulevard.
+4. **minor (housekeeping, not a producer bug):** the round-1 reviewer's `flood_fixed.parquet` in the session scratchpad holds MAAPNext polygons outside `web/private`. Delete it. My own temporary flood pickle was deleted.
+
+### Still differs from spec (and whether acceptable)
+- Boulevards (Avenue of Oaks; Lindale St is in North Lindale) are still rank 1. This is an **open item for Thomas**: the override CSV works and is documented, and the automatic rule cannot see them in Overture. Acceptable for M1.
+- Pole factor effectively zero (481 Overture poles, none within reach of any route; Overpass blocked). Environment limit, acceptable.
+- Percentiles within the bbox, not City-wide. Stated in meta.json, acceptable for M1.
+- All exits are feeders, none are ramps. Allowed by "on-ramp or feeder".
+- Homes include all Overture addresses (no residential filter). Acceptable for M1.
+- `on_route` = 1 for the whole `first_block` although only the first leg is driven. Cosmetic, acceptable (the app draws `first_leg`).
+
+### Verdict: **PASS**
+No blockers or majors. All four round-1 majors are resolved (items 1–3 fixed and verified with fresh numbers; item 4's mechanism works and the by-eye boulevard tier is an open item for Thomas to fill in `pipeline/config/boulevards.csv`). The four new findings are minor.
