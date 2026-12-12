@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -19,9 +20,13 @@ ZONES = ["Extreme", "High", "Moderate", "Community"]
 
 
 def _tippecanoe(src: Path, out: Path, layer: str, minz: int, maxz: int, extra=()) -> None:
-    cmd = ["tippecanoe", "-o", str(out), "-l", layer, "-Z", str(minz), "-z", str(maxz), "--force",
-           "--no-feature-limit", "--no-tile-size-limit", "-r1", "--quiet", *extra, str(src)]
-    subprocess.run(cmd, check=True)
+    # Run in the temp dir with relative file names so the PMTiles metadata (which records the
+    # command line) holds no local paths and is identical between runs on identical data.
+    cmd = ["tippecanoe", "-o", out.name, "-n", out.stem, "-N", f"storm-access-map {layer}", "-l", layer,
+           "-Z", str(minz), "-z", str(maxz), "--force", "--no-feature-limit", "--no-tile-size-limit", "-r1",
+           "--quiet", *extra, src.name]
+    subprocess.run(cmd, check=True, cwd=src.parent)
+    shutil.move(str(src.parent / out.name), out)
     log.info("  %s: %.1f MB", out.relative_to(ROOT), out.stat().st_size / 1e6)
 
 
@@ -52,7 +57,11 @@ def _label(number, street) -> str:
 def run(area: str) -> None:
     WEB_DATA.mkdir(parents=True, exist_ok=True)
     WEB_PRIVATE.mkdir(parents=True, exist_ok=True)
-    tmp = Path(tempfile.mkdtemp(prefix="gold_"))
+    with tempfile.TemporaryDirectory(prefix="gold_") as td:  # holds flood polygons: always removed
+        _run(area, Path(td))
+
+
+def _run(area: str, tmp: Path) -> None:
     con = connect()
 
     # ---------------- roads.pmtiles
@@ -67,12 +76,13 @@ def run(area: str) -> None:
     r["is_target"] = r["is_target"].astype(int)
     for c in ["length_ft", "tree_exp", "flood_exp", "pole_exp", "tree_pct", "flood_pct", "pole_pct", "total_pct"]:
         r[c] = r[c].astype(float).round(2)
+    r = r.sort_values("block_id")
     _geojsonseq(r, tmp / "blocks.geojsons")
     _tippecanoe(tmp / "blocks.geojsons", WEB_DATA / "roads.pmtiles", "blocks", 10, 16)
 
     # ---------------- buildings.pmtiles
     bld = gpd.read_parquet(BRONZE / "overture_buildings.parquet", columns=["id", "height", "geometry"])
-    bld = bld.rename(columns={"id": "building_id"})
+    bld = bld.rename(columns={"id": "building_id"}).sort_values("building_id")
     bld["height"] = bld["height"].round(1)
     _geojsonseq(bld, tmp / "buildings.geojsons")
     _tippecanoe(tmp / "buildings.geojsons", WEB_DATA / "buildings.pmtiles", "buildings", 13, 16,
@@ -84,32 +94,22 @@ def run(area: str) -> None:
     _tippecanoe(tmp / "flood.geojsons", WEB_PRIVATE / "flood.pmtiles", "flood", 10, 16,
                 ["--simplification=2", "--detect-shared-borders"])
 
-    # ---------------- routes.json (with per-route counts along the route)
+    # ---------------- routes.json (one route per home start point; counts along the route)
     routes = pd.read_parquet(SILVER / "routes.parquet")
-    con.execute(f"""
-    CREATE TABLE rb AS SELECT * FROM '{SILVER / "route_blocks.parquet"}';
-    CREATE TABLE cnt_t AS SELECT rb.route_id, count(DISTINCT t.tree_id) AS trees
-      FROM rb JOIN '{SILVER / "block_trees.parquet"}' t USING (block_id) GROUP BY 1;
-    CREATE TABLE cnt_p AS SELECT rb.route_id, count(DISTINCT p.pole_id) AS poles
-      FROM rb JOIN '{SILVER / "block_poles.parquet"}' p USING (block_id) GROUP BY 1;
-    CREATE TABLE cnt_f AS SELECT rb.route_id, f.zone, sum(f.feet) AS feet
-      FROM rb JOIN '{SILVER / "block_flood_zone.parquet"}' f USING (block_id) GROUP BY 1, 2;
-    """)
-    trees = dict(con.execute("SELECT * FROM cnt_t").fetchall())
-    poles = dict(con.execute("SELECT * FROM cnt_p").fetchall())
-    ff: dict = {}
-    for rid, z, feet in con.execute("SELECT * FROM cnt_f").fetchall():
-        ff.setdefault(rid, {})[z] = feet
+    rest = rb[~rb.partial].sort_values(["route_id", "seq"]).groupby("route_id").block_id.apply(list).to_dict()
     out_routes = {}
-    for x in routes.itertuples():
-        seq = rb[rb.route_id == x.route_id].sort_values("seq").block_id.tolist()
-        fz = {z: round(ff.get(x.route_id, {}).get(z, 0.0)) for z in ZONES}
+    for x in routes.sort_values("route_id").itertuples():
+        leg = json.loads(x.first_leg_geojson)["coordinates"]
+        fz = json.loads(x.flood_ft)
+        fz = {z: round(fz.get(z, 0.0)) for z in ZONES}
         worst = next((z for z in ZONES if fz[z] > 0), None)
         out_routes[x.route_id] = {
-            "blocks": seq, "exit": x.exit_name, "exit_id": x.exit_block,
+            "first_block": x.first_block,
+            "first_leg": [[round(c[0], 6), round(c[1], 6)] for c in leg],
+            "blocks": rest.get(x.route_id, []),
+            "exit": x.exit_name, "exit_id": x.exit_block,
             "exit_lonlat": [round(x.lon, 6), round(x.lat, 6)], "length_ft": round(x.length_ft),
-            "counts": {"trees": int(trees.get(x.route_id, 0)), "poles": int(poles.get(x.route_id, 0)),
-                       "flood_ft": fz, "flood_worst": worst},
+            "counts": {"trees": int(x.trees), "poles": int(x.poles), "flood_ft": fz, "flood_worst": worst},
         }
     write_json(WEB_DATA / "routes.json", {"routes": out_routes})
 
@@ -165,11 +165,10 @@ def run(area: str) -> None:
     osm_meta = BRONZE / "osm_poles.meta.json"
     osm_date = json.loads(osm_meta.read_text()).get("timestamp_osm_base") if osm_meta.exists() else None
     mapillary = (BRONZE / "mapillary_poles.parquet").exists()
-    civic_upd = None
-    try:
-        civic_upd = con.execute(f"SELECT max(Updated) FROM '{BRONZE / 'coh_civic_clubs.parquet'}'").fetchone()[0]
-    except Exception:  # noqa: BLE001
-        pass
+    coh = json.loads((BRONZE / "coh_layers.json").read_text()) if (BRONZE / "coh_layers.json").exists() else {}
+    cc_date = (coh.get("civic_clubs") or {}).get("last_edit_date")
+    sn_date = (coh.get("super_neighborhoods") or {}).get("last_edit_date")
+    canopy_years = sorted({d[:4] for d in canopy["acq_dates"]})
     nb = len(blocks)
     meta = {
         "built_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
@@ -190,25 +189,29 @@ def run(area: str) -> None:
         "note": "Layers come from different years (canopy imagery 2019, Overture 2026, MAAPNext current service).",
         "sources": [
             {"name": "Roads, addresses, buildings, places, poles", "provider": "Overture Maps Foundation",
-             "url": "https://overturemaps.org", "date": f"release {OVERTURE_RELEASE}",
+             "url": "https://overturemaps.org", "date": OVERTURE_RELEASE[:10],
              "license": "ODbL (transportation, infrastructure), CDLA-Permissive-2.0 / various (others)",
-             "note": "transportation segments/connectors, addresses, buildings, places, base/infrastructure poles"},
+             "note": f"release {OVERTURE_RELEASE}: transportation segments/connectors, addresses, buildings, places, base/infrastructure poles"},
             {"name": "Tree canopy height", "provider": "Meta & World Resources Institute (CHM v2, global)",
-             "url": canopy["source"], "date": f"imagery {', '.join(canopy['acq_dates'])}",
-             "license": "CC BY 4.0", "note": f"1 m canopy height; tiles {', '.join(canopy['tiles'])}"},
+             "url": canopy["source"], "date": canopy["acq_dates"][0] if canopy["acq_dates"] else None,
+             "license": "CC BY 4.0",
+             "note": f"1 m canopy height; imagery year {', '.join(canopy_years)} (acquired {', '.join(canopy['acq_dates'])}); "
+                     f"tiles {', '.join(canopy['tiles'])}"},
             {"name": "Flood hazard zones", "provider": "Harris County Flood Control District (MAAPNext)",
-             "url": flood["service"], "date": f"pulled {flood['pulled_at'][:10]}", "license": "terms pending (HCFCD)",
+             "url": flood["service"], "date": flood["pulled_at"][:10], "license": "terms pending (HCFCD)",
              "note": "Polygons are not published; only derived per-block / per-route numbers are public."},
             {"name": "Power poles", "provider": "OpenStreetMap contributors (via Overpass)",
-             "url": "https://overpass-api.de", "date": osm_date or "not available at build time",
-             "license": "ODbL", "note": "used" if osm_date else "Overpass unreachable at build; OSM poles came via Overture"},
+             "url": "https://overpass-api.de", "date": osm_date[:10] if osm_date else None,
+             "license": "ODbL", "note": "used" if osm_date else "Overpass unreachable at build (date null); OSM poles came via Overture"},
             {"name": "Utility poles (street-level imagery)", "provider": "Mapillary",
-             "url": "https://www.mapillary.com", "date": "per feature first_seen/last_seen" if mapillary else "not yet pulled",
-             "license": "CC BY-SA 4.0", "note": "used" if mapillary else "optional; needs MAPILLARY_TOKEN"},
+             "url": "https://www.mapillary.com", "date": None,
+             "license": "CC BY-SA 4.0",
+             "note": "used; dates per feature (first_seen/last_seen)" if mapillary else "not pulled yet (optional; needs MAPILLARY_TOKEN)"},
             {"name": "Civic clubs and super neighborhoods", "provider": "City of Houston",
              "url": "https://services.arcgis.com/NummVBqZSIJKUeVR/arcgis/rest/services",
-             "date": f"civic clubs updated {civic_upd}" if civic_upd else "pulled at build",
-             "license": "City of Houston open data", "note": "COH_Civic_Clubs_view/5 and COH_Super_Neighborhoods_view"},
+             "date": cc_date, "license": "City of Houston open data",
+             "note": f"COH_Civic_Clubs_view/5 last edited {cc_date}; COH_Super_Neighborhoods_view last edited {sn_date} "
+                     f"(ArcGIS editingInfo.lastEditDate)"},
         ],
     }
     write_json(WEB_DATA / "meta.json", meta, indent=2)

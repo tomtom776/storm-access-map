@@ -25,6 +25,7 @@ FREEWAY_NAMES = {
 }
 ROUTE_REFS = {"45": "I-45", "610": "I-610", "10": "I-10", "59": "I-69/US-59", "69": "I-69/US-59"}
 TARGET_HIGHWAYS = ("I-45", "I-610", "I-10", "I-69/US-59")
+BOULEVARD_DIST_FT = 82.0  # ~25 m between the two carriageways of a divided street
 
 
 def _values(d: dict) -> str:
@@ -54,21 +55,35 @@ def run() -> None:
     """)
     con.execute("DELETE FROM seg WHERE dead")
 
-    # --- 2. split each segment at every connector -> blocks
+    # --- 2. split each segment at real intersections -> blocks
+    # Split points: the segment's two end connectors, plus any interior connector that another
+    # drivable segment also uses (a crossing / T-junction). Connectors used only by this segment
+    # (shape points, former OSM way splits, crossings with footways) do not split.
     con.execute(f"""
+    CREATE TABLE conn_use AS
+      SELECT c.connector_id, count(DISTINCT id) AS n_seg
+      FROM (SELECT id, unnest(connectors) AS c FROM seg) GROUP BY 1;
     CREATE TABLE parts AS
     WITH c AS (
-      SELECT id, unnest(connectors) AS c, generate_subscripts(connectors, 1) AS k FROM seg
+      SELECT id, unnest(connectors) AS c, generate_subscripts(connectors, 1) AS k, len(connectors) AS nk FROM seg
+    ), keep AS (
+      SELECT c.id, c.k, c.c.connector_id AS node, c.c.at AS pos
+      FROM c JOIN conn_use u ON u.connector_id = c.c.connector_id
+      WHERE c.k = 1 OR c.k = c.nk OR u.n_seg >= 2
     ), p AS (
-      SELECT id, k, c.connector_id AS from_node, c.at AS at0,
-             lead(c.connector_id) OVER w AS to_node, lead(c.at) OVER w AS at1
-      FROM c WINDOW w AS (PARTITION BY id ORDER BY c.at, k)
+      SELECT id, k, node AS from_node, pos AS at0,
+             lead(node) OVER w AS to_node, lead(pos) OVER w AS at1
+      FROM keep WINDOW w AS (PARTITION BY id ORDER BY pos, k)
     )
     SELECT id AS segment_id, row_number() OVER (PARTITION BY id ORDER BY at0) - 1 AS part,
            from_node, to_node, at0, at1
     FROM p WHERE to_node IS NOT NULL AND at1 > at0
     """)
+    # Overture's `at` is a fraction of true length, so cut on the projected (feet) geometry,
+    # not on lon/lat, then project the piece back to WGS84.
     con.execute(f"""
+    ALTER TABLE seg ADD COLUMN geom_ft GEOMETRY;
+    UPDATE seg SET geom_ft = ST_Transform(geometry, 'EPSG:4326', '{CRS_FT}', always_xy := true);
     CREATE TABLE blocks0 AS
     SELECT p.segment_id || ':' || p.part AS block_id, p.segment_id, p.part, p.from_node, p.to_node,
            p.at0, p.at1, coalesce(s.name, '') AS name, s.class AS road_class,
@@ -82,15 +97,52 @@ def run() -> None:
                  AND (a."when".mode IS NULL OR list_has_any(a."when".mode, ['motor_vehicle','vehicle','car']))
                  AND (a.between IS NULL OR (a.between[1] <= (p.at0+p.at1)/2 AND (p.at0+p.at1)/2 <= a.between[2]))
                  FOR a IN s.access_restrictions]), false) AS bwd_ok,
-           ST_LineSubstring(s.geometry, p.at0, p.at1) AS geometry
+           ST_LineSubstring(s.geom_ft, p.at0, p.at1) AS geom_ft
     FROM parts p JOIN seg s ON s.id = p.segment_id
     """)
     con.execute(f"""
-    ALTER TABLE blocks0 ADD COLUMN geom_ft GEOMETRY;
-    UPDATE blocks0 SET geom_ft = ST_Transform(geometry, 'EPSG:4326', '{CRS_FT}', always_xy := true);
+    ALTER TABLE blocks0 ADD COLUMN geometry GEOMETRY;
+    UPDATE blocks0 SET geometry = ST_Transform(geom_ft, '{CRS_FT}', 'EPSG:4326', always_xy := true);
     ALTER TABLE blocks0 ADD COLUMN length_ft DOUBLE;
     UPDATE blocks0 SET length_ft = ST_Length(geom_ft);
-    DELETE FROM blocks0 WHERE length_ft < 0.5;
+    DELETE FROM blocks0 WHERE length_ft < 0.01;
+    """)
+    # split-point check: block ends vs their connectors (feet)
+    off = con.execute(f"""
+      WITH c AS (SELECT id, ST_Transform(geometry, 'EPSG:4326', '{CRS_FT}', always_xy := true) AS g
+                 FROM '{BRONZE / "overture_connectors.parquet"}')
+      SELECT max(greatest(ST_Distance(ST_StartPoint(b.geom_ft), c0.g), ST_Distance(ST_EndPoint(b.geom_ft), c1.g))),
+             quantile_cont(greatest(ST_Distance(ST_StartPoint(b.geom_ft), c0.g), ST_Distance(ST_EndPoint(b.geom_ft), c1.g)), 0.99)
+      FROM blocks0 b JOIN c c0 ON c0.id = b.from_node JOIN c c1 ON c1.id = b.to_node""").fetchone()
+    log.info("  split check: block end to connector offset max %.3f ft, p99 %.3f ft", *off)
+
+    # --- 2b. boulevard rule: a residential/unclassified street drawn as a divided roadway
+    # (two one-way carriageways with the same name, opposite travel directions, parallel within
+    # BOULEVARD_DIST_FT). Applied per segment, inherited by its blocks.
+    con.execute(f"""
+    CREATE TABLE ow AS
+    SELECT id, name, class,
+           -- travel direction vector (start -> end in the allowed direction)
+           CASE WHEN fwd THEN 1 ELSE -1 END *
+             (ST_X(ST_EndPoint(geom_ft)) - ST_X(ST_StartPoint(geom_ft))) AS dx,
+           CASE WHEN fwd THEN 1 ELSE -1 END *
+             (ST_Y(ST_EndPoint(geom_ft)) - ST_Y(ST_StartPoint(geom_ft))) AS dy,
+           geom_ft, ST_LineInterpolatePoint(geom_ft, 0.5) AS mid
+    FROM (
+      SELECT s.*, NOT coalesce(list_bool_or([a.access_type = 'denied' AND a."when".heading = 'forward'
+                    AND a.between IS NULL FOR a IN s.access_restrictions]), false) AS fwd,
+                  NOT coalesce(list_bool_or([a.access_type = 'denied' AND a."when".heading = 'backward'
+                    AND a.between IS NULL FOR a IN s.access_restrictions]), false) AS bwd
+      FROM seg s WHERE s.name IS NOT NULL
+        AND s.class IN ('residential', 'unclassified', 'living_street', 'tertiary', 'secondary', 'primary')
+    ) WHERE fwd <> bwd;
+    CREATE TABLE boulevard_seg AS
+    SELECT DISTINCT a.id FROM ow a JOIN ow b
+      ON a.name = b.name AND a.id <> b.id
+     AND ST_DWithin(a.mid, b.geom_ft, {BOULEVARD_DIST_FT})
+     -- opposite travel directions: angle between direction vectors > 120 degrees
+     AND (a.dx * b.dx + a.dy * b.dy) < -0.5 * sqrt(a.dx*a.dx + a.dy*a.dy) * sqrt(b.dx*b.dx + b.dy*b.dy)
+    WHERE a.class IN ('residential', 'unclassified', 'living_street');
     """)
 
     # --- 3. highway association: mainline by name/route ref; frontage roads by name prefix
@@ -142,13 +194,16 @@ def run() -> None:
              WHEN b.road_class = 'primary' THEN 4
              WHEN b.road_class = 'secondary' THEN 3
              WHEN b.road_class = 'tertiary' THEN 2
+             WHEN b.segment_id IN (SELECT id FROM boulevard_seg) THEN 2
              ELSE 1 END AS crit_rank,
+           b.segment_id IN (SELECT id FROM boulevard_seg) AS is_boulevard,
            b.geometry, b.geom_ft
     FROM blocks0 b LEFT JOIN hw h USING (block_id)
     """)
     con.execute(f"""
     ALTER TABLE blocks ADD COLUMN crit_label VARCHAR;
-    UPDATE blocks SET crit_label = ['Residential','Tertiary','Secondary','Primary','Freeway access'][crit_rank];
+    UPDATE blocks SET crit_label = CASE WHEN crit_rank = 2 AND is_boulevard THEN 'Boulevard'
+        ELSE ['Residential','Tertiary','Secondary','Primary','Freeway access'][crit_rank] END;
     -- route targets: ramps (motorway/trunk links) and frontage roads tied to I-45, I-610, I-10, I-69/US-59.
     -- Mainline lanes are not targets (you can only enter them via a ramp). HOV ramps excluded.
     ALTER TABLE blocks ADD COLUMN is_target BOOLEAN;
@@ -158,6 +213,9 @@ def run() -> None:
     """)
     out = SILVER / "blocks.parquet"
     con.execute(f"COPY (SELECT * EXCLUDE (geom_ft) FROM blocks ORDER BY block_id) TO '{out}' (FORMAT parquet)")
+    log.info("  boulevards (divided residential streets): %s", con.execute(
+        "SELECT name, count(*) FROM blocks WHERE is_boulevard GROUP BY 1 ORDER BY 2 DESC").fetchall())
+    log.info("  blocks < 50 ft: %.1f%%", con.execute("SELECT 100*avg((length_ft < 50)::INT) FROM blocks").fetchone()[0])
     for r in con.execute("""SELECT crit_rank, crit_label, count(*), round(sum(length_ft)/5280,1) AS miles,
                             sum(is_target::INT) FROM blocks GROUP BY ALL ORDER BY 1""").fetchall():
         log.info("  crit %s %-14s blocks=%6d miles=%7.1f targets=%d", *r)

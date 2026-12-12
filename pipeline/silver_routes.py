@@ -20,7 +20,7 @@ import json
 
 import pandas as pd
 
-from .common import BRONZE, CRS_FT, SILVER, connect, log
+from .common import BRONZE, CRS_FT, POLE_REACH_FT, SILVER, connect, log
 
 SPEED_MPH = {  # default speeds (no usable speed_limits in Overture here)
     "motorway": 60, "trunk": 50, "primary": 40, "secondary": 35, "tertiary": 30,
@@ -29,6 +29,7 @@ SPEED_MPH = {  # default speeds (no usable speed_limits in Overture here)
 LINK_MPH = 35
 FRONTAGE_MPH = 40
 SNAP_MAX_FT = 600.0
+SNAP_NAME_FT = 197.0  # ~60 m: prefer the address street within this distance
 GAS = ("gas_station", "truck_gas_station", "fueling_station")
 GROCERY_EXTRA = ("supermarket",)  # plus any category ending in 'grocery_store'
 PLACE_MIN_CONF = 0.6
@@ -45,17 +46,35 @@ def _speed(r) -> float:
 
 
 def area_sql(con) -> None:
-    """Create table `areas` (area_id, name, kind, area, geometry) from COH civic clubs + super neighbourhoods."""
+    """Create table `areas` (area_id, name, kind, area, geometry) from COH civic clubs + super neighbourhoods.
+
+    area_id: `cc-<CivicID>` when CivicID is non-null, > 0 and unique in the layer, else
+    `cc-o<OBJECTID>`; `sn-<POLYID>` likewise, else `sn-o<OBJECTID>`. Always unique.
+    """
     con.execute(f"""
     CREATE OR REPLACE TABLE areas AS
-    SELECT 'cc-' || CivicID::BIGINT::VARCHAR AS area_id, CivicName AS name, 'civic_club' AS kind,
+    WITH cc AS (
+      SELECT *, count(*) OVER (PARTITION BY CivicID) AS n_same FROM '{BRONZE / "coh_civic_clubs.parquet"}'
+      WHERE geometry IS NOT NULL
+    ), sn AS (
+      SELECT *, count(*) OVER (PARTITION BY POLYID) AS n_same FROM '{BRONZE / "coh_super_neighborhoods.parquet"}'
+      WHERE geometry IS NOT NULL
+    )
+    SELECT CASE WHEN CivicID IS NOT NULL AND CivicID > 0 AND n_same = 1 THEN 'cc-' || CivicID::BIGINT::VARCHAR
+                ELSE 'cc-o' || OBJECTID::BIGINT::VARCHAR END AS area_id,
+           CivicName AS name, 'civic_club' AS kind,
            ST_Area(ST_Transform(geometry, 'EPSG:4326', '{CRS_FT}', always_xy := true)) AS area, geometry::GEOMETRY AS geometry
-    FROM '{BRONZE / "coh_civic_clubs.parquet"}' WHERE geometry IS NOT NULL
+    FROM cc
     UNION ALL
-    SELECT 'sn-' || coalesce(POLYID::BIGINT::VARCHAR, OBJECTID::BIGINT::VARCHAR), SNBNAME, 'super_neighborhood',
+    SELECT CASE WHEN POLYID IS NOT NULL AND POLYID > 0 AND n_same = 1 THEN 'sn-' || POLYID::BIGINT::VARCHAR
+                ELSE 'sn-o' || OBJECTID::BIGINT::VARCHAR END,
+           SNBNAME, 'super_neighborhood',
            ST_Area(ST_Transform(geometry, 'EPSG:4326', '{CRS_FT}', always_xy := true)), geometry::GEOMETRY
-    FROM '{BRONZE / "coh_super_neighborhoods.parquet"}' WHERE geometry IS NOT NULL
+    FROM sn
     """)
+    dup = con.execute("SELECT count(*) - count(DISTINCT area_id), count(*) - count(area_id) FROM areas").fetchone()
+    if dup != (0, 0):
+        raise SystemExit(f"area_id not unique / null: {dup}")
 
 
 def run(area: str) -> None:
@@ -84,20 +103,23 @@ def run(area: str) -> None:
     """)
     # ---- snap to the nearest drivable non-freeway block
     con.execute(f"""
-    CREATE TABLE sb AS SELECT block_id, {tr('geometry')} AS g FROM '{SILVER / "blocks.parquet"}'
+    CREATE TABLE sb AS SELECT block_id, upper(trim(name)) AS uname, {tr('geometry')} AS g FROM '{SILVER / "blocks.parquet"}'
       WHERE road_class NOT IN ('motorway', 'trunk');
-    CREATE TABLE hp AS SELECT id, {tr('geometry')} AS g FROM homes1;
+    CREATE TABLE hp AS SELECT id, upper(trim(street)) AS ustreet, {tr('geometry')} AS g FROM homes1;
+    -- prefer a block on the address's own street within SNAP_NAME_FT, else the nearest block
+    CREATE TABLE cand AS
+    SELECT hp.id, sb.block_id, ST_Distance(hp.g, sb.g) AS d, ST_LineLocatePoint(sb.g, hp.g) AS t,
+           (sb.uname = hp.ustreet) AS same_street
+    FROM hp JOIN sb ON ST_DWithin(hp.g, sb.g, {SNAP_MAX_FT});
     CREATE TABLE snap AS
-    SELECT hp.id, arg_min(sb.block_id, ST_Distance(hp.g, sb.g)) AS block_id,
-           min(ST_Distance(hp.g, sb.g)) AS snap_ft,
-           arg_min(ST_LineLocatePoint(sb.g, hp.g), ST_Distance(hp.g, sb.g)) AS t
-    FROM hp JOIN sb ON ST_DWithin(hp.g, sb.g, {SNAP_MAX_FT})
-    GROUP BY hp.id;
+    SELECT id, block_id, d AS snap_ft, t, same_street FROM cand
+    QUALIFY row_number() OVER (PARTITION BY id ORDER BY (same_street AND d <= {SNAP_NAME_FT}) DESC, d, block_id) = 1;
     """)
     homes = con.execute("""SELECT h.id, h.number, h.street, h.postcode, h.area_id,
-                                  ST_X(h.geometry) AS lon, ST_Y(h.geometry) AS lat, s.block_id, s.t, s.snap_ft
+                                  ST_X(h.geometry) AS lon, ST_Y(h.geometry) AS lat, s.block_id, s.t, s.snap_ft, s.same_street
                            FROM homes1 h LEFT JOIN snap s USING (id) ORDER BY h.id""").df()
-    log.info("homes: %d (snapped %d)", len(homes), homes.block_id.notna().sum())
+    log.info("homes: %d (snapped %d; %.1f%% snapped to a block of a different street)", len(homes),
+             homes.block_id.notna().sum(), 100 * (1 - homes.same_street.fillna(False).astype(bool).mean()))
 
     # ---- graph
     blocks = pd.read_parquet(SILVER / "blocks.parquet",
@@ -147,37 +169,44 @@ def run(area: str) -> None:
                 return out, end
             node = n2
 
+    # Each home starts at its snapped point on its block and drives toward whichever end of that
+    # block gives the faster total (one-way respected). Only the part of the block AHEAD of the
+    # home (the "first leg") is part of the route; routes are therefore per home (deduplicated
+    # when two addresses snap to the same point).
     routes, route_of = {}, {}
     for h in homes.itertuples():
         if not isinstance(h.block_id, str):
             continue
         b = B.loc[h.block_id]
-        if b.is_target:
-            seq = [(h.block_id, None)]
+        t = round(float(h.t), 5)
+        if b.is_target:  # the home is already on a feeder / ramp
+            d, rest, exit_block, entry = "none", [], h.block_id, None
         else:
             opts = []
             if b.fwd_ok and b.to_node in dist:
-                opts.append(((1 - h.t) * b.cost + dist[b.to_node], b.to_node))
+                opts.append(((1 - t) * b.cost + dist[b.to_node], "fwd", b.to_node))
             if b.bwd_ok and b.from_node in dist:
-                opts.append((h.t * b.cost + dist[b.from_node], b.from_node))
+                opts.append((t * b.cost + dist[b.from_node], "bwd", b.from_node))
             if not opts:
                 continue
-            _, start = min(opts)
-            rest, _ = chain(start)
-            seq = [(h.block_id, None)] + rest
-        key = tuple(bid for bid, _ in seq)
-        rid = "r" + hashlib.sha1("|".join(key).encode()).hexdigest()[:10]
+            _, d, start = min(opts)
+            chain_ = chain(start)[0]
+            rest = [bid for bid, _ in chain_]
+            exit_block, entry = chain_[-1]
+        key = f"{h.block_id}|{d}|{t:.5f}|" + "|".join(rest)
+        rid = "r" + hashlib.sha1(key.encode()).hexdigest()[:10]
         if rid not in routes:
-            tb, entry = seq[-1]
-            routes[rid] = {"route_id": rid, "blocks": list(key), "exit_block": tb, "entry_node": entry}
+            routes[rid] = {"route_id": rid, "first_block": h.block_id, "dir": d, "t": t, "blocks": rest,
+                           "exit_block": exit_block, "entry_node": entry}
         route_of[h.id] = rid
     homes["route_id"] = homes.id.map(route_of)
     log.info("routes: %d distinct for %d homes with a route (%.1f%%)", len(routes), homes.route_id.notna().sum(),
              100 * homes.route_id.notna().mean())
 
-    # ---- exits (the target block that ends each route) and route geometry/length, in SQL
-    rb = pd.DataFrame([(rid, i, bid) for rid, r in routes.items() for i, bid in enumerate(r["blocks"])],
-                      columns=["route_id", "seq", "block_id"])
+    # route_blocks: seq 0 = the (partial) first block, seq 1.. = whole blocks
+    rb = pd.DataFrame([(rid, 0, r["first_block"], True) for rid, r in routes.items()] +
+                      [(rid, i + 1, bid, False) for rid, r in routes.items() for i, bid in enumerate(r["blocks"])],
+                      columns=["route_id", "seq", "block_id", "partial"])
     rt = pd.DataFrame([{k: v for k, v in r.items() if k != "blocks"} for r in routes.values()])
     con.register("rb_df", rb)
     con.register("rt_df", rt)
@@ -185,29 +214,80 @@ def run(area: str) -> None:
     con.execute(f"""
     CREATE TABLE route_blocks AS SELECT * FROM rb_df;
     CREATE TABLE bl AS SELECT * FROM '{SILVER / "blocks.parquet"}';
+    -- first leg geometry (feet): from the snap point to the block end in the travel direction
+    CREATE TABLE legs AS
+    SELECT rt.route_id, rt.dir,
+           CASE rt.dir
+             WHEN 'fwd' THEN ST_LineSubstring(g.g, rt.t, 1.0)
+             WHEN 'bwd' THEN ST_Reverse(ST_LineSubstring(g.g, 0.0, rt.t))
+             ELSE ST_MakeLine(ST_LineInterpolatePoint(g.g, rt.t), ST_LineInterpolatePoint(g.g, rt.t)) END AS g,
+           ST_LineInterpolatePoint(g.g, rt.t) AS start_pt
+    FROM rt_df rt JOIN (SELECT block_id, {tr('geometry')} AS g FROM bl) g ON g.block_id = rt.first_block;
     CREATE TABLE exits AS
     WITH e AS (
-      SELECT rt.route_id, rt.exit_block, rt.entry_node, bl.name, bl.highway, bl.is_frontage, bl.geometry,
+      SELECT rt.route_id, rt.exit_block, rt.entry_node, rt.dir, bl.name, bl.highway, bl.is_frontage, bl.geometry,
              -- the named street the route arrives from (for ramp names)
              (SELECT b2.name FROM route_blocks r2 JOIN bl b2 ON b2.block_id = r2.block_id
               WHERE r2.route_id = rt.route_id AND b2.name <> '' AND b2.block_id <> rt.exit_block
               ORDER BY r2.seq DESC LIMIT 1) AS from_street
       FROM rt_df rt JOIN bl ON bl.block_id = rt.exit_block
     )
-    SELECT e.*, c.geometry AS entry_geom,
+    SELECT e.*, coalesce(c.geometry::GEOMETRY,
+                         ST_Transform(l.start_pt, '{CRS_FT}', 'EPSG:4326', always_xy := true)) AS entry_geom,
            regexp_replace(list_aggregate(list_filter(string_split(e.highway, ';'), lambda x: x <> 'Hardy Toll Road'), 'string_agg', ' / '), '^$', '') AS hw
-    FROM e LEFT JOIN '{BRONZE / "overture_connectors.parquet"}' c ON c.id = e.entry_node;
+    FROM e LEFT JOIN '{BRONZE / "overture_connectors.parquet"}' c ON c.id = e.entry_node
+    LEFT JOIN legs l ON l.route_id = e.route_id;
     """)
     ex = con.execute("""
       SELECT route_id, exit_block, hw AS highway,
              CASE WHEN is_frontage THEN name || ' (' || hw || ' feeder)'
                   ELSE hw || ' on-ramp' || coalesce(' from ' || from_street, '') END AS exit_name,
-             coalesce(ST_X(entry_geom), ST_X(ST_StartPoint(geometry))) AS lon,
-             coalesce(ST_Y(entry_geom), ST_Y(ST_StartPoint(geometry))) AS lat
+             ST_X(entry_geom) AS lon, ST_Y(entry_geom) AS lat
       FROM exits""").df()
-    rlen = con.execute("""SELECT r.route_id, sum(b.length_ft) AS length_ft FROM route_blocks r
-                          JOIN bl b USING (block_id) GROUP BY 1""").df()
+    # length = first leg + whole blocks after it
+    rlen = con.execute("""
+      SELECT l.route_id, ST_Length(l.g) AS first_leg_ft,
+             ST_Length(l.g) + coalesce((SELECT sum(b.length_ft) FROM route_blocks r JOIN bl b USING (block_id)
+                                       WHERE r.route_id = l.route_id AND NOT r.partial), 0) AS length_ft,
+             ST_AsGeoJSON(ST_Transform(l.g, '{crs}', 'EPSG:4326', always_xy := true)) AS first_leg_geojson
+      FROM legs l""".format(crs=CRS_FT)).df()
+
+    # ---- hazard counts ALONG the route (first leg geometry + whole blocks after it)
+    con.execute(f"""
+    CREATE TABLE t AS SELECT tree_id, height_m * 3.280839895 AS h_ft, {tr('geometry')} AS g FROM '{SILVER / "trees.parquet"}';
+    CREATE TABLE p AS SELECT pole_id, {tr('geometry')} AS g FROM '{SILVER / "poles.parquet"}';
+    CREATE TABLE fx AS SELECT zone, {tr('geometry')} AS g FROM '{SILVER / "flood_exclusive.parquet"}';
+    CREATE TABLE rest AS SELECT route_id, block_id FROM route_blocks WHERE NOT partial;
+    CREATE TABLE r_trees AS
+      SELECT route_id, count(DISTINCT tree_id) AS trees FROM (
+        SELECT r.route_id, k.tree_id FROM rest r JOIN '{SILVER / "block_trees.parquet"}' k USING (block_id)
+        UNION
+        SELECT l.route_id, t.tree_id FROM legs l JOIN t ON ST_DWithin(l.g, t.g, 100.0) WHERE ST_Distance(l.g, t.g) <= t.h_ft
+      ) GROUP BY 1;
+    CREATE TABLE r_poles AS
+      SELECT route_id, count(DISTINCT pole_id) AS poles FROM (
+        SELECT r.route_id, k.pole_id FROM rest r JOIN '{SILVER / "block_poles.parquet"}' k USING (block_id)
+        UNION
+        SELECT l.route_id, p.pole_id FROM legs l JOIN p ON ST_DWithin(l.g, p.g, {POLE_REACH_FT})
+      ) GROUP BY 1;
+    CREATE TABLE r_flood AS
+      SELECT route_id, zone, sum(feet) AS feet FROM (
+        SELECT r.route_id, f.zone, f.feet FROM rest r JOIN '{SILVER / "block_flood_zone.parquet"}' f USING (block_id)
+        UNION ALL
+        SELECT l.route_id, fx.zone, ST_Length(ST_Intersection(l.g, fx.g)) FROM legs l JOIN fx ON ST_Intersects(l.g, fx.g)
+      ) GROUP BY 1, 2;
+    """)
+    trees = dict(con.execute("SELECT * FROM r_trees").fetchall())
+    poles = dict(con.execute("SELECT * FROM r_poles").fetchall())
+    ff: dict = {}
+    for rid_, z, feet in con.execute("SELECT * FROM r_flood").fetchall():
+        ff.setdefault(rid_, {})[z] = feet
     rt = rt.merge(ex, on=["route_id", "exit_block"]).merge(rlen, on="route_id")
+    rt["trees"] = rt.route_id.map(trees).fillna(0).astype(int)
+    rt["poles"] = rt.route_id.map(poles).fillna(0).astype(int)
+    rt["flood_ft"] = rt.route_id.map(lambda r: json.dumps(ff.get(r, {})))
+    over = sum(sum(ff.get(r.route_id, {}).values()) > r.length_ft + 1e-6 for r in rt.itertuples())
+    log.info("  route flood check: routes with zone feet > length: %d", over)
 
     # ---- nearest gas / grocery (straight line, SQL)
     con.execute(f"""

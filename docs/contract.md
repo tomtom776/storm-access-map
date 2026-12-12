@@ -66,3 +66,22 @@ Note: flood_ft/flood_worst are derived numbers, not MAAPNext polygons; they may 
 ### `web/data/onramps.geojson`: points of freeway on-ramp/feeder entries used as route exits: `exit_id`, `name`, `highway` (I-45 / I-610 / I-10 / I-69/US-59).
 
 ### `web/data/all_areas.geojson`: ALL City of Houston super neighborhoods + civic clubs (simplified, small) for the "map of all Houston neighborhoods" landing view. Properties as areas.geojson (`built` true only where scored data exists).
+
+### Round-1 pipeline changes (2026-12-12)
+
+**`routes.json`: routes start at the home, not at the start of its block.** Each route object:
+`{ "first_block": "<block_id>", "first_leg": [[lon, lat], ...], "blocks": ["<block_id>", ...], "exit", "exit_id", "exit_lonlat", "length_ft", "counts" }`
+- `first_leg`: the part of `first_block` from the home's snapped point to the end of that block in the
+  travel direction (a LineString coordinate list, in travel order). Draw it as a line; do NOT highlight
+  the whole `first_block`.
+- `blocks`: the whole blocks driven after the first leg, in order (may be empty if the first leg
+  already reaches the exit, or if the home sits on a feeder; then `first_leg` has 2 identical points and
+  `length_ft` is 0).
+- `length_ft` and all `counts` cover only `first_leg` + `blocks`.
+- Routes are now per home start point (one per address, shared only by addresses snapped to the same point).
+
+**`roads.pmtiles`: `crit_label` may be `"Boulevard"`** (with `crit_rank` 2): a residential street drawn as
+a divided roadway (two opposite one-way carriageways). Same rank as tertiary, distinct label.
+
+**`area_id`** is `cc-<CivicID>` / `sn-<POLYID>` where that id is unique and positive, else
+`cc-o<OBJECTID>` / `sn-o<OBJECTID>`. Always unique and non-null.

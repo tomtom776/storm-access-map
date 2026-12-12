@@ -71,6 +71,7 @@ def connect(s3: bool = False, db: str = ":memory:") -> duckdb.DuckDBPyConnection
         except duckdb.Error:
             con.execute(f"INSTALL '{_ext_path(ext)}'")
             con.execute(f"LOAD {ext}")
+    con.execute("SET geometry_always_xy = true")  # lon/lat axis order everywhere
     if s3:
         # Anonymous read: the container has unrelated AWS creds in env that break public reads.
         con.execute("CREATE OR REPLACE SECRET anon (TYPE s3, KEY_ID '', SECRET '', REGION 'us-west-2')")

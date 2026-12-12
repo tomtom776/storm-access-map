@@ -33,26 +33,35 @@ def run() -> None:
              {tr('geometry')} AS g
       FROM '{BRONZE / "flood_maapnext.parquet"}';
     """)
-    # ---- flood: intersection pieces, then exclusive length per zone by priority
+    # ---- flood: make the zones mutually exclusive FIRST (polygon priority = max weight wins:
+    # Extreme > High > Moderate > Community; within a zone, earlier polygon wins), then intersect.
+    # Each piece of a block then belongs to exactly one zone, so zone feet never exceed length.
     con.execute("""
+    CREATE TABLE fz2 AS SELECT row_number() OVER (ORDER BY prio, ST_Area(g) DESC, ST_XMin(g), ST_YMin(g)) AS ord, * FROM fz;
+    CREATE TABLE fx AS
+      SELECT a.ord, a.zone, a.weight, a.prio,
+             CASE WHEN count(b.ord) = 0 THEN any_value(a.g)
+                  ELSE ST_Difference(any_value(a.g), ST_Union_Agg(b.g)) END AS g
+      FROM fz2 a LEFT JOIN fz2 b ON b.ord < a.ord AND ST_Intersects(a.g, b.g)
+      GROUP BY a.ord, a.zone, a.weight, a.prio;
+    DELETE FROM fx WHERE ST_IsEmpty(g);
     CREATE TABLE pieces AS
-      SELECT b.block_id, fz.prio, ST_Intersection(b.g, fz.g) AS g
-      FROM b JOIN fz ON ST_Intersects(b.g, fz.g);
-    -- cumulative union of everything with priority <= k  (k = 1..4)
-    CREATE TABLE cum AS
-      SELECT p.block_id, k.k, ST_Length(ST_Union_Agg(p.g)) AS len
-      FROM pieces p JOIN (SELECT unnest([1,2,3,4]) AS k) k ON p.prio <= k.k
-      GROUP BY ALL;
+      SELECT b.block_id, fx.zone, fx.weight, ST_Length(ST_Intersection(b.g, fx.g)) AS feet
+      FROM b JOIN fx ON ST_Intersects(b.g, fx.g);
     CREATE TABLE block_flood_zone AS
-      SELECT c.block_id, ['Extreme','High','Moderate','Community'][c.k] AS zone,
-             greatest(c.len - coalesce(prev.len, 0), 0) AS feet
-      FROM cum c LEFT JOIN cum prev ON prev.block_id = c.block_id AND prev.k = c.k - 1;
-    DELETE FROM block_flood_zone WHERE feet < 0.01;
+      SELECT p.block_id, p.zone, sum(p.feet) AS feet
+      FROM pieces p JOIN b USING (block_id) GROUP BY 1, 2 HAVING sum(p.feet) >= 0.01;
     CREATE TABLE flood AS
       SELECT block_id,
-             sum(feet * CASE zone WHEN 'Extreme' THEN 3 WHEN 'High' THEN 2 ELSE 1 END) AS wfeet
+             sum(feet * CASE zone WHEN 'Extreme' THEN 3 WHEN 'High' THEN 2 ELSE 1 END) AS wfeet,
+             sum(feet) AS flood_feet
       FROM block_flood_zone GROUP BY 1;
     """)
+    over = con.execute("""SELECT count(*), max(f.flood_feet - b.length_ft) FROM flood f JOIN b USING (block_id)
+                          WHERE f.flood_feet > b.length_ft + 1e-6""").fetchone()
+    log.info("  flood check: blocks with zone feet > length: %d (max excess %s)", *over)
+    con.execute(f"COPY (SELECT zone, weight, ST_Transform(g, '{CRS_FT}', 'EPSG:4326', always_xy := true) AS geometry FROM fx) "
+                f"TO '{SILVER / 'flood_exclusive.parquet'}' (FORMAT parquet)")
     # ---- poles within reach
     con.execute(f"""
     CREATE TABLE p AS SELECT pole_id, corner, {tr('geometry')} AS g FROM '{SILVER / "poles.parquet"}';
@@ -84,10 +93,11 @@ def run() -> None:
       LEFT JOIN flood fl USING (block_id)
       LEFT JOIN poles po USING (block_id)
     ), y AS (
-      SELECT *, least(flood_exp, 3.0) AS flood_exp_c,
-             100 * percent_rank() OVER (ORDER BY tree_exp) AS tree_pct,
-             100 * percent_rank() OVER (ORDER BY least(flood_exp, 3.0)) AS flood_pct,
-             100 * percent_rank() OVER (ORDER BY pole_exp) AS pole_pct
+      SELECT *, round(least(flood_exp, 3.0), 4) AS flood_exp_c,
+             -- rank on values rounded to 4 decimals so float noise cannot split ties
+             100 * percent_rank() OVER (ORDER BY round(tree_exp, 4)) AS tree_pct,
+             100 * percent_rank() OVER (ORDER BY round(least(flood_exp, 3.0), 4)) AS flood_pct,
+             100 * percent_rank() OVER (ORDER BY round(pole_exp, 4)) AS pole_pct
       FROM x
     )
     SELECT * EXCLUDE (flood_exp, flood_exp_c), flood_exp_c AS flood_exp,

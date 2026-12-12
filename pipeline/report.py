@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 
-from .common import BRONZE, ROOT, SILVER, WEB_DATA, WEB_PRIVATE, connect
+from .common import BRONZE, CRS_FT, ROOT, SILVER, WEB_DATA, WEB_PRIVATE, connect
 
 
 def _p(title, rows, header=None):
@@ -72,6 +72,37 @@ def run(area: str) -> None:
     print(f"  route flood_worst: {fw}")
     lens = [r["length_ft"] for r in rj.values()]
     print(f"  route length ft: min {min(lens)} median {st.median(lens)} max {max(lens)}")
+
+    # ---- round-1 review checks
+    print("\n## Round-1 checks")
+    bfz = SILVER / "block_flood_zone.parquet"
+    n_over = con.execute(f"""SELECT count(*) FROM (SELECT block_id, sum(feet) f FROM '{bfz}' GROUP BY 1) z
+                             JOIN '{s}' b USING (block_id) WHERE z.f > b.length_ft + 1e-6""").fetchone()[0]
+    r_over = sum(sum(r["counts"]["flood_ft"].values()) > r["length_ft"] + 1 for r in rj.values())
+    print(f"  [1] blocks with zone feet > length: {n_over}; routes with flood feet > length (+1 ft rounding): {r_over}")
+    for fn in ("areas.geojson", "all_areas.geojson"):
+        ids = [f["properties"]["area_id"] for f in json.loads((WEB_DATA / fn).read_text())["features"]]
+        print(f"  [2] {fn}: {len(ids)} ids, {len(set(ids))} unique, {sum(i is None for i in ids)} null")
+    rt = SILVER / "routes.parquet"
+    print("  [3] first leg ft: min/median/max = %s; share of route length that is first leg: %.1f%%" % (
+        con.execute(f"SELECT round(min(first_leg_ft)), round(median(first_leg_ft)), round(max(first_leg_ft)) FROM '{rt}'").fetchone(),
+        con.execute(f"SELECT 100 * sum(first_leg_ft) / sum(length_ft) FROM '{rt}'").fetchone()[0]))
+    print("  [3] routes starting on a feeder (no driving needed): %d" % con.execute(f"SELECT count(*) FROM '{rt}' WHERE dir = 'none'").fetchone()[0])
+    print("  [4] boulevard blocks (crit_label='Boulevard'): %s" % (con.execute(
+        f"SELECT count(*), round(sum(length_ft)) FROM '{s}' WHERE crit_label = 'Boulevard'").fetchone(),))
+    print("  [4] Avenue of Oaks / Lindale St one-way carriageways in Overture: %s" % con.execute(f"""
+        SELECT list(DISTINCT name || ': ' || CASE WHEN fwd_ok AND bwd_ok THEN 'two-way centerline' ELSE 'one-way' END)
+        FROM '{s}' WHERE name IN ('Avenue of Oaks Street', 'Lindale Street')""").fetchone()[0])
+    off = con.execute(f"""
+      WITH c AS (SELECT id, ST_Transform(geometry, 'EPSG:4326', '{CRS_FT}', always_xy := true) AS g
+                 FROM '{BRONZE / "overture_connectors.parquet"}'),
+           b AS (SELECT from_node, to_node, ST_Transform(geometry, 'EPSG:4326', '{CRS_FT}', always_xy := true) AS g FROM '{s}')
+      SELECT max(greatest(ST_Distance(ST_StartPoint(b.g), c0.g), ST_Distance(ST_EndPoint(b.g), c1.g)))
+      FROM b JOIN c c0 ON c0.id = b.from_node JOIN c c1 ON c1.id = b.to_node""").fetchone()[0]
+    print(f"  [6] max block-end to connector offset: {off:.4f} ft")
+    print("  [7] blocks < 50 ft: %.1f%%" % con.execute(f"SELECT 100 * avg((length_ft < 50)::INT) FROM '{s}'").fetchone()[0])
+    print("  [8] homes snapped to a block of a different street: %d of %d" % con.execute(
+        f"SELECT sum((NOT same_street OR same_street IS NULL)::INT), count(*) FROM '{h}'").fetchone())
 
     # Thomas's check by eye: criticality of named streets inside the pilot area
     con.execute(f"""CREATE TABLE pilot AS SELECT ST_Union_Agg(geometry::GEOMETRY) g FROM '{BRONZE / "coh_civic_clubs.parquet"}'

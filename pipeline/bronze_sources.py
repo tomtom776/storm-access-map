@@ -76,7 +76,27 @@ def _arcgis_geojson(url: str, extra: dict | None = None) -> gpd.GeoDataFrame:
     return gpd.GeoDataFrame.from_features(feats, crs="EPSG:4326")
 
 
+def _layer_info(url: str) -> dict:
+    """Layer metadata incl. editingInfo.lastEditDate (epoch ms) -> ISO date."""
+    js = _get(url, params={"f": "json"}).json()
+    ms = (js.get("editingInfo") or {}).get("lastEditDate") or (js.get("editingInfo") or {}).get("dataLastEditDate")
+    return {"url": url, "name": js.get("name"),
+            "last_edit_date": pd.to_datetime(ms, unit="ms", utc=True).strftime("%Y-%m-%d") if ms else None,
+            "pulled_at": pd.Timestamp.now("UTC").strftime("%Y-%m-%d")}
+
+
 def pull_coh(refresh: bool) -> None:
+    info = BRONZE / "coh_layers.json"
+    if need(info, refresh):
+        layers = {"civic_clubs": _layer_info(CIVIC_URL)}
+        for url in SUPER_URLS:
+            try:
+                layers["super_neighborhoods"] = _layer_info(url)
+                break
+            except Exception as e:  # noqa: BLE001
+                log.warning("super neighborhoods info %s failed: %s", url, e)
+        info.write_text(json.dumps(layers, indent=1))
+        log.info("COH layer dates: %s", {k: v["last_edit_date"] for k, v in layers.items()})
     out = BRONZE / "coh_civic_clubs.parquet"
     if need(out, refresh):
         g = _arcgis_geojson(CIVIC_URL)
