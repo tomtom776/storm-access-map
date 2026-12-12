@@ -1,0 +1,20 @@
+[project]
+name = "storm-access-map"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb==2.0.0",
+    "duckdb-extension-httpfs==2.0.0",
+    "duckdb-extension-spatial==2.0.0",
+    "geopandas>=1.2.1",
+    "lerc>=4.0.1",
+    "networkx>=3.7",
+    "numpy>=2.5.5",
+    "pillow>=13.0.0",
+    "pyarrow>=26.0.1",
+    "pyproj>=3.8.0",
+    "rasterio>=1.5.2",
+    "requests>=2.34.2",
+    "scipy>=1.18.1",
+    "shapely>=2.2.0",
+]
