@@ -1,0 +1,101 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "place_id": "pl001",
+    "name": "Fixture Fuel #1",
+    "kind": "gas",
+    "address": "4610 Irvine Blvd"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.3462,
+     29.8072
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "place_id": "pl002",
+    "name": "Northside Gas & Go (fixture)",
+    "kind": "gas",
+    "address": "1305 Juniper St"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.3586,
+     29.8101
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "place_id": "pl003",
+    "name": "Quick Stop Fuel (fixture)",
+    "kind": "gas",
+    "address": "5021 Irvine Blvd"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.3446,
+     29.8158
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "place_id": "pl004",
+    "name": "Corner Market (fixture)",
+    "kind": "grocery",
+    "address": "1408 Juniper St"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.3523,
+     29.8102
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "place_id": "pl005",
+    "name": "Fresh Fixture Grocery",
+    "kind": "grocery",
+    "address": "4890 Irvine Blvd"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.3462,
+     29.8131
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "place_id": "pl006",
+    "name": "Laurel Food Store (fixture)",
+    "kind": "grocery",
+    "address": "1002 Laurel St"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.3607,
+     29.8068
+    ]
+   }
+  }
+ ]
+}

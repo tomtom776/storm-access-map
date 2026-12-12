@@ -6,3 +6,6 @@ site/
 node_modules/
 .env
 *.log
+
+# web/data holds the published gold files (the line above would otherwise ignore it)
+!web/data/

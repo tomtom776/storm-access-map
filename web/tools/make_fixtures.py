@@ -1,0 +1,510 @@
+"""Build small, hand-made FIXTURE data for the web app, following docs/contract.md exactly.
+
+Fixtures are synthetic: a street grid placed roughly where Lindale Park is (north of
+downtown Houston, east of I-45), with invented street names and invented scores. They
+exist only so the app can be built and reviewed before the pipeline writes real data
+to web/data/. The app shows a "fixture data" banner whenever it runs on them.
+
+Usage (stdlib only, plus tippecanoe on PATH):
+    uv run python web/tools/make_fixtures.py            # writes web/fixtures/*
+    uv run python web/tools/make_fixtures.py --flood    # also writes web/private/flood.pmtiles
+                                                        # (only if it does not exist yet)
+"""
+
+from __future__ import annotations
+
+import argparse
+import heapq
+import json
+import math
+import random
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+WEB = Path(__file__).resolve().parents[1]
+OUT = WEB / "fixtures"
+PRIVATE = WEB / "private"
+
+rng = random.Random(20261212)
+
+# Grid geometry (lon/lat). Streets run N-S at XS, E-W at YS.
+XS = [-95.3600, -95.3580, -95.3560, -95.3540, -95.3520, -95.3500, -95.3480, -95.3460]
+YS = [29.8040, 29.8055, 29.8070, 29.8085, 29.8100, 29.8115, 29.8130, 29.8145, 29.8160]
+FEEDER_X = -95.3620  # I-45 frontage road (feeder)
+MOTORWAY_X = -95.3634  # I-45 main lanes
+
+NS_NAMES = ["Hollyhock St", "Bayberry St", "Fixture Ave", "Linden St", "Aspen St",
+            "Cedar Glen St", "Willow Bend St", "Irvine Blvd"]
+EW_NAMES = ["Pecan St", "Magnolia St", "Laurel St", "Cavanaugh St", "Juniper St",
+            "Sweetgum St", "Redbud St", "Cypress St", "Elmore St"]
+
+# Road class per street (index into NS / EW lists); everything else is residential.
+NS_CLASS = {2: "tertiary", 7: "primary"}
+EW_CLASS = {4: "secondary", 0: "tertiary"}
+
+CRIT = {"residential": (1, "Residential"), "tertiary": (2, "Tertiary"),
+        "secondary": (3, "Secondary"), "primary": (4, "Primary")}
+FEET_PER_M = 3.28084
+
+
+def dist_ft(a, b):
+    """Equirectangular distance in feet; plenty for a fixture."""
+    lat = math.radians((a[1] + b[1]) / 2)
+    dx = (b[0] - a[0]) * math.cos(lat) * 111_320
+    dy = (b[1] - a[1]) * 110_574
+    return math.hypot(dx, dy) * FEET_PER_M
+
+
+def pct_rank(values):
+    """Percentile rank 0-100 (average rank for ties)."""
+    order = sorted(values)
+    n = len(values)
+    out = []
+    for v in values:
+        lo = sum(1 for x in order if x < v)
+        eq = sum(1 for x in order if x == v)
+        out.append(round(100 * (lo + 0.5 * eq) / n, 1))
+    return out
+
+
+def build():
+    blocks = []  # dicts with props + coords + node endpoints
+    seg_counter = 0
+
+    def add_block(seg_id, part, a, b, name, cls, subclass="", rank=None, label=None):
+        if rank is None:
+            rank, label = CRIT[cls]
+        blocks.append({
+            "block_id": f"{seg_id}:{part}", "name": name, "road_class": cls,
+            "subclass": subclass, "crit_rank": rank, "crit_label": label,
+            "coords": [list(a), list(b)], "a": tuple(a), "b": tuple(b),
+        })
+
+    # Local grid streets, split at every intersection.
+    for i, x in enumerate(XS):
+        seg_counter += 1
+        sid = f"08b2fixture{seg_counter:04d}"
+        cls = NS_CLASS.get(i, "residential")
+        for j in range(len(YS) - 1):
+            add_block(sid, j, (x, YS[j]), (x, YS[j + 1]), NS_NAMES[i], cls)
+    for j, y in enumerate(YS):
+        seg_counter += 1
+        sid = f"08b2fixture{seg_counter:04d}"
+        cls = EW_CLASS.get(j, "residential")
+        # E-W streets reach west to the feeder.
+        xs = [FEEDER_X] + XS
+        for i in range(len(xs) - 1):
+            add_block(sid, i, (xs[i], y), (xs[i + 1], y), EW_NAMES[j], cls)
+    # Feeder (frontage road): freeway access, rank 5.
+    seg_counter += 1
+    sid = f"08b2fixture{seg_counter:04d}"
+    ys = [YS[0] - 0.003] + YS + [YS[-1] + 0.003]
+    for j in range(len(ys) - 1):
+        add_block(sid, j, (FEEDER_X, ys[j]), (FEEDER_X, ys[j + 1]),
+                  "North Fwy Service Rd", "secondary", "", 5, "Freeway access")
+    # Motorway main lanes.
+    seg_counter += 1
+    sid = f"08b2fixture{seg_counter:04d}"
+    add_block(sid, 0, (MOTORWAY_X, ys[0]), (MOTORWAY_X, ys[-1]), "I-45 (North Fwy)",
+              "motorway", "", 5, "Freeway access")
+    # On-ramps (links) from the feeder to the main lanes.
+    ramps = []
+    for k, y in enumerate([YS[1], YS[6]]):
+        seg_counter += 1
+        sid = f"08b2fixture{seg_counter:04d}"
+        top = (MOTORWAY_X, y + 0.0012)
+        add_block(sid, 0, (FEEDER_X, y), top, "I-45 South on-ramp", "motorway", "link",
+                  5, "Freeway access")
+        ramps.append({"node": (FEEDER_X, y), "top": top,
+                      "exit": f"I-45 South on-ramp at {EW_NAMES[1 if k == 0 else 6]}"})
+
+    # Lengths and synthetic exposure.
+    # Trees: denser canopy toward the north-east; flood: a band along a fake bayou line;
+    # poles: random, with a few corner poles.
+    for blk in blocks:
+        a, b = blk["a"], blk["b"]
+        blk["length_ft"] = round(dist_ft(a, b), 1)
+        mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+        local = blk["road_class"] in ("residential", "tertiary")
+        tree = (2.0 + 6.0 * (mx - XS[0]) / (XS[-1] - XS[0]) + 4 * (my - YS[0]) / (YS[-1] - YS[0]))
+        tree = max(0.0, tree * (1.0 if local else 0.35) + rng.uniform(-1.5, 1.5))
+        bayou_d = abs((my - 29.8095) - 0.55 * (mx + 95.3530))  # diagonal "bayou"
+        flood = max(0.0, 3.0 * (1 - bayou_d / 0.0016)) if bayou_d < 0.0016 else 0.0
+        if flood == 0 and rng.random() < 0.12:
+            flood = 1.0 * rng.random()  # scattered community flooding
+        pole = rng.choice([0, 0, 0, 0.3, 0.6, 1.0, 1.5]) if blk["crit_rank"] < 5 else 0.0
+        blk["tree_exp"] = round(tree, 2)
+        blk["flood_exp"] = round(min(flood, 3.0), 2)
+        blk["pole_exp"] = round(pole, 2)
+
+    for key in ("tree", "flood", "pole"):
+        ranks = pct_rank([b[f"{key}_exp"] for b in blocks])
+        for b, r in zip(blocks, ranks):
+            b[f"{key}_pct"] = r
+    for b in blocks:
+        t = 0.45 * b["tree_pct"] + 0.45 * b["flood_pct"] + 0.10 * b["pole_pct"]
+        b["total_pct"] = round(t, 1)
+        b["total_level"] = "low" if t < 45 else ("moderate" if t < 65 else "high")
+        b["on_route"] = 0
+
+    # Graph for routing: nodes are rounded endpoints; edges are blocks.
+    # The main lanes are not part of the graph: a route ends at an on-ramp start.
+    def key(p):
+        return (round(p[0], 6), round(p[1], 6))
+
+    graph: dict = {}
+    for idx, blk in enumerate(blocks):
+        if blk["road_class"] == "motorway":
+            continue
+        a, b = key(blk["a"]), key(blk["b"])
+        # Criticality-style routing cost: prefer bigger roads a little.
+        w = blk["length_ft"] * (1.0 - 0.08 * (blk["crit_rank"] - 1))
+        graph.setdefault(a, []).append((b, w, idx))
+        graph.setdefault(b, []).append((a, w, idx))
+
+    ramp_by_node = {key(r["node"]): r for r in ramps}
+    ramp_block = {key(blocks[i]["a"]): i for i, blk in enumerate(blocks)
+                  if blk["subclass"] == "link"}
+
+    def route_from(start_idx):
+        """Dijkstra from both ends of the home block to the nearest on-ramp start."""
+        blk = blocks[start_idx]
+        dist, prev = {}, {}
+        pq = []
+        for end in (key(blk["a"]), key(blk["b"])):
+            half = blk["length_ft"] / 2
+            dist[end] = half
+            prev[end] = None
+            heapq.heappush(pq, (half, end))
+        while pq:
+            d, u = heapq.heappop(pq)
+            if d > dist.get(u, math.inf):
+                continue
+            if u in ramp_by_node:
+                path = [start_idx]
+                edges = []
+                n = u
+                while prev[n] is not None:
+                    pn, ei = prev[n]
+                    edges.append(ei)
+                    n = pn
+                path += list(reversed(edges))
+                path.append(ramp_block[u])
+                length = sum(blocks[i]["length_ft"] for i in path[1:]) + blk["length_ft"] / 2
+                return path, ramp_by_node[u], length
+            for v, w, ei in graph.get(u, []):
+                nd = d + w
+                if nd < dist.get(v, math.inf):
+                    dist[v] = nd
+                    prev[v] = (u, ei)
+                    heapq.heappush(pq, (nd, v))
+        raise RuntimeError("no route")
+
+    # Addresses: two homes per residential/tertiary block inside the grid.
+    addresses, routes = [], {}
+    for idx, blk in enumerate(blocks):
+        if blk["road_class"] not in ("residential", "tertiary"):
+            continue
+        a, b = blk["a"], blk["b"]
+        if min(a[0], b[0]) < XS[0] - 1e-9:
+            continue  # stub west of the grid, next to the feeder
+        ns = abs(a[0] - b[0]) < 1e-9
+        # Block number: Houston-like hundreds from the grid index.
+        if ns:
+            j = YS.index(min(a[1], b[1]))
+            base = 1100 + 100 * j
+        else:
+            i = XS.index(min(a[0], b[0]))
+            base = 4500 + 100 * i
+        for side, t in ((0, 0.3), (1, 0.7)):
+            num = base + 2 * rng.randint(1, 20) + (1 if side else 0)
+            off = 0.00012 * (1 if side else -1)
+            lon = a[0] + (b[0] - a[0]) * t + (off if ns else 0)
+            lat = a[1] + (b[1] - a[1]) * t + (0 if ns else off)
+            route_id = f"r_{blk['block_id']}"
+            if route_id not in routes:
+                path, ramp, length = route_from(idx)
+                routes[route_id] = {
+                    "blocks": [blocks[i]["block_id"] for i in path],
+                    "exit": ramp["exit"],
+                    "exit_lonlat": [round(ramp["node"][0], 6), round(ramp["node"][1], 6)],
+                    "length_ft": round(length, 0),
+                }
+                for i in path:
+                    blocks[i]["on_route"] = 1
+            addresses.append({
+                "id": f"a{len(addresses) + 1:05d}",
+                "label": f"{num} {blk['name']}",
+                "lon": round(lon, 6), "lat": round(lat, 6),
+                "area_id": "cc_fixture_lindale",
+                "route_id": route_id,
+            })
+    addresses.sort(key=lambda r: (r["label"].split(" ", 1)[1], int(r["label"].split(" ")[0])))
+
+    # Poles along local blocks, some at corners.
+    poles = []
+    for blk in blocks:
+        if blk["pole_exp"] <= 0:
+            continue
+        n = max(1, int(blk["pole_exp"] * blk["length_ft"] / 100))
+        for k in range(n):
+            corner = k == 0 and rng.random() < 0.3
+            t = 0.02 if corner else rng.uniform(0.15, 0.85)
+            a, b = blk["a"], blk["b"]
+            ns = abs(a[0] - b[0]) < 1e-9
+            off = 0.00005
+            lon = a[0] + (b[0] - a[0]) * t + (off if ns else 0)
+            lat = a[1] + (b[1] - a[1]) * t + (0 if ns else off)
+            src = rng.choice(["osm", "osm", "overture"])
+            poles.append({"type": "Feature",
+                          "properties": {"pole_id": f"p{len(poles) + 1:05d}", "source": src,
+                                         "corner": corner},
+                          "geometry": {"type": "Point",
+                                       "coordinates": [round(lon, 6), round(lat, 6)]}})
+
+    def bbox(coords):
+        xs = [c[0] for c in coords]
+        ys = [c[1] for c in coords]
+        return [round(min(xs), 6), round(min(ys), 6), round(max(xs), 6), round(max(ys), 6)]
+
+    def rect(w, s, e, n):
+        return [[w, s], [e, s], [e, n], [w, n], [w, s]]
+
+    lp = rect(XS[0] - 0.0004, YS[0] - 0.0004, XS[-1] + 0.0004, YS[-1] + 0.0004)
+    fh = rect(XS[-1] + 0.0010, YS[0], XS[-1] + 0.0110, YS[-1] - 0.002)
+    sn = rect(FEEDER_X - 0.004, YS[0] - 0.010, XS[-1] + 0.014, YS[-1] + 0.008)
+    areas = {"type": "FeatureCollection", "features": [
+        {"type": "Feature",
+         "properties": {"area_id": "cc_fixture_lindale", "name": "Lindale Park (fixture)",
+                        "kind": "civic_club", "bbox": bbox(lp), "built": True},
+         "geometry": {"type": "Polygon", "coordinates": [lp]}},
+        {"type": "Feature",
+         "properties": {"area_id": "cc_fixture_heights", "name": "Fixture Heights",
+                        "kind": "civic_club", "bbox": bbox(fh), "built": False},
+         "geometry": {"type": "Polygon", "coordinates": [fh]}},
+        {"type": "Feature",
+         "properties": {"area_id": "sn_fixture_northside", "name": "Northside (fixture)",
+                        "kind": "super_neighborhood", "bbox": bbox(sn), "built": True},
+         "geometry": {"type": "Polygon", "coordinates": [sn]}},
+    ]}
+
+    meta = {
+        "built_at": "2026-12-12T00:00:00Z (FIXTURE)",
+        "scoring_extent": "Fixture grid only (synthetic). Real runs: City of Houston.",
+        "fixture": True,
+        "sources": [
+            {"name": "Overture Maps transportation segments", "provider": "Overture Maps Foundation",
+             "url": "https://docs.overturemaps.org/", "date": "release 2026-11-18.0",
+             "license": "ODbL", "note": "Fixture: street grid and names are invented."},
+            {"name": "Civic clubs and super neighborhoods", "provider": "City of Houston",
+             "url": "https://services.arcgis.com/NummVBqZSIJKUeVR/arcgis/rest/services/COH_Civic_Clubs_view/FeatureServer/5",
+             "date": "fixture", "license": "City of Houston open data",
+             "note": "Fixture: boundaries are rectangles."},
+            {"name": "Canopy height model v2", "provider": "Meta / World Resources Institute",
+             "url": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/", "date": "fixture",
+             "license": "CC BY 4.0", "note": "Fixture: tree exposure values are synthetic."},
+            {"name": "MAAPNext flood hazard zones", "provider": "Harris County Flood Control District",
+             "url": "https://www.maapnext.org/", "date": "fixture", "license": "Terms pending",
+             "note": "Used for scoring only; polygons are not published."},
+            {"name": "Power poles", "provider": "OpenStreetMap contributors; Overture Maps",
+             "url": "https://www.openstreetmap.org/copyright", "date": "fixture", "license": "ODbL",
+             "note": "Potential hazard only (watch for). Fixture: positions are synthetic."},
+        ],
+    }
+
+    roads_fc = {"type": "FeatureCollection", "features": [
+        {"type": "Feature",
+         "properties": {k: v for k, v in b.items() if k not in ("coords", "a", "b")},
+         "geometry": {"type": "LineString", "coordinates": b["coords"]}} for b in blocks]}
+    extras = extend(blocks, routes, addresses, poles, ramps, areas, meta)
+    return roads_fc, {"routes": routes}, {"addresses": addresses}, areas, \
+        {"type": "FeatureCollection", "features": poles}, meta, extras
+
+
+def seg_dist_ft(p, a, b):
+    """Distance in feet from point p to segment a-b (local equirectangular)."""
+    lat = math.radians(p[1])
+    kx, ky = math.cos(lat) * 111_320 * FEET_PER_M, 110_574 * FEET_PER_M
+    px, py = p[0] * kx, p[1] * ky
+    ax, ay, bx, by = a[0] * kx, a[1] * ky, b[0] * kx, b[1] * ky
+    dx, dy = bx - ax, by - ay
+    t = 0.0 if dx == dy == 0 else max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)))
+    return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+
+
+def flood_zone(v):
+    if v <= 0:
+        return None
+    return "Extreme" if v >= 2.5 else "High" if v >= 1.5 else "Moderate" if v >= 0.75 else "Community"
+
+
+def extend(blocks, routes, addresses, poles, ramps, areas, meta):
+    """Contract 'Additions': route counts, nearest places, buildings, places, on-ramps, all areas."""
+    by_id = {b["block_id"]: b for b in blocks}
+    weight = {"Extreme": 3, "High": 2, "Moderate": 1, "Community": 1}
+    for r in routes.values():
+        rb = [by_id[i] for i in r["blocks"]]
+        trees = sum(round(b["tree_exp"] * b["length_ft"] / 100 * 0.35) for b in rb
+                    if b["road_class"] != "motorway")
+        npoles = sum(1 for p in poles
+                     if any(seg_dist_ft(p["geometry"]["coordinates"], b["a"], b["b"]) <= 35 for b in rb))
+        flood_ft = {"Extreme": 0, "High": 0, "Moderate": 0, "Community": 0}
+        for b in rb:
+            z = flood_zone(b["flood_exp"])
+            if z:
+                flood_ft[z] += round(b["length_ft"] * min(1.0, 0.4 + b["flood_exp"] / 5))
+        worst = max((z for z, v in flood_ft.items() if v > 0), key=lambda z: weight[z], default=None)
+        r["counts"] = {"trees": int(trees), "poles": npoles, "flood_ft": flood_ft, "flood_worst": worst}
+
+    place_specs = [
+        ("gas", "Fixture Fuel #1", -95.3462, 29.8072, "4610 Irvine Blvd"),
+        ("gas", "Northside Gas & Go (fixture)", -95.3586, 29.8101, "1305 Juniper St"),
+        ("gas", "Quick Stop Fuel (fixture)", -95.3446, 29.8158, "5021 Irvine Blvd"),
+        ("grocery", "Corner Market (fixture)", -95.3523, 29.8102, "1408 Juniper St"),
+        ("grocery", "Fresh Fixture Grocery", -95.3462, 29.8131, "4890 Irvine Blvd"),
+        ("grocery", "Laurel Food Store (fixture)", -95.3607, 29.8068, "1002 Laurel St"),
+    ]
+    places = [{"type": "Feature",
+               "properties": {"place_id": f"pl{i + 1:03d}", "name": n, "kind": k, "address": ad},
+               "geometry": {"type": "Point", "coordinates": [x, y]}}
+              for i, (k, n, x, y, ad) in enumerate(place_specs)]
+    onramps = [{"type": "Feature",
+                "properties": {"exit_id": f"x{i + 1:02d}", "name": r["exit"], "highway": "I-45"},
+                "geometry": {"type": "Point", "coordinates": [round(r["node"][0], 6), round(r["node"][1], 6)]}}
+               for i, r in enumerate(ramps)]
+
+    def nearest(a, feats, namekey="name"):
+        best = min(feats, key=lambda f: dist_ft((a["lon"], a["lat"]), f["geometry"]["coordinates"]))
+        c = best["geometry"]["coordinates"]
+        return {"name": best["properties"][namekey], "lon": c[0], "lat": c[1],
+                "dist_ft": round(dist_ft((a["lon"], a["lat"]), c))}
+
+    for a in addresses:
+        a["nearest"] = {
+            "gas": nearest(a, [p for p in places if p["properties"]["kind"] == "gas"]),
+            "grocery": nearest(a, [p for p in places if p["properties"]["kind"] == "grocery"]),
+            "onramp": nearest(a, onramps),
+        }
+    meta["nearest_distance"] = "straight-line (fixture)"
+
+    # Buildings: a house footprint next to every address, plus a box at every place.
+    bfeats = []
+
+    def box(cx, cy, w_m, h_m, height):
+        dx = w_m / 2 / (111_320 * math.cos(math.radians(cy)))
+        dy = h_m / 2 / 110_574
+        ring = [[cx - dx, cy - dy], [cx + dx, cy - dy], [cx + dx, cy + dy], [cx - dx, cy + dy], [cx - dx, cy - dy]]
+        bfeats.append({"type": "Feature", "properties": {"height": height},
+                       "geometry": {"type": "Polygon", "coordinates": [[[round(x, 7), round(y, 7)] for x, y in ring]]}})
+
+    for a in addresses:
+        ns = a["label"].split(" ", 1)[1] in NS_NAMES
+        lon = a["lon"] + (0.00008 if ns and a["lon"] > round(a["lon"], 3) else 0)
+        box(a["lon"], a["lat"], 12 if ns else 16, 16 if ns else 12, round(rng.uniform(4, 8), 1))
+        for k in (-1, 1):  # neighbours on the same side
+            off = 0.00022 * k
+            box(a["lon"] + (0 if ns else off), a["lat"] + (off if ns else 0), 11, 11, round(rng.uniform(4, 7), 1))
+    for p in places:
+        x, y = p["geometry"]["coordinates"]
+        box(x + 0.0001, y + 0.0001, 30, 22, 6.0)
+
+    # All Houston neighborhoods (fixture): a coarse grid of invented areas, plus the scored ones.
+    all_feats = []
+    names = ["Acres Homes", "Greenspoint", "Kashmere", "Fifth Ward", "Second Ward", "Montrose",
+             "Heights", "Spring Branch", "Sharpstown", "Alief", "Gulfton", "Third Ward",
+             "Sunnyside", "South Park", "Edgebrook", "Clear Lake", "Kingwood", "Westchase",
+             "Braeburn", "Magnolia Park", "Denver Harbor", "Settegast", "Trinity Gardens", "Northshore"]
+    w0, s0, nx, ny, step = -95.62, 29.62, 6, 4, 0.075
+    k = 0
+    for j in range(ny):
+        for i in range(nx):
+            w, s = w0 + i * step, s0 + j * step
+            e, n = w + step * 0.96, s + step * 0.96
+            ring = [[w, s], [e, s], [e, n], [w, n], [w, s]]
+            ring = [[round(x, 4), round(y, 4)] for x, y in ring]
+            # leave a hole in the grid where the scored fixture areas sit
+            if w < XS[0] < e and s < YS[0] < n:
+                continue
+            all_feats.append({"type": "Feature",
+                              "properties": {"area_id": f"sn_fixture_{k:02d}", "name": f"{names[k % len(names)]} (fixture)",
+                                             "kind": "super_neighborhood",
+                                             "bbox": [ring[0][0], ring[0][1], ring[2][0], ring[2][1]], "built": False},
+                              "geometry": {"type": "Polygon", "coordinates": [ring]}})
+            k += 1
+    all_areas = {"type": "FeatureCollection", "features": areas["features"] + all_feats}
+    return {
+        "places.geojson": {"type": "FeatureCollection", "features": places},
+        "onramps.geojson": {"type": "FeatureCollection", "features": onramps},
+        "all_areas.geojson": all_areas,
+        "_buildings": {"type": "FeatureCollection", "features": bfeats},
+    }
+
+
+def flood_fixture():
+    """Two smoothed-looking polygons along the fake bayou, plus one community-flooding patch."""
+    feats = []
+
+    def band(width, zone, weight):
+        pts_l, pts_r = [], []
+        for k in range(21):
+            x = XS[0] - 0.001 + k * (XS[-1] - XS[0] + 0.002) / 20
+            y = 29.8095 + 0.55 * (x + 95.3530) + 0.0002 * math.sin(k / 2)
+            pts_l.append([round(x, 6), round(y + width, 6)])
+            pts_r.append([round(x, 6), round(y - width, 6)])
+        ring = pts_l + list(reversed(pts_r)) + [pts_l[0]]
+        feats.append({"type": "Feature", "properties": {"zone": zone, "weight": weight},
+                      "geometry": {"type": "Polygon", "coordinates": [ring]}})
+
+    band(0.0016, "Moderate", 1)
+    band(0.0010, "High", 2)
+    band(0.0004, "Extreme", 3)
+    c = [-95.3485, 29.8150]
+    ring = [[round(c[0] + 0.0008 * math.cos(t / 8 * math.pi), 6),
+             round(c[1] + 0.0006 * math.sin(t / 8 * math.pi), 6)] for t in range(16)]
+    ring.append(ring[0])
+    feats.append({"type": "Feature", "properties": {"zone": "Community", "weight": 1},
+                  "geometry": {"type": "Polygon", "coordinates": [ring]}})
+    return {"type": "FeatureCollection", "features": feats}
+
+
+def tippecanoe(geojson: dict, out: Path, layer: str, minzoom: int = 10):
+    if not shutil.which("tippecanoe"):
+        raise SystemExit("tippecanoe not found on PATH")
+    with tempfile.TemporaryDirectory() as td:
+        src = Path(td) / f"{layer}.geojson"
+        src.write_text(json.dumps(geojson))
+        subprocess.run(["tippecanoe", "-q", "-o", str(out), "-l", layer, f"-Z{minzoom}", "-z16",
+                        "-r1", "--no-feature-limit", "--no-tile-size-limit",
+                        "--no-simplification-of-shared-nodes", "--force", str(src)], check=True)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--flood", action="store_true",
+                    help="also write web/private/flood.pmtiles if it does not exist (never public)")
+    args = ap.parse_args()
+    OUT.mkdir(parents=True, exist_ok=True)
+    roads, routes, addresses, areas, poles, meta, extras = build()
+    tippecanoe(roads, OUT / "roads.pmtiles", "blocks")
+    tippecanoe(extras.pop("_buildings"), OUT / "buildings.pmtiles", "buildings", minzoom=13)
+    for name, obj in extras.items():
+        (OUT / name).write_text(json.dumps(obj, indent=1) + "\n")
+    for name, obj in (("routes.json", routes), ("addresses.json", addresses),
+                      ("areas.geojson", areas), ("poles.geojson", poles), ("meta.json", meta)):
+        (OUT / name).write_text(json.dumps(obj, indent=1) + "\n")
+    print(f"fixtures: {len(roads['features'])} blocks, {len(routes['routes'])} routes, "
+          f"{len(addresses['addresses'])} addresses, {len(poles['features'])} poles -> {OUT}")
+    if args.flood:
+        target = PRIVATE / "flood.pmtiles"
+        if target.exists():
+            print(f"{target} exists; left untouched")
+        else:
+            PRIVATE.mkdir(parents=True, exist_ok=True)
+            tippecanoe(flood_fixture(), target, "flood")
+            print(f"wrote FIXTURE {target} (gitignored, never published)")
+
+
+if __name__ == "__main__":
+    main()

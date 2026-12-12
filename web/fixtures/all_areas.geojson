@@ -1,0 +1,1097 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "cc_fixture_lindale",
+    "name": "Lindale Park (fixture)",
+    "kind": "civic_club",
+    "bbox": [
+     -95.3604,
+     29.8036,
+     -95.3456,
+     29.8164
+    ],
+    "built": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.3604,
+       29.8036
+      ],
+      [
+       -95.3456,
+       29.8036
+      ],
+      [
+       -95.3456,
+       29.816399999999998
+      ],
+      [
+       -95.3604,
+       29.816399999999998
+      ],
+      [
+       -95.3604,
+       29.8036
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "cc_fixture_heights",
+    "name": "Fixture Heights",
+    "kind": "civic_club",
+    "bbox": [
+     -95.345,
+     29.804,
+     -95.335,
+     29.814
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.345,
+       29.804
+      ],
+      [
+       -95.33500000000001,
+       29.804
+      ],
+      [
+       -95.33500000000001,
+       29.814
+      ],
+      [
+       -95.345,
+       29.814
+      ],
+      [
+       -95.345,
+       29.804
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_northside",
+    "name": "Northside (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.366,
+     29.794,
+     -95.332,
+     29.824
+    ],
+    "built": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.366,
+       29.793999999999997
+      ],
+      [
+       -95.33200000000001,
+       29.793999999999997
+      ],
+      [
+       -95.33200000000001,
+       29.823999999999998
+      ],
+      [
+       -95.366,
+       29.823999999999998
+      ],
+      [
+       -95.366,
+       29.793999999999997
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_00",
+    "name": "Acres Homes (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.62,
+     29.62,
+     -95.548,
+     29.692
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.62,
+       29.62
+      ],
+      [
+       -95.548,
+       29.62
+      ],
+      [
+       -95.548,
+       29.692
+      ],
+      [
+       -95.62,
+       29.692
+      ],
+      [
+       -95.62,
+       29.62
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_01",
+    "name": "Greenspoint (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.545,
+     29.62,
+     -95.473,
+     29.692
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.545,
+       29.62
+      ],
+      [
+       -95.473,
+       29.62
+      ],
+      [
+       -95.473,
+       29.692
+      ],
+      [
+       -95.545,
+       29.692
+      ],
+      [
+       -95.545,
+       29.62
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_02",
+    "name": "Kashmere (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.47,
+     29.62,
+     -95.398,
+     29.692
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.47,
+       29.62
+      ],
+      [
+       -95.398,
+       29.62
+      ],
+      [
+       -95.398,
+       29.692
+      ],
+      [
+       -95.47,
+       29.692
+      ],
+      [
+       -95.47,
+       29.62
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_03",
+    "name": "Fifth Ward (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.395,
+     29.62,
+     -95.323,
+     29.692
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.395,
+       29.62
+      ],
+      [
+       -95.323,
+       29.62
+      ],
+      [
+       -95.323,
+       29.692
+      ],
+      [
+       -95.395,
+       29.692
+      ],
+      [
+       -95.395,
+       29.62
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_04",
+    "name": "Second Ward (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.32,
+     29.62,
+     -95.248,
+     29.692
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.32,
+       29.62
+      ],
+      [
+       -95.248,
+       29.62
+      ],
+      [
+       -95.248,
+       29.692
+      ],
+      [
+       -95.32,
+       29.692
+      ],
+      [
+       -95.32,
+       29.62
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_05",
+    "name": "Montrose (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.245,
+     29.62,
+     -95.173,
+     29.692
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.245,
+       29.62
+      ],
+      [
+       -95.173,
+       29.62
+      ],
+      [
+       -95.173,
+       29.692
+      ],
+      [
+       -95.245,
+       29.692
+      ],
+      [
+       -95.245,
+       29.62
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_06",
+    "name": "Heights (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.62,
+     29.695,
+     -95.548,
+     29.767
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.62,
+       29.695
+      ],
+      [
+       -95.548,
+       29.695
+      ],
+      [
+       -95.548,
+       29.767
+      ],
+      [
+       -95.62,
+       29.767
+      ],
+      [
+       -95.62,
+       29.695
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_07",
+    "name": "Spring Branch (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.545,
+     29.695,
+     -95.473,
+     29.767
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.545,
+       29.695
+      ],
+      [
+       -95.473,
+       29.695
+      ],
+      [
+       -95.473,
+       29.767
+      ],
+      [
+       -95.545,
+       29.767
+      ],
+      [
+       -95.545,
+       29.695
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_08",
+    "name": "Sharpstown (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.47,
+     29.695,
+     -95.398,
+     29.767
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.47,
+       29.695
+      ],
+      [
+       -95.398,
+       29.695
+      ],
+      [
+       -95.398,
+       29.767
+      ],
+      [
+       -95.47,
+       29.767
+      ],
+      [
+       -95.47,
+       29.695
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_09",
+    "name": "Alief (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.395,
+     29.695,
+     -95.323,
+     29.767
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.395,
+       29.695
+      ],
+      [
+       -95.323,
+       29.695
+      ],
+      [
+       -95.323,
+       29.767
+      ],
+      [
+       -95.395,
+       29.767
+      ],
+      [
+       -95.395,
+       29.695
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_10",
+    "name": "Gulfton (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.32,
+     29.695,
+     -95.248,
+     29.767
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.32,
+       29.695
+      ],
+      [
+       -95.248,
+       29.695
+      ],
+      [
+       -95.248,
+       29.767
+      ],
+      [
+       -95.32,
+       29.767
+      ],
+      [
+       -95.32,
+       29.695
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_11",
+    "name": "Third Ward (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.245,
+     29.695,
+     -95.173,
+     29.767
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.245,
+       29.695
+      ],
+      [
+       -95.173,
+       29.695
+      ],
+      [
+       -95.173,
+       29.767
+      ],
+      [
+       -95.245,
+       29.767
+      ],
+      [
+       -95.245,
+       29.695
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_12",
+    "name": "Sunnyside (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.62,
+     29.77,
+     -95.548,
+     29.842
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.62,
+       29.77
+      ],
+      [
+       -95.548,
+       29.77
+      ],
+      [
+       -95.548,
+       29.842
+      ],
+      [
+       -95.62,
+       29.842
+      ],
+      [
+       -95.62,
+       29.77
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_13",
+    "name": "South Park (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.545,
+     29.77,
+     -95.473,
+     29.842
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.545,
+       29.77
+      ],
+      [
+       -95.473,
+       29.77
+      ],
+      [
+       -95.473,
+       29.842
+      ],
+      [
+       -95.545,
+       29.842
+      ],
+      [
+       -95.545,
+       29.77
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_14",
+    "name": "Edgebrook (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.47,
+     29.77,
+     -95.398,
+     29.842
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.47,
+       29.77
+      ],
+      [
+       -95.398,
+       29.77
+      ],
+      [
+       -95.398,
+       29.842
+      ],
+      [
+       -95.47,
+       29.842
+      ],
+      [
+       -95.47,
+       29.77
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_15",
+    "name": "Clear Lake (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.32,
+     29.77,
+     -95.248,
+     29.842
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.32,
+       29.77
+      ],
+      [
+       -95.248,
+       29.77
+      ],
+      [
+       -95.248,
+       29.842
+      ],
+      [
+       -95.32,
+       29.842
+      ],
+      [
+       -95.32,
+       29.77
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_16",
+    "name": "Kingwood (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.245,
+     29.77,
+     -95.173,
+     29.842
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.245,
+       29.77
+      ],
+      [
+       -95.173,
+       29.77
+      ],
+      [
+       -95.173,
+       29.842
+      ],
+      [
+       -95.245,
+       29.842
+      ],
+      [
+       -95.245,
+       29.77
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_17",
+    "name": "Westchase (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.62,
+     29.845,
+     -95.548,
+     29.917
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.62,
+       29.845
+      ],
+      [
+       -95.548,
+       29.845
+      ],
+      [
+       -95.548,
+       29.917
+      ],
+      [
+       -95.62,
+       29.917
+      ],
+      [
+       -95.62,
+       29.845
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_18",
+    "name": "Braeburn (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.545,
+     29.845,
+     -95.473,
+     29.917
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.545,
+       29.845
+      ],
+      [
+       -95.473,
+       29.845
+      ],
+      [
+       -95.473,
+       29.917
+      ],
+      [
+       -95.545,
+       29.917
+      ],
+      [
+       -95.545,
+       29.845
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_19",
+    "name": "Magnolia Park (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.47,
+     29.845,
+     -95.398,
+     29.917
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.47,
+       29.845
+      ],
+      [
+       -95.398,
+       29.845
+      ],
+      [
+       -95.398,
+       29.917
+      ],
+      [
+       -95.47,
+       29.917
+      ],
+      [
+       -95.47,
+       29.845
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_20",
+    "name": "Denver Harbor (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.395,
+     29.845,
+     -95.323,
+     29.917
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.395,
+       29.845
+      ],
+      [
+       -95.323,
+       29.845
+      ],
+      [
+       -95.323,
+       29.917
+      ],
+      [
+       -95.395,
+       29.917
+      ],
+      [
+       -95.395,
+       29.845
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_21",
+    "name": "Settegast (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.32,
+     29.845,
+     -95.248,
+     29.917
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.32,
+       29.845
+      ],
+      [
+       -95.248,
+       29.845
+      ],
+      [
+       -95.248,
+       29.917
+      ],
+      [
+       -95.32,
+       29.917
+      ],
+      [
+       -95.32,
+       29.845
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_22",
+    "name": "Trinity Gardens (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.245,
+     29.845,
+     -95.173,
+     29.917
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.245,
+       29.845
+      ],
+      [
+       -95.173,
+       29.845
+      ],
+      [
+       -95.173,
+       29.917
+      ],
+      [
+       -95.245,
+       29.917
+      ],
+      [
+       -95.245,
+       29.845
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

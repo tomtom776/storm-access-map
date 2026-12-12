@@ -1,0 +1,131 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "cc_fixture_lindale",
+    "name": "Lindale Park (fixture)",
+    "kind": "civic_club",
+    "bbox": [
+     -95.3604,
+     29.8036,
+     -95.3456,
+     29.8164
+    ],
+    "built": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.3604,
+       29.8036
+      ],
+      [
+       -95.3456,
+       29.8036
+      ],
+      [
+       -95.3456,
+       29.816399999999998
+      ],
+      [
+       -95.3604,
+       29.816399999999998
+      ],
+      [
+       -95.3604,
+       29.8036
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "cc_fixture_heights",
+    "name": "Fixture Heights",
+    "kind": "civic_club",
+    "bbox": [
+     -95.345,
+     29.804,
+     -95.335,
+     29.814
+    ],
+    "built": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.345,
+       29.804
+      ],
+      [
+       -95.33500000000001,
+       29.804
+      ],
+      [
+       -95.33500000000001,
+       29.814
+      ],
+      [
+       -95.345,
+       29.814
+      ],
+      [
+       -95.345,
+       29.804
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "sn_fixture_northside",
+    "name": "Northside (fixture)",
+    "kind": "super_neighborhood",
+    "bbox": [
+     -95.366,
+     29.794,
+     -95.332,
+     29.824
+    ],
+    "built": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -95.366,
+       29.793999999999997
+      ],
+      [
+       -95.33200000000001,
+       29.793999999999997
+      ],
+      [
+       -95.33200000000001,
+       29.823999999999998
+      ],
+      [
+       -95.366,
+       29.823999999999998
+      ],
+      [
+       -95.366,
+       29.793999999999997
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

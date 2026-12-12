@@ -1,0 +1,48 @@
+{
+ "built_at": "2026-12-12T00:00:00Z (FIXTURE)",
+ "scoring_extent": "Fixture grid only (synthetic). Real runs: City of Houston.",
+ "fixture": true,
+ "sources": [
+  {
+   "name": "Overture Maps transportation segments",
+   "provider": "Overture Maps Foundation",
+   "url": "https://docs.overturemaps.org/",
+   "date": "release 2026-11-18.0",
+   "license": "ODbL",
+   "note": "Fixture: street grid and names are invented."
+  },
+  {
+   "name": "Civic clubs and super neighborhoods",
+   "provider": "City of Houston",
+   "url": "https://services.arcgis.com/NummVBqZSIJKUeVR/arcgis/rest/services/COH_Civic_Clubs_view/FeatureServer/5",
+   "date": "fixture",
+   "license": "City of Houston open data",
+   "note": "Fixture: boundaries are rectangles."
+  },
+  {
+   "name": "Canopy height model v2",
+   "provider": "Meta / World Resources Institute",
+   "url": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/",
+   "date": "fixture",
+   "license": "CC BY 4.0",
+   "note": "Fixture: tree exposure values are synthetic."
+  },
+  {
+   "name": "MAAPNext flood hazard zones",
+   "provider": "Harris County Flood Control District",
+   "url": "https://www.maapnext.org/",
+   "date": "fixture",
+   "license": "Terms pending",
+   "note": "Used for scoring only; polygons are not published."
+  },
+  {
+   "name": "Power poles",
+   "provider": "OpenStreetMap contributors; Overture Maps",
+   "url": "https://www.openstreetmap.org/copyright",
+   "date": "fixture",
+   "license": "ODbL",
+   "note": "Potential hazard only (watch for). Fixture: positions are synthetic."
+  }
+ ],
+ "nearest_distance": "straight-line (fixture)"
+}

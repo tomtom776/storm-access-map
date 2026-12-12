@@ -1,0 +1,6276 @@
+{
+ "addresses": [
+  {
+   "id": "a00066",
+   "label": "1103 Aspen St",
+   "lon": -95.35188,
+   "lat": 29.80505,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0005:0",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1962
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1873
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3211
+    }
+   }
+  },
+  {
+   "id": "a00065",
+   "label": "1132 Aspen St",
+   "lon": -95.35212,
+   "lat": 29.80445,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0005:0",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 2125
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2087
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3154
+    }
+   }
+  },
+  {
+   "id": "a00067",
+   "label": "1224 Aspen St",
+   "lon": -95.35212,
+   "lat": 29.80595,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0005:1",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1930
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1543
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3135
+    }
+   }
+  },
+  {
+   "id": "a00068",
+   "label": "1229 Aspen St",
+   "lon": -95.35188,
+   "lat": 29.80655,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0005:1",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1815
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1331
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3230
+    }
+   }
+  },
+  {
+   "id": "a00070",
+   "label": "1311 Aspen St",
+   "lon": -95.35188,
+   "lat": 29.80805,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0005:2",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1826
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 791
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3338
+    }
+   }
+  },
+  {
+   "id": "a00069",
+   "label": "1326 Aspen St",
+   "lon": -95.35212,
+   "lat": 29.80745,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0005:2",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1878
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 999
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3210
+    }
+   }
+  },
+  {
+   "id": "a00072",
+   "label": "1435 Aspen St",
+   "lon": -95.35188,
+   "lat": 29.80955,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0005:3",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1992
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 271
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3443
+    }
+   }
+  },
+  {
+   "id": "a00071",
+   "label": "1436 Aspen St",
+   "lon": -95.35212,
+   "lat": 29.80895,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0005:3",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1981
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 457
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3372
+    }
+   }
+  },
+  {
+   "id": "a00074",
+   "label": "1521 Aspen St",
+   "lon": -95.35188,
+   "lat": 29.81105,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0005:4",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2157
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 336
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3284
+    }
+   }
+  },
+  {
+   "id": "a00073",
+   "label": "1532 Aspen St",
+   "lon": -95.35212,
+   "lat": 29.81045,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0005:4",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2057
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 107
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3265
+    }
+   }
+  },
+  {
+   "id": "a00075",
+   "label": "1608 Aspen St",
+   "lon": -95.35212,
+   "lat": 29.81195,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0005:5",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2160
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 637
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3154
+    }
+   }
+  },
+  {
+   "id": "a00076",
+   "label": "1611 Aspen St",
+   "lon": -95.35188,
+   "lat": 29.81255,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0005:5",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2308
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 863
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3211
+    }
+   }
+  },
+  {
+   "id": "a00077",
+   "label": "1720 Aspen St",
+   "lon": -95.35212,
+   "lat": 29.81345,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0005:6",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2386
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1180
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3135
+    }
+   }
+  },
+  {
+   "id": "a00078",
+   "label": "1733 Aspen St",
+   "lon": -95.35188,
+   "lat": 29.81405,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0005:6",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 2393
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1403
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3229
+    }
+   }
+  },
+  {
+   "id": "a00079",
+   "label": "1830 Aspen St",
+   "lon": -95.35212,
+   "lat": 29.81495,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0005:7",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 2403
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1724
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3210
+    }
+   }
+  },
+  {
+   "id": "a00080",
+   "label": "1831 Aspen St",
+   "lon": -95.35188,
+   "lat": 29.81555,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0005:7",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 2309
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1945
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3338
+    }
+   }
+  },
+  {
+   "id": "a00017",
+   "label": "1110 Bayberry St",
+   "lon": -95.35812,
+   "lat": 29.80445,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0002:0",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2055
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1181
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1287
+    }
+   }
+  },
+  {
+   "id": "a00018",
+   "label": "1141 Bayberry St",
+   "lon": -95.35788,
+   "lat": 29.80505,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0002:0",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1846
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1096
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1316
+    }
+   }
+  },
+  {
+   "id": "a00020",
+   "label": "1227 Bayberry St",
+   "lon": -95.35788,
+   "lat": 29.80655,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0002:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1308
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 898
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1360
+    }
+   }
+  },
+  {
+   "id": "a00019",
+   "label": "1240 Bayberry St",
+   "lon": -95.35812,
+   "lat": 29.80595,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0002:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1513
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 874
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1240
+    }
+   }
+  },
+  {
+   "id": "a00021",
+   "label": "1316 Bayberry St",
+   "lon": -95.35812,
+   "lat": 29.80745,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0002:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 973
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 851
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1419
+    }
+   }
+  },
+  {
+   "id": "a00022",
+   "label": "1335 Bayberry St",
+   "lon": -95.35788,
+   "lat": 29.80805,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0002:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 778
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1002
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1600
+    }
+   }
+  },
+  {
+   "id": "a00023",
+   "label": "1412 Bayberry St",
+   "lon": -95.35812,
+   "lat": 29.80895,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0002:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 444
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1130
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1755
+    }
+   }
+  },
+  {
+   "id": "a00024",
+   "label": "1435 Bayberry St",
+   "lon": -95.35788,
+   "lat": 29.80955,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0002:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 303
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1339
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1809
+    }
+   }
+  },
+  {
+   "id": "a00026",
+   "label": "1503 Bayberry St",
+   "lon": -95.35788,
+   "lat": 29.81105,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0002:4",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 413
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1782
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1485
+    }
+   }
+  },
+  {
+   "id": "a00025",
+   "label": "1524 Bayberry St",
+   "lon": -95.35812,
+   "lat": 29.81045,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0002:4",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 198
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1556
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1539
+    }
+   }
+  },
+  {
+   "id": "a00027",
+   "label": "1604 Bayberry St",
+   "lon": -95.35812,
+   "lat": 29.81195,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0002:5",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 688
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1951
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1287
+    }
+   }
+  },
+  {
+   "id": "a00028",
+   "label": "1631 Bayberry St",
+   "lon": -95.35788,
+   "lat": 29.81255,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0002:5",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 918
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1963
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1316
+    }
+   }
+  },
+  {
+   "id": "a00029",
+   "label": "1726 Bayberry St",
+   "lon": -95.35812,
+   "lat": 29.81345,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0002:6",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1225
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2189
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1240
+    }
+   }
+  },
+  {
+   "id": "a00030",
+   "label": "1733 Bayberry St",
+   "lon": -95.35788,
+   "lat": 29.81405,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0002:6",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1451
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2253
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1360
+    }
+   }
+  },
+  {
+   "id": "a00031",
+   "label": "1814 Bayberry St",
+   "lon": -95.35812,
+   "lat": 29.81495,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0002:7",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1766
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2524
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1418
+    }
+   }
+  },
+  {
+   "id": "a00032",
+   "label": "1835 Bayberry St",
+   "lon": -95.35788,
+   "lat": 29.81555,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0002:7",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1990
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2626
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1600
+    }
+   }
+  },
+  {
+   "id": "a00156",
+   "label": "4519 Cavanaugh St",
+   "lon": -95.3586,
+   "lat": 29.80862,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0012:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 537
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 937
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1563
+    }
+   }
+  },
+  {
+   "id": "a00155",
+   "label": "4540 Cavanaugh St",
+   "lon": -95.3594,
+   "lat": 29.80838,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0012:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 674
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 706
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1331
+    }
+   }
+  },
+  {
+   "id": "a00158",
+   "label": "4635 Cavanaugh St",
+   "lon": -95.3566,
+   "lat": 29.80862,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0012:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 831
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1457
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 2052
+    }
+   }
+  },
+  {
+   "id": "a00157",
+   "label": "4636 Cavanaugh St",
+   "lon": -95.3574,
+   "lat": 29.80838,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0012:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 731
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1193
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1794
+    }
+   }
+  },
+  {
+   "id": "a00159",
+   "label": "4724 Cavanaugh St",
+   "lon": -95.3554,
+   "lat": 29.80838,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0012:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1191
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1184
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 2338
+    }
+   }
+  },
+  {
+   "id": "a00160",
+   "label": "4729 Cavanaugh St",
+   "lon": -95.3546,
+   "lat": 29.80862,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0012:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1377
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 927
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 2604
+    }
+   }
+  },
+  {
+   "id": "a00161",
+   "label": "4836 Cavanaugh St",
+   "lon": -95.3534,
+   "lat": 29.80838,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0012:4",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1762
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 747
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 2919
+    }
+   }
+  },
+  {
+   "id": "a00162",
+   "label": "4839 Cavanaugh St",
+   "lon": -95.3526,
+   "lat": 29.80862,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0012:4",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1976
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 581
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3187
+    }
+   }
+  },
+  {
+   "id": "a00164",
+   "label": "4919 Cavanaugh St",
+   "lon": -95.3506,
+   "lat": 29.80862,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0012:5",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1486
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 787
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3786
+    }
+   }
+  },
+  {
+   "id": "a00163",
+   "label": "4930 Cavanaugh St",
+   "lon": -95.3514,
+   "lat": 29.80838,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0012:5",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1703
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 719
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3518
+    }
+   }
+  },
+  {
+   "id": "a00165",
+   "label": "5018 Cavanaugh St",
+   "lon": -95.3494,
+   "lat": 29.80838,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0012:6",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1101
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1132
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 4127
+    }
+   }
+  },
+  {
+   "id": "a00166",
+   "label": "5027 Cavanaugh St",
+   "lon": -95.3486,
+   "lat": 29.80862,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0012:6",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 919
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1305
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 4395
+    }
+   }
+  },
+  {
+   "id": "a00168",
+   "label": "5113 Cavanaugh St",
+   "lon": -95.3466,
+   "lat": 29.80862,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0012:7",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 531
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 1630
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 5010
+    }
+   }
+  },
+  {
+   "id": "a00167",
+   "label": "5126 Cavanaugh St",
+   "lon": -95.3474,
+   "lat": 29.80838,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0012:7",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 573
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1687
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 4743
+    }
+   }
+  },
+  {
+   "id": "a00082",
+   "label": "1109 Cedar Glen St",
+   "lon": -95.34988,
+   "lat": 29.80505,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0006:0",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1403
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2020
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3844
+    }
+   }
+  },
+  {
+   "id": "a00081",
+   "label": "1114 Cedar Glen St",
+   "lon": -95.35012,
+   "lat": 29.80445,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0006:0",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1593
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2197
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3784
+    }
+   }
+  },
+  {
+   "id": "a00083",
+   "label": "1204 Cedar Glen St",
+   "lon": -95.35012,
+   "lat": 29.80595,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0006:1",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1322
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1689
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3768
+    }
+   }
+  },
+  {
+   "id": "a00084",
+   "label": "1235 Cedar Glen St",
+   "lon": -95.34988,
+   "lat": 29.80655,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0006:1",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1190
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1530
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3860
+    }
+   }
+  },
+  {
+   "id": "a00085",
+   "label": "1318 Cedar Glen St",
+   "lon": -95.35012,
+   "lat": 29.80745,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0006:2",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1246
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1213
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3831
+    }
+   }
+  },
+  {
+   "id": "a00086",
+   "label": "1325 Cedar Glen St",
+   "lon": -95.34988,
+   "lat": 29.80805,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0006:2",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1206
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1094
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3951
+    }
+   }
+  },
+  {
+   "id": "a00088",
+   "label": "1407 Cedar Glen St",
+   "lon": -95.34988,
+   "lat": 29.80955,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0006:3",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1445
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 802
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4040
+    }
+   }
+  },
+  {
+   "id": "a00087",
+   "label": "1432 Cedar Glen St",
+   "lon": -95.35012,
+   "lat": 29.80895,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0006:3",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1395
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 826
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3967
+    }
+   }
+  },
+  {
+   "id": "a00090",
+   "label": "1505 Cedar Glen St",
+   "lon": -95.34988,
+   "lat": 29.81105,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0006:4",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1820
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 827
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3905
+    }
+   }
+  },
+  {
+   "id": "a00089",
+   "label": "1524 Cedar Glen St",
+   "lon": -95.35012,
+   "lat": 29.81045,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0006:4",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1713
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 697
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3877
+    }
+   }
+  },
+  {
+   "id": "a00091",
+   "label": "1604 Cedar Glen St",
+   "lon": -95.35012,
+   "lat": 29.81195,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0006:5",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 2124
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 938
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3784
+    }
+   }
+  },
+  {
+   "id": "a00092",
+   "label": "1611 Cedar Glen St",
+   "lon": -95.34988,
+   "lat": 29.81255,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0006:5",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 2047
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1147
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3844
+    }
+   }
+  },
+  {
+   "id": "a00093",
+   "label": "1702 Cedar Glen St",
+   "lon": -95.35012,
+   "lat": 29.81345,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0006:6",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 1946
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 1249
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3768
+    }
+   }
+  },
+  {
+   "id": "a00094",
+   "label": "1731 Cedar Glen St",
+   "lon": -95.34988,
+   "lat": 29.81405,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0006:6",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 1790
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 1216
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3859
+    }
+   }
+  },
+  {
+   "id": "a00096",
+   "label": "1803 Cedar Glen St",
+   "lon": -95.34988,
+   "lat": 29.81555,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0006:7",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 1676
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 1466
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3950
+    }
+   }
+  },
+  {
+   "id": "a00095",
+   "label": "1820 Cedar Glen St",
+   "lon": -95.35012,
+   "lat": 29.81495,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0006:7",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 1776
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 1412
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3830
+    }
+   }
+  },
+  {
+   "id": "a00198",
+   "label": "4515 Cypress St",
+   "lon": -95.3586,
+   "lat": 29.81462,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0016:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1640
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2561
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1227
+    }
+   }
+  },
+  {
+   "id": "a00197",
+   "label": "4534 Cypress St",
+   "lon": -95.3594,
+   "lat": 29.81438,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0016:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1573
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2713
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 964
+    }
+   }
+  },
+  {
+   "id": "a00199",
+   "label": "4638 Cypress St",
+   "lon": -95.3574,
+   "lat": 29.81438,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0016:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1599
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2216
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1541
+    }
+   }
+  },
+  {
+   "id": "a00200",
+   "label": "4639 Cypress St",
+   "lon": -95.3566,
+   "lat": 29.81462,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0016:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1758
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2104
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1809
+    }
+   }
+  },
+  {
+   "id": "a00201",
+   "label": "4720 Cypress St",
+   "lon": -95.3554,
+   "lat": 29.81438,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0016:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1854
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1807
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2151
+    }
+   }
+  },
+  {
+   "id": "a00202",
+   "label": "4735 Cypress St",
+   "lon": -95.3546,
+   "lat": 29.81462,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0016:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2073
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1761
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2417
+    }
+   }
+  },
+  {
+   "id": "a00204",
+   "label": "4821 Cypress St",
+   "lon": -95.3526,
+   "lat": 29.81462,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0016:4",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2511
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1606
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3036
+    }
+   }
+  },
+  {
+   "id": "a00203",
+   "label": "4840 Cypress St",
+   "lon": -95.3534,
+   "lat": 29.81438,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0016:4",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2264
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1556
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2771
+    }
+   }
+  },
+  {
+   "id": "a00205",
+   "label": "4916 Cypress St",
+   "lon": -95.3514,
+   "lat": 29.81438,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0016:5",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 2216
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1543
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3396
+    }
+   }
+  },
+  {
+   "id": "a00206",
+   "label": "4937 Cypress St",
+   "lon": -95.3506,
+   "lat": 29.81462,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0016:5",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 1949
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 1499
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3660
+    }
+   }
+  },
+  {
+   "id": "a00207",
+   "label": "5012 Cypress St",
+   "lon": -95.3494,
+   "lat": 29.81438,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0016:6",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 1606
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 1115
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4024
+    }
+   }
+  },
+  {
+   "id": "a00208",
+   "label": "5031 Cypress St",
+   "lon": -95.3486,
+   "lat": 29.81462,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0016:6",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 1338
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 939
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4287
+    }
+   }
+  },
+  {
+   "id": "a00209",
+   "label": "5138 Cypress St",
+   "lon": -95.3474,
+   "lat": 29.81438,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0016:7",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 1026
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 600
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4654
+    }
+   }
+  },
+  {
+   "id": "a00210",
+   "label": "5141 Cypress St",
+   "lon": -95.3466,
+   "lat": 29.81462,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0016:7",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 765
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 566
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4915
+    }
+   }
+  },
+  {
+   "id": "a00212",
+   "label": "4509 Elmore St",
+   "lon": -95.3586,
+   "lat": 29.81612,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0017:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2184
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2932
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1563
+    }
+   }
+  },
+  {
+   "id": "a00211",
+   "label": "4534 Elmore St",
+   "lon": -95.3594,
+   "lat": 29.81588,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0017:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2112
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 3051
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1331
+    }
+   }
+  },
+  {
+   "id": "a00214",
+   "label": "4603 Elmore St",
+   "lon": -95.3566,
+   "lat": 29.81612,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0017:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2274
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2543
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2052
+    }
+   }
+  },
+  {
+   "id": "a00213",
+   "label": "4630 Elmore St",
+   "lon": -95.3574,
+   "lat": 29.81588,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0017:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2131
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2619
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1793
+    }
+   }
+  },
+  {
+   "id": "a00215",
+   "label": "4712 Elmore St",
+   "lon": -95.3554,
+   "lat": 29.81588,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0017:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2329
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2283
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2338
+    }
+   }
+  },
+  {
+   "id": "a00216",
+   "label": "4727 Elmore St",
+   "lon": -95.3546,
+   "lat": 29.81612,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0017:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2525
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2268
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2604
+    }
+   }
+  },
+  {
+   "id": "a00217",
+   "label": "4812 Elmore St",
+   "lon": -95.3534,
+   "lat": 29.81588,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0017:4",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2667
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2090
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2919
+    }
+   }
+  },
+  {
+   "id": "a00218",
+   "label": "4831 Elmore St",
+   "lon": -95.3526,
+   "lat": 29.81612,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0017:4",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 2538
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2150
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3186
+    }
+   }
+  },
+  {
+   "id": "a00219",
+   "label": "4902 Elmore St",
+   "lon": -95.3514,
+   "lat": 29.81588,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0017:5",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 2155
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 1932
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3518
+    }
+   }
+  },
+  {
+   "id": "a00220",
+   "label": "4909 Elmore St",
+   "lon": -95.3506,
+   "lat": 29.81612,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0017:5",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 1905
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 1773
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3786
+    }
+   }
+  },
+  {
+   "id": "a00222",
+   "label": "5007 Elmore St",
+   "lon": -95.3486,
+   "lat": 29.81612,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0017:6",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 1273
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 1334
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4394
+    }
+   }
+  },
+  {
+   "id": "a00221",
+   "label": "5034 Elmore St",
+   "lon": -95.3494,
+   "lat": 29.81588,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0017:6",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 1521
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 1430
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4127
+    }
+   }
+  },
+  {
+   "id": "a00223",
+   "label": "5110 Elmore St",
+   "lon": -95.3474,
+   "lat": 29.81588,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0017:7",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 888
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 1078
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4743
+    }
+   }
+  },
+  {
+   "id": "a00224",
+   "label": "5121 Elmore St",
+   "lon": -95.3466,
+   "lat": 29.81612,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0017:7",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 644
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 1103
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 5010
+    }
+   }
+  },
+  {
+   "id": "a00034",
+   "label": "1121 Fixture Ave",
+   "lon": -95.35588,
+   "lat": 29.80505,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0003:0",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2025
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1654
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1946
+    }
+   }
+  },
+  {
+   "id": "a00033",
+   "label": "1122 Fixture Ave",
+   "lon": -95.35612,
+   "lat": 29.80445,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0003:0",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2195
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1683
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1902
+    }
+   }
+  },
+  {
+   "id": "a00035",
+   "label": "1208 Fixture Ave",
+   "lon": -95.35612,
+   "lat": 29.80595,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0003:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1698
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1484
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1871
+    }
+   }
+  },
+  {
+   "id": "a00036",
+   "label": "1223 Fixture Ave",
+   "lon": -95.35588,
+   "lat": 29.80655,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0003:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1550
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1530
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1977
+    }
+   }
+  },
+  {
+   "id": "a00037",
+   "label": "1324 Fixture Ave",
+   "lon": -95.35612,
+   "lat": 29.80745,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0003:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1242
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1470
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1993
+    }
+   }
+  },
+  {
+   "id": "a00038",
+   "label": "1329 Fixture Ave",
+   "lon": -95.35588,
+   "lat": 29.80805,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0003:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1138
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1377
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 2149
+    }
+   }
+  },
+  {
+   "id": "a00040",
+   "label": "1403 Fixture Ave",
+   "lon": -95.35588,
+   "lat": 29.80955,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0003:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 885
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1159
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2308
+    }
+   }
+  },
+  {
+   "id": "a00039",
+   "label": "1422 Fixture Ave",
+   "lon": -95.35612,
+   "lat": 29.80895,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0003:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 890
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1293
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 2245
+    }
+   }
+  },
+  {
+   "id": "a00042",
+   "label": "1525 Fixture Ave",
+   "lon": -95.35588,
+   "lat": 29.81105,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0003:4",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 928
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1176
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2064
+    }
+   }
+  },
+  {
+   "id": "a00041",
+   "label": "1536 Fixture Ave",
+   "lon": -95.35612,
+   "lat": 29.81045,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0003:4",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 796
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1214
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2080
+    }
+   }
+  },
+  {
+   "id": "a00044",
+   "label": "1607 Fixture Ave",
+   "lon": -95.35588,
+   "lat": 29.81255,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0003:5",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1238
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1419
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1946
+    }
+   }
+  },
+  {
+   "id": "a00043",
+   "label": "1612 Fixture Ave",
+   "lon": -95.35612,
+   "lat": 29.81195,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0003:5",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1033
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1367
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1902
+    }
+   }
+  },
+  {
+   "id": "a00045",
+   "label": "1708 Fixture Ave",
+   "lon": -95.35612,
+   "lat": 29.81345,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0003:6",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1447
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1690
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1870
+    }
+   }
+  },
+  {
+   "id": "a00046",
+   "label": "1741 Fixture Ave",
+   "lon": -95.35588,
+   "lat": 29.81405,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0003:6",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1672
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1799
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1976
+    }
+   }
+  },
+  {
+   "id": "a00048",
+   "label": "1809 Fixture Ave",
+   "lon": -95.35588,
+   "lat": 29.81555,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0003:7",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2157
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2248
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2149
+    }
+   }
+  },
+  {
+   "id": "a00047",
+   "label": "1814 Fixture Ave",
+   "lon": -95.35612,
+   "lat": 29.81495,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0003:7",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1927
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2106
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1993
+    }
+   }
+  },
+  {
+   "id": "a00002",
+   "label": "1105 Hollyhock St",
+   "lon": -95.35988,
+   "lat": 29.80505,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0001:0",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1876
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 686
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 691
+    }
+   }
+  },
+  {
+   "id": "a00001",
+   "label": "1136 Hollyhock St",
+   "lon": -95.36012,
+   "lat": 29.80445,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0001:0",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2106
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 872
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 707
+    }
+   }
+  },
+  {
+   "id": "a00004",
+   "label": "1219 Hollyhock St",
+   "lon": -95.35988,
+   "lat": 29.80655,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0001:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1350
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 275
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 772
+    }
+   }
+  },
+  {
+   "id": "a00003",
+   "label": "1220 Hollyhock St",
+   "lon": -95.36012,
+   "lat": 29.80595,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0001:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1581
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 359
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 618
+    }
+   }
+  },
+  {
+   "id": "a00006",
+   "label": "1339 Hollyhock St",
+   "lon": -95.35988,
+   "lat": 29.80805,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0001:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 847
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 523
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1143
+    }
+   }
+  },
+  {
+   "id": "a00005",
+   "label": "1340 Hollyhock St",
+   "lon": -95.36012,
+   "lat": 29.80745,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0001:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1075
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 299
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 925
+    }
+   }
+  },
+  {
+   "id": "a00008",
+   "label": "1405 Hollyhock St",
+   "lon": -95.35988,
+   "lat": 29.80955,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0001:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 452
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1031
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1420
+    }
+   }
+  },
+  {
+   "id": "a00007",
+   "label": "1410 Hollyhock St",
+   "lon": -95.36012,
+   "lat": 29.80895,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0001:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 637
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 801
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1386
+    }
+   }
+  },
+  {
+   "id": "a00009",
+   "label": "1510 Hollyhock St",
+   "lon": -95.36012,
+   "lat": 29.81045,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0001:4",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 498
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1337
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1100
+    }
+   }
+  },
+  {
+   "id": "a00010",
+   "label": "1527 Hollyhock St",
+   "lon": -95.35988,
+   "lat": 29.81105,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0001:4",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 532
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1564
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 976
+    }
+   }
+  },
+  {
+   "id": "a00012",
+   "label": "1615 Hollyhock St",
+   "lon": -95.35988,
+   "lat": 29.81255,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0001:5",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 977
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 2102
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 691
+    }
+   }
+  },
+  {
+   "id": "a00011",
+   "label": "1618 Hollyhock St",
+   "lon": -95.36012,
+   "lat": 29.81195,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0001:5",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 826
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1877
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 707
+    }
+   }
+  },
+  {
+   "id": "a00013",
+   "label": "1704 Hollyhock St",
+   "lon": -95.36012,
+   "lat": 29.81345,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0001:6",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1307
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 2419
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 618
+    }
+   }
+  },
+  {
+   "id": "a00014",
+   "label": "1727 Hollyhock St",
+   "lon": -95.35988,
+   "lat": 29.81405,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0001:6",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1489
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 2643
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 772
+    }
+   }
+  },
+  {
+   "id": "a00016",
+   "label": "1827 Hollyhock St",
+   "lon": -95.35988,
+   "lat": 29.81555,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0001:7",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2018
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 3088
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1143
+    }
+   }
+  },
+  {
+   "id": "a00015",
+   "label": "1828 Hollyhock St",
+   "lon": -95.36012,
+   "lat": 29.81495,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0001:7",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1824
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 2962
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 925
+    }
+   }
+  },
+  {
+   "id": "a00142",
+   "label": "4521 Laurel St",
+   "lon": -95.3586,
+   "lat": 29.80712,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0011:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1081
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 676
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1227
+    }
+   }
+  },
+  {
+   "id": "a00141",
+   "label": "4532 Laurel St",
+   "lon": -95.3594,
+   "lat": 29.80688,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0011:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1195
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 413
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 964
+    }
+   }
+  },
+  {
+   "id": "a00143",
+   "label": "4626 Laurel St",
+   "lon": -95.3574,
+   "lat": 29.80688,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0011:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1228
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1046
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1541
+    }
+   }
+  },
+  {
+   "id": "a00144",
+   "label": "4629 Laurel St",
+   "lon": -95.3566,
+   "lat": 29.80712,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0011:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1253
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1304
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1809
+    }
+   }
+  },
+  {
+   "id": "a00146",
+   "label": "4703 Laurel St",
+   "lon": -95.3546,
+   "lat": 29.80712,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0011:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1666
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1334
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 2418
+    }
+   }
+  },
+  {
+   "id": "a00145",
+   "label": "4718 Laurel St",
+   "lon": -95.3554,
+   "lat": 29.80688,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0011:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1547
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1554
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 2151
+    }
+   }
+  },
+  {
+   "id": "a00147",
+   "label": "4806 Laurel St",
+   "lon": -95.3534,
+   "lat": 29.80688,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0011:4",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2020
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1254
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 2771
+    }
+   }
+  },
+  {
+   "id": "a00148",
+   "label": "4835 Laurel St",
+   "lon": -95.3526,
+   "lat": 29.80712,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0011:4",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 2028
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1121
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3036
+    }
+   }
+  },
+  {
+   "id": "a00150",
+   "label": "4907 Laurel St",
+   "lon": -95.3506,
+   "lat": 29.80712,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0011:5",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1395
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1240
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3660
+    }
+   }
+  },
+  {
+   "id": "a00149",
+   "label": "4932 Laurel St",
+   "lon": -95.3514,
+   "lat": 29.80688,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0011:5",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1652
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1238
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3396
+    }
+   }
+  },
+  {
+   "id": "a00152",
+   "label": "5009 Laurel St",
+   "lon": -95.3486,
+   "lat": 29.80712,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0011:6",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 761
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1620
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 4287
+    }
+   }
+  },
+  {
+   "id": "a00151",
+   "label": "5024 Laurel St",
+   "lon": -95.3494,
+   "lat": 29.80688,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0011:6",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1021
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1515
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 4024
+    }
+   }
+  },
+  {
+   "id": "a00153",
+   "label": "5114 Laurel St",
+   "lon": -95.3474,
+   "lat": 29.80688,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0011:7",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 398
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1965
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 4654
+    }
+   }
+  },
+  {
+   "id": "a00154",
+   "label": "5141 Laurel St",
+   "lon": -95.3466,
+   "lat": 29.80712,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0011:7",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 130
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2124
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 4916
+    }
+   }
+  },
+  {
+   "id": "a00050",
+   "label": "1111 Linden St",
+   "lon": -95.35388,
+   "lat": 29.80505,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0004:0",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2365
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1934
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 2578
+    }
+   }
+  },
+  {
+   "id": "a00049",
+   "label": "1120 Linden St",
+   "lon": -95.35412,
+   "lat": 29.80445,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0004:0",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2493
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2164
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 2526
+    }
+   }
+  },
+  {
+   "id": "a00052",
+   "label": "1205 Linden St",
+   "lon": -95.35388,
+   "lat": 29.80655,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0004:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1974
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1416
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 2601
+    }
+   }
+  },
+  {
+   "id": "a00051",
+   "label": "1236 Linden St",
+   "lon": -95.35412,
+   "lat": 29.80595,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0004:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2069
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1646
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 2503
+    }
+   }
+  },
+  {
+   "id": "a00054",
+   "label": "1317 Linden St",
+   "lon": -95.35388,
+   "lat": 29.80805,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0004:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1670
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 927
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 2735
+    }
+   }
+  },
+  {
+   "id": "a00053",
+   "label": "1320 Linden St",
+   "lon": -95.35412,
+   "lat": 29.80745,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0004:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1715
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1152
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 2595
+    }
+   }
+  },
+  {
+   "id": "a00055",
+   "label": "1428 Linden St",
+   "lon": -95.35412,
+   "lat": 29.80895,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0004:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1480
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 734
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 2793
+    }
+   }
+  },
+  {
+   "id": "a00056",
+   "label": "1441 Linden St",
+   "lon": -95.35388,
+   "lat": 29.80955,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0004:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1509
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 553
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2861
+    }
+   }
+  },
+  {
+   "id": "a00058",
+   "label": "1523 Linden St",
+   "lon": -95.35388,
+   "lat": 29.81105,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0004:4",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1535
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 588
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2669
+    }
+   }
+  },
+  {
+   "id": "a00057",
+   "label": "1534 Linden St",
+   "lon": -95.35412,
+   "lat": 29.81045,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0004:4",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1425
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 584
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2663
+    }
+   }
+  },
+  {
+   "id": "a00059",
+   "label": "1630 Linden St",
+   "lon": -95.35412,
+   "lat": 29.81195,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0004:5",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1570
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 858
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2526
+    }
+   }
+  },
+  {
+   "id": "a00060",
+   "label": "1637 Linden St",
+   "lon": -95.35388,
+   "lat": 29.81255,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0004:5",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1740
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 989
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2578
+    }
+   }
+  },
+  {
+   "id": "a00062",
+   "label": "1715 Linden St",
+   "lon": -95.35388,
+   "lat": 29.81405,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0004:6",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2071
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1484
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2601
+    }
+   }
+  },
+  {
+   "id": "a00061",
+   "label": "1730 Linden St",
+   "lon": -95.35412,
+   "lat": 29.81345,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0004:6",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1869
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1313
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2502
+    }
+   }
+  },
+  {
+   "id": "a00063",
+   "label": "1802 Linden St",
+   "lon": -95.35412,
+   "lat": 29.81495,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0004:7",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2261
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1817
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2595
+    }
+   }
+  },
+  {
+   "id": "a00064",
+   "label": "1839 Linden St",
+   "lon": -95.35388,
+   "lat": 29.81555,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0004:7",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2479
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2004
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2734
+    }
+   }
+  },
+  {
+   "id": "a00128",
+   "label": "4505 Magnolia St",
+   "lon": -95.3586,
+   "lat": 29.80562,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0010:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1625
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 791
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1078
+    }
+   }
+  },
+  {
+   "id": "a00127",
+   "label": "4536 Magnolia St",
+   "lon": -95.3594,
+   "lat": 29.80538,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0010:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1731
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 660
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 825
+    }
+   }
+  },
+  {
+   "id": "a00129",
+   "label": "4618 Magnolia St",
+   "lon": -95.3574,
+   "lat": 29.80538,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0010:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1754
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1166
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1458
+    }
+   }
+  },
+  {
+   "id": "a00130",
+   "label": "4631 Magnolia St",
+   "lon": -95.3566,
+   "lat": 29.80562,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0010:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1744
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1368
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1712
+    }
+   }
+  },
+  {
+   "id": "a00132",
+   "label": "4717 Magnolia St",
+   "lon": -95.3546,
+   "lat": 29.80562,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0010:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2061
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1814
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 2346
+    }
+   }
+  },
+  {
+   "id": "a00131",
+   "label": "4730 Magnolia St",
+   "lon": -95.3554,
+   "lat": 29.80538,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0010:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1990
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1757
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 2092
+    }
+   }
+  },
+  {
+   "id": "a00133",
+   "label": "4812 Magnolia St",
+   "lon": -95.3534,
+   "lat": 29.80538,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0010:4",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 2375
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1783
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 2726
+    }
+   }
+  },
+  {
+   "id": "a00134",
+   "label": "4827 Magnolia St",
+   "lon": -95.3526,
+   "lat": 29.80562,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0010:4",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 2108
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1664
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 2979
+    }
+   }
+  },
+  {
+   "id": "a00136",
+   "label": "4925 Magnolia St",
+   "lon": -95.3506,
+   "lat": 29.80562,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0010:5",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1508
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1747
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3613
+    }
+   }
+  },
+  {
+   "id": "a00135",
+   "label": "4926 Magnolia St",
+   "lon": -95.3514,
+   "lat": 29.80538,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0010:5",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1775
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1772
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3360
+    }
+   }
+  },
+  {
+   "id": "a00137",
+   "label": "5002 Magnolia St",
+   "lon": -95.3494,
+   "lat": 29.80538,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0010:6",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1210
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1975
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3993
+    }
+   }
+  },
+  {
+   "id": "a00138",
+   "label": "5025 Magnolia St",
+   "lon": -95.3486,
+   "lat": 29.80562,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0010:6",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 952
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2034
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 4247
+    }
+   }
+  },
+  {
+   "id": "a00140",
+   "label": "5103 Magnolia St",
+   "lon": -95.3466,
+   "lat": 29.80562,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0010:7",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 587
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2454
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 4881
+    }
+   }
+  },
+  {
+   "id": "a00139",
+   "label": "5128 Magnolia St",
+   "lon": -95.3474,
+   "lat": 29.80538,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0010:7",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 762
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2339
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 4627
+    }
+   }
+  },
+  {
+   "id": "a00113",
+   "label": "4510 Pecan St",
+   "lon": -95.3594,
+   "lat": 29.80388,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0009:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2271
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1137
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1012
+    }
+   }
+  },
+  {
+   "id": "a00114",
+   "label": "4529 Pecan St",
+   "lon": -95.3586,
+   "lat": 29.80412,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0009:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2169
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1178
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1188
+    }
+   }
+  },
+  {
+   "id": "a00116",
+   "label": "4613 Pecan St",
+   "lon": -95.3566,
+   "lat": 29.80412,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0009:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2260
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1623
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1783
+    }
+   }
+  },
+  {
+   "id": "a00115",
+   "label": "4624 Pecan St",
+   "lon": -95.3574,
+   "lat": 29.80388,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0009:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2288
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1489
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 1572
+    }
+   }
+  },
+  {
+   "id": "a00117",
+   "label": "4716 Pecan St",
+   "lon": -95.3554,
+   "lat": 29.80388,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0009:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2474
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1986
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 2173
+    }
+   }
+  },
+  {
+   "id": "a00118",
+   "label": "4719 Pecan St",
+   "lon": -95.3546,
+   "lat": 29.80412,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0009:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2513
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 2164
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 2398
+    }
+   }
+  },
+  {
+   "id": "a00119",
+   "label": "4816 Pecan St",
+   "lon": -95.3534,
+   "lat": 29.80388,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0009:4",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 2580
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2319
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 2788
+    }
+   }
+  },
+  {
+   "id": "a00120",
+   "label": "4827 Pecan St",
+   "lon": -95.3526,
+   "lat": 29.80412,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0009:4",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 2316
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2208
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3021
+    }
+   }
+  },
+  {
+   "id": "a00122",
+   "label": "4903 Pecan St",
+   "lon": -95.3506,
+   "lat": 29.80412,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0009:5",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1787
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2271
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3647
+    }
+   }
+  },
+  {
+   "id": "a00121",
+   "label": "4938 Pecan St",
+   "lon": -95.3514,
+   "lat": 29.80388,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0009:5",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 2041
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2310
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 3410
+    }
+   }
+  },
+  {
+   "id": "a00124",
+   "label": "5013 Pecan St",
+   "lon": -95.3486,
+   "lat": 29.80412,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0009:6",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1352
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2498
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 4276
+    }
+   }
+  },
+  {
+   "id": "a00123",
+   "label": "5026 Pecan St",
+   "lon": -95.3494,
+   "lat": 29.80388,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0009:6",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1574
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2470
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 4036
+    }
+   }
+  },
+  {
+   "id": "a00125",
+   "label": "5114 Pecan St",
+   "lon": -95.3474,
+   "lat": 29.80388,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0009:7",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1263
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2769
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 4664
+    }
+   }
+  },
+  {
+   "id": "a00126",
+   "label": "5127 Pecan St",
+   "lon": -95.3466,
+   "lat": 29.80412,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0009:7",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1125
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2851
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 4906
+    }
+   }
+  },
+  {
+   "id": "a00184",
+   "label": "4521 Redbud St",
+   "lon": -95.3586,
+   "lat": 29.81312,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0015:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1096
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2260
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1078
+    }
+   }
+  },
+  {
+   "id": "a00183",
+   "label": "4526 Redbud St",
+   "lon": -95.3594,
+   "lat": 29.81288,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0015:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1040
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 2244
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 825
+    }
+   }
+  },
+  {
+   "id": "a00185",
+   "label": "4630 Redbud St",
+   "lon": -95.3574,
+   "lat": 29.81288,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0015:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1078
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1886
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1458
+    }
+   }
+  },
+  {
+   "id": "a00186",
+   "label": "4633 Redbud St",
+   "lon": -95.3566,
+   "lat": 29.81312,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0015:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1266
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1726
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1712
+    }
+   }
+  },
+  {
+   "id": "a00187",
+   "label": "4718 Redbud St",
+   "lon": -95.3554,
+   "lat": 29.81288,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0015:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1430
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1382
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2092
+    }
+   }
+  },
+  {
+   "id": "a00188",
+   "label": "4741 Redbud St",
+   "lon": -95.3546,
+   "lat": 29.81312,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0015:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1675
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1286
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2345
+    }
+   }
+  },
+  {
+   "id": "a00190",
+   "label": "4803 Redbud St",
+   "lon": -95.3526,
+   "lat": 29.81312,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0015:4",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 2194
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1064
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2979
+    }
+   }
+  },
+  {
+   "id": "a00189",
+   "label": "4804 Redbud St",
+   "lon": -95.3534,
+   "lat": 29.81288,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0015:4",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1932
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1033
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2726
+    }
+   }
+  },
+  {
+   "id": "a00192",
+   "label": "4925 Redbud St",
+   "lon": -95.3506,
+   "lat": 29.81312,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0015:5",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 2135
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1188
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3613
+    }
+   }
+  },
+  {
+   "id": "a00191",
+   "label": "4936 Redbud St",
+   "lon": -95.3514,
+   "lat": 29.81288,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0015:5",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 2401
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1013
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3359
+    }
+   }
+  },
+  {
+   "id": "a00194",
+   "label": "5013 Redbud St",
+   "lon": -95.3486,
+   "lat": 29.81312,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0015:6",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 1597
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 761
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4247
+    }
+   }
+  },
+  {
+   "id": "a00193",
+   "label": "5030 Redbud St",
+   "lon": -95.3494,
+   "lat": 29.81288,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0015:6",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 1854
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 1017
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3993
+    }
+   }
+  },
+  {
+   "id": "a00196",
+   "label": "5105 Redbud St",
+   "lon": -95.3466,
+   "lat": 29.81312,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0015:7",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 1161
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 127
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4880
+    }
+   }
+  },
+  {
+   "id": "a00195",
+   "label": "5122 Redbud St",
+   "lon": -95.3474,
+   "lat": 29.81288,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0015:7",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 1382
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 389
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4627
+    }
+   }
+  },
+  {
+   "id": "a00170",
+   "label": "4525 Sweetgum St",
+   "lon": -95.3586,
+   "lat": 29.81162,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0014:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 551
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1871
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1188
+    }
+   }
+  },
+  {
+   "id": "a00169",
+   "label": "4540 Sweetgum St",
+   "lon": -95.3594,
+   "lat": 29.81138,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0014:1",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 529
+    },
+    "grocery": {
+     "name": "Laurel Food Store (fixture)",
+     "lon": -95.3607,
+     "lat": 29.8068,
+     "dist_ft": 1712
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1012
+    }
+   }
+  },
+  {
+   "id": "a00171",
+   "label": "4612 Sweetgum St",
+   "lon": -95.3574,
+   "lat": 29.81138,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0014:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 600
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1672
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1572
+    }
+   }
+  },
+  {
+   "id": "a00172",
+   "label": "4619 Sweetgum St",
+   "lon": -95.3566,
+   "lat": 29.81162,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0014:2",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 840
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1457
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 1783
+    }
+   }
+  },
+  {
+   "id": "a00174",
+   "label": "4709 Sweetgum St",
+   "lon": -95.3546,
+   "lat": 29.81162,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0014:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1382
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 893
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2398
+    }
+   }
+  },
+  {
+   "id": "a00173",
+   "label": "4718 Sweetgum St",
+   "lon": -95.3554,
+   "lat": 29.81138,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0014:3",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1115
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1072
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2172
+    }
+   }
+  },
+  {
+   "id": "a00176",
+   "label": "4803 Sweetgum St",
+   "lon": -95.3526,
+   "lat": 29.81162,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0014:4",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1980
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 524
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3021
+    }
+   }
+  },
+  {
+   "id": "a00175",
+   "label": "4824 Sweetgum St",
+   "lon": -95.3534,
+   "lat": 29.81138,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0014:4",
+   "nearest": {
+    "gas": {
+     "name": "Northside Gas & Go (fixture)",
+     "lon": -95.3586,
+     "lat": 29.8101,
+     "dist_ft": 1712
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 552
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 2788
+    }
+   }
+  },
+  {
+   "id": "a00177",
+   "label": "4928 Sweetgum St",
+   "lon": -95.3514,
+   "lat": 29.81138,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0014:5",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 2239
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 514
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3410
+    }
+   }
+  },
+  {
+   "id": "a00178",
+   "label": "4937 Sweetgum St",
+   "lon": -95.3506,
+   "lat": 29.81162,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0014:5",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 2125
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 745
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 3647
+    }
+   }
+  },
+  {
+   "id": "a00180",
+   "label": "5011 Sweetgum St",
+   "lon": -95.3486,
+   "lat": 29.81162,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0014:6",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1775
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 931
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4276
+    }
+   }
+  },
+  {
+   "id": "a00179",
+   "label": "5018 Sweetgum St",
+   "lon": -95.3494,
+   "lat": 29.81138,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0014:6",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1824
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1014
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4036
+    }
+   }
+  },
+  {
+   "id": "a00182",
+   "label": "5117 Sweetgum St",
+   "lon": -95.3466,
+   "lat": 29.81162,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0014:7",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1608
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 552
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4906
+    }
+   }
+  },
+  {
+   "id": "a00181",
+   "label": "5120 Sweetgum St",
+   "lon": -95.3474,
+   "lat": 29.81138,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0014:7",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1563
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 731
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4664
+    }
+   }
+  },
+  {
+   "id": "a00097",
+   "label": "1116 Willow Bend St",
+   "lon": -95.34812,
+   "lat": 29.80445,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0007:0",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1169
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2471
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 4415
+    }
+   }
+  },
+  {
+   "id": "a00098",
+   "label": "1125 Willow Bend St",
+   "lon": -95.34788,
+   "lat": 29.80505,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0007:0",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 944
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2335
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 4478
+    }
+   }
+  },
+  {
+   "id": "a00100",
+   "label": "1215 Willow Bend St",
+   "lon": -95.34788,
+   "lat": 29.80655,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0007:1",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 582
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1928
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 4491
+    }
+   }
+  },
+  {
+   "id": "a00099",
+   "label": "1236 Willow Bend St",
+   "lon": -95.34812,
+   "lat": 29.80595,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0007:1",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 759
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 2033
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 4402
+    }
+   }
+  },
+  {
+   "id": "a00101",
+   "label": "1306 Willow Bend St",
+   "lon": -95.34812,
+   "lat": 29.80745,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0007:2",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 615
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1658
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 4455
+    }
+   }
+  },
+  {
+   "id": "a00102",
+   "label": "1329 Willow Bend St",
+   "lon": -95.34788,
+   "lat": 29.80805,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0007:2",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 615
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1603
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 4569
+    }
+   }
+  },
+  {
+   "id": "a00103",
+   "label": "1432 Willow Bend St",
+   "lon": -95.34812,
+   "lat": 29.80895,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0007:3",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 879
+    },
+    "grocery": {
+     "name": "Corner Market (fixture)",
+     "lon": -95.3523,
+     "lat": 29.8102,
+     "dist_ft": 1400
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Magnolia St",
+     "lon": -95.362,
+     "lat": 29.8055,
+     "dist_ft": 4573
+    }
+   }
+  },
+  {
+   "id": "a00104",
+   "label": "1435 Willow Bend St",
+   "lon": -95.34788,
+   "lat": 29.80955,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0007:3",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1005
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 1394
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4646
+    }
+   }
+  },
+  {
+   "id": "a00105",
+   "label": "1502 Willow Bend St",
+   "lon": -95.34812,
+   "lat": 29.81045,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0007:4",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1327
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 1138
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4495
+    }
+   }
+  },
+  {
+   "id": "a00106",
+   "label": "1517 Willow Bend St",
+   "lon": -95.34788,
+   "lat": 29.81105,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0007:4",
+   "nearest": {
+    "gas": {
+     "name": "Fixture Fuel #1",
+     "lon": -95.3462,
+     "lat": 29.8072,
+     "dist_ft": 1495
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 915
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4530
+    }
+   }
+  },
+  {
+   "id": "a00107",
+   "label": "1608 Willow Bend St",
+   "lon": -95.34812,
+   "lat": 29.81195,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0007:5",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 1787
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 738
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4415
+    }
+   }
+  },
+  {
+   "id": "a00108",
+   "label": "1609 Willow Bend St",
+   "lon": -95.34788,
+   "lat": 29.81255,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0007:5",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 1572
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 569
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4477
+    }
+   }
+  },
+  {
+   "id": "a00109",
+   "label": "1732 Willow Bend St",
+   "lon": -95.34812,
+   "lat": 29.81345,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0007:6",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 1404
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 622
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4401
+    }
+   }
+  },
+  {
+   "id": "a00110",
+   "label": "1741 Willow Bend St",
+   "lon": -95.34788,
+   "lat": 29.81405,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0007:6",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 1218
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 634
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4491
+    }
+   }
+  },
+  {
+   "id": "a00112",
+   "label": "1805 Willow Bend St",
+   "lon": -95.34788,
+   "lat": 29.81555,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0007:7",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 1043
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 1036
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4569
+    }
+   }
+  },
+  {
+   "id": "a00111",
+   "label": "1818 Willow Bend St",
+   "lon": -95.34812,
+   "lat": 29.81495,
+   "area_id": "cc_fixture_lindale",
+   "route_id": "r_08b2fixture0007:7",
+   "nearest": {
+    "gas": {
+     "name": "Quick Stop Fuel (fixture)",
+     "lon": -95.3446,
+     "lat": 29.8158,
+     "dist_ft": 1157
+    },
+    "grocery": {
+     "name": "Fresh Fixture Grocery",
+     "lon": -95.3462,
+     "lat": 29.8131,
+     "dist_ft": 906
+    },
+    "onramp": {
+     "name": "I-45 South on-ramp at Redbud St",
+     "lon": -95.362,
+     "lat": 29.813,
+     "dist_ft": 4455
+    }
+   }
+  }
+ ]
+}
