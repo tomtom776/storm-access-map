@@ -309,12 +309,20 @@ function addLayers(map) {
     state.labelFont = font;
     // Place labels collide (no overlap); priority via symbol-sort-key: exit < on-ramp < grocery < gas.
     // Labels prefer the right side of their point so they stay clear of the card/panel on the left.
-    map.addLayer({ id: 'pts-label', type: 'symbol', source: 'pts', filter: ['!', isHome],
+    const isExit = ['==', ['get', 'kind'], 'exit'];
+    map.addLayer({ id: 'pts-label', type: 'symbol', source: 'pts', filter: ['all', ['!', isHome], ['!', isExit]],
       layout: { 'text-field': ['get', 'label'], 'text-font': font, 'text-size': 12.5, 'text-max-width': window.innerWidth <= 640 ? 9 : 12,
         // Phones: centered above/below first, so labels stay inside the narrow screen.
         'text-variable-anchor': window.innerWidth <= 640 ? ['top', 'bottom', 'left', 'right', 'top-left', 'top-right', 'bottom-left', 'bottom-right']
           : ['left', 'top', 'bottom', 'right', 'top-left', 'bottom-left', 'top-right', 'bottom-right'], 'text-radial-offset': 0.9, 'text-justify': 'auto',
         'text-allow-overlap': false, 'text-padding': 3, 'symbol-sort-key': ['get', 'prio'] },
+      paint: { 'text-color': INK, 'text-halo-color': '#ffffff', 'text-halo-width': 2 } });
+    // Exit label: on the side of the exit point away from the route (so it never covers a short route);
+    // placed before the other place labels.
+    map.addLayer({ id: 'exit-label', type: 'symbol', source: 'pts', filter: isExit,
+      layout: { 'text-field': ['get', 'label'], 'text-font': font, 'text-size': 12.5, 'text-max-width': window.innerWidth <= 640 ? 16 : 12,
+        'text-anchor': ['coalesce', ['get', 'anchor'], 'left'], 'text-offset': ['coalesce', ['get', 'off'], ['literal', [0.9, 0]]],
+        'text-justify': 'auto', 'text-allow-overlap': false, 'text-padding': 3 },
       paint: { 'text-color': INK, 'text-halo-color': '#ffffff', 'text-halo-width': 2 } });
     // "Your home" always shows; added last so it is placed first and other labels avoid it.
     map.addLayer({ id: 'home-label', type: 'symbol', source: 'pts', filter: isHome,
@@ -342,7 +350,7 @@ function setRouteFilter(r) {
   for (const id of ['route', 'route-casing']) state.map.setFilter(id, f);
   const feats = [];
   const line = (coords) => feats.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: coords } });
-  if (r) {
+  if (r && !zeroRoute(r)) {
     const a = state.selected;
     const fl = Array.isArray(r.first_leg) && r.first_leg.length >= 2 ? r.first_leg : null;
     // Connector: the home point to where the route starts (the snapped point on the street).
@@ -396,8 +404,13 @@ function setPoints(kinds) {
   if (a) {
     add('home', a.lon, a.lat, 'Your home');
     Object.assign(feats[0].properties, homeLabelPlacement(a, route));
+    state.homeAnchor = feats[0].properties.anchor;
   }
-  if (kinds.includes('exit') && route && Array.isArray(route.exit_lonlat)) add('exit', ...route.exit_lonlat, `Way out: ${route.exit}`);
+  if (kinds.includes('exit') && route && Array.isArray(route.exit_lonlat) && !zeroRoute(route)) {
+    // Phones: the short form ("Way out: I-610 feeder") keeps the label to one line.
+    add('exit', ...route.exit_lonlat, `Way out: ${window.innerWidth <= 640 && !state.exporting ? exitShort(route.exit) : route.exit}`);
+    if (feats.at(-1).properties.kind === 'exit') Object.assign(feats.at(-1).properties, exitLabelPlacement(a, route));
+  }
   if (kinds.includes('nearest') && a && a.nearest) {
     const n = a.nearest;
     if (n.gas) add('gas', n.gas.lon, n.gas.lat, `Gas: ${n.gas.name}`);
@@ -458,6 +471,47 @@ function homeLabelPlacement(a, r) {
   return { anchor: best[0], off: best[2] };
 }
 
+/** Pick the label side (top/bottom/left/right of the point) that points away from the given points. */
+function labelAway(pt, pts, offs = 1.35) {
+  const dirs = [];
+  for (const p of pts) {
+    const d = metres(pt, p);
+    if (d < 1 || d > 300) continue;
+    const dx = (p[0] - pt[0]) * Math.cos((pt[1] * Math.PI) / 180), dy = p[1] - pt[1];
+    const len = Math.hypot(dx, dy);
+    dirs.push([dx / len, dy / len, 1 / (1 + d / 60)]);
+  }
+  const cands = [['bottom', [0, 1], [0, -offs * 0.75]], ['left', [1, 0], [offs * 0.7, 0]], ['right', [-1, 0], [-offs * 0.7, 0]], ['top', [0, -1], [0, offs * 0.75]]];
+  let best = cands[0], bestScore = Infinity;
+  for (const c of cands) {
+    const score = dirs.reduce((acc, d) => acc + Math.max(0, d[0] * c[1][0] + d[1] * c[1][1]) * d[2], 0);
+    if (score < bestScore - 1e-9) { best = c; bestScore = score; }
+  }
+  return { anchor: best[0], off: best[2] };
+}
+/** Exit label: away from the driven blocks near the exit (from the tiles), the first leg and the home. */
+function exitLabelPlacement(a, r) {
+  const pts = [...(Array.isArray(r.first_leg) ? r.first_leg : [])];
+  if (a) pts.push([a.lon, a.lat]);
+  const driven = drivenBlocks(r);
+  if (driven.length && state.map.getSource('roads')) {
+    for (const f of state.map.querySourceFeatures('roads', { sourceLayer: 'blocks', filter: ['in', ['get', 'block_id'], ['literal', driven]] })) {
+      const g = f.geometry;
+      for (const l of g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : []) {
+        for (let i = 1; i < l.length; i++) for (const t of [0, 0.5]) pts.push([l[i - 1][0] + (l[i][0] - l[i - 1][0]) * t, l[i - 1][1] + (l[i][1] - l[i - 1][1]) * t]);
+        pts.push(l.at(-1));
+      }
+    }
+  }
+  return labelAway(r.exit_lonlat, pts);
+}
+/** "North Loop East Frontage Road (I-610 feeder)" -> "I-610 feeder". */
+const exitShort = (name) => (String(name || '').match(/\(([^)]+)\)\s*$/) || [null, name])[1];
+/** "North Loop East Frontage Road (I-610 feeder)" -> "North Loop East Frontage Road, the I-610 feeder". */
+const exitPlain = (name) => { const m = String(name || '').match(/^(.*?)\s*\(([^)]+)\)\s*$/); return m ? `${m[1]}, the ${m[2]}` : name; };
+/** Home already on the feeder: no street to drive (empty blocks, first leg without length). */
+const zeroRoute = (r) => !!r && !drivenBlocks(r).length && !legHasLength(r);
+
 // ---------------------------------------------------------------- camera
 function areaBbox(f) {
   const b = f.properties.bbox;
@@ -483,7 +537,9 @@ function padding() {
       const stepPadBottom = cardEl ? parseFloat(getComputedStyle(cardEl.parentElement).paddingBottom) || 84 : 84;
       const cardH = cardEl ? cardEl.getBoundingClientRect().height : H * 0.45;
       const top = 64;
-      let bottom = Math.round(cardH + stepPadBottom + 18);
+      // Also keep the home ring (12 px) and, when it sits below the marker, the "Your home" label clear of the card.
+      const labelBelow = state.selected && state.homeAnchor === 'top';
+      let bottom = Math.round(cardH + stepPadBottom + 18 + (labelBelow ? 30 : 6));
       bottom = Math.min(bottom, H - top - 140); // keep at least 140 px of map visible
       return { top, bottom, left: 90, right: 110 };
     }
@@ -698,12 +754,12 @@ function startStory() {
   window.scrollTo(0, 0);
   state.activeStep = null;
   activateStep('intro');
-  // Start keyboard focus at the story, not at the last card's button.
-  const h = $('s-intro-title'); h.tabIndex = -1; h.focus({ preventScroll: true });
-  if (!state.selected) {
-    // Area-level counts need the area's road tiles; compute once they are loaded.
-    state.map.once('idle', () => { state.areaStats = computeAreaStats(); fillStoryText(); });
-  }
+  // Start keyboard focus at the first story card; Tab then walks the cards in order.
+  document.querySelector('.step[data-step="intro"] .card').focus({ preventScroll: true });
+  state.areaStats = null;
+  // Counts read from the road tiles (area counts; the total step's route sentence) wait until the
+  // intro view, which frames the whole area, has finished loading.
+  state.map.once('idle', () => { if (state.phase !== 'story') return; if (!state.selected) state.areaStats = computeAreaStats(); fillStoryText(); });
   const jump = params.get('step');
   if (jump) { params.delete('step'); setTimeout(() => document.querySelector(`.step[data-step="${jump}"]`)?.scrollIntoView({ block: 'center' }), REDUCED_MOTION ? 0 : 1300); }
 }
@@ -765,6 +821,12 @@ function activateStep(name) {
   btn.setAttribute('aria-label', endish ? 'Export your field map as PDF' : 'Skip the story');
   const box = cfg.cam();
   if (box) fit(box, { maxZoom: cfg.maxZoom || 16.5 });
+  // Route-block sentences need the route's tiles: refresh once this step's view has loaded.
+  if (state.selected) state.map.once('idle', () => {
+    if (state.phase !== 'story' || state.activeStep !== name) return;
+    fillStoryText();
+    setPoints(cfg.points); // exit label side uses the route's tiles, now loaded
+  });
 }
 
 /** Re-frame the current step (e.g. after its card changed height on a phone). */
@@ -775,6 +837,12 @@ function refitStep() {
   if (box) fit(box, { maxZoom: cfg.maxZoom || 16.5, duration: 400 });
 }
 function setupStoryObserver() {
+  // Keyboard: focusing a card (or anything in it) brings its step to the screen, which activates it.
+  document.querySelectorAll('.step .card').forEach((c) => c.addEventListener('focusin', () => {
+    const st = c.closest('.step');
+    if (state.phase !== 'story' || st.classList.contains('active')) return;
+    st.scrollIntoView({ block: window.innerWidth <= 640 ? 'end' : 'center' });
+  }));
   // Phones: map keys in story cards start folded so the card stays short (tap "Map key" to open).
   if (window.innerWidth <= 640) document.querySelectorAll('.map-key').forEach((d) => { d.open = false; });
   if ('ResizeObserver' in window) {
@@ -788,7 +856,12 @@ function setupStoryObserver() {
   }
   const io = new IntersectionObserver((entries) => {
     if (state.phase !== 'story') return;
-    for (const e of entries) if (e.isIntersecting) activateStep(e.target.dataset.step);
+    // Entries can arrive batched and stale after a big jump (keyboard, Skip): activate the step that
+    // is at the middle of the screen now, not whichever entry came last.
+    if (!entries.some((e) => e.isIntersecting)) return;
+    const mid = window.innerHeight / 2;
+    const now = [...document.querySelectorAll('.step')].find((st) => { const r = st.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; });
+    if (now) activateStep(now.dataset.step);
   }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
   document.querySelectorAll('.step').forEach((s) => io.observe(s));
 }
@@ -809,13 +882,18 @@ function computeAreaStats() {
   };
   const inside = (c) => c[0] >= w && c[0] <= e && c[1] >= s && c[1] <= n
     && polys.some((rings) => inRing(c, rings[0]) && !rings.slice(1).some((h) => inRing(c, h)));
-  const seen = new Map();
+  // A block is split into pieces at tile edges, and which tiles are loaded depends on the screen.
+  // Gather every piece of each block, then test ONE point per block: the centre of the union of
+  // its pieces' extents (= the block's own extent), so the answer does not depend on tiling.
+  const ext = new Map();
   for (const f of state.map.querySourceFeatures('roads', { sourceLayer: 'blocks' })) {
     const g = f.geometry;
-    const c = g.type === 'LineString' ? g.coordinates[Math.floor(g.coordinates.length / 2)] : g.coordinates?.[0]?.[0];
-    if (c && inside(c)) seen.set(f.properties.block_id, f.properties);
+    const lines = g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : [];
+    let e = ext.get(f.properties.block_id);
+    if (!e) { e = { b: [180, 90, -180, -90], p: f.properties }; ext.set(f.properties.block_id, e); }
+    for (const l of lines) for (const c of l) { e.b[0] = Math.min(e.b[0], c[0]); e.b[1] = Math.min(e.b[1], c[1]); e.b[2] = Math.max(e.b[2], c[0]); e.b[3] = Math.max(e.b[3], c[1]); }
   }
-  const blocks = [...seen.values()];
+  const blocks = [...ext.values()].filter((e) => e.b[0] <= e.b[2] && inside([(e.b[0] + e.b[2]) / 2, (e.b[1] + e.b[3]) / 2])).map((e) => e.p);
   const poles = state.poles.features.filter((f) => inside(f.geometry.coordinates)).length;
   return {
     blocks: blocks.length,
@@ -847,7 +925,8 @@ function nearestLines() {
   // meta.distances.{gas,grocery,onramp} (pipeline) or meta.nearest_distance (fixtures) say how distances were measured.
   const howOf = (k) => (/network|by road|along the route/i.test(state.meta?.distances?.[k] || state.meta?.nearest_distance || '') ? 'by road' : 'straight line');
   const out = [];
-  if (r) out.push({ kind: 'exit', tag: '→', title: `Freeway: ${r.exit}`, text: `${dist(r.length_ft)} along your way out (highlighted), ${bearingWord([a.lon, a.lat], r.exit_lonlat || [a.lon, a.lat])} of home` });
+  if (r && zeroRoute(r)) out.push({ kind: 'exit', tag: '→', title: `Freeway: ${r.exit}`, text: 'your home is right on it' });
+  else if (r) out.push({ kind: 'exit', tag: '→', title: `Freeway: ${r.exit}`, text: `${dist(r.length_ft)} along your way out (highlighted), ${bearingWord([a.lon, a.lat], r.exit_lonlat || [a.lon, a.lat])} of home` });
   const n = a.nearest || {};
   if (n.onramp && !(r && r.exit === n.onramp.name)) out.push({ kind: 'onramp', tag: '→', title: `Nearest on-ramp: ${n.onramp.name}`, text: `${dist(n.onramp.dist_ft)} ${bearingWord([a.lon, a.lat], [n.onramp.lon, n.onramp.lat])} (${howOf('onramp')})` });
   if (n.gas) out.push({ kind: 'gas', tag: 'G', title: `Gas: ${n.gas.name}`, text: `${dist(n.gas.dist_ft)} ${bearingWord([a.lon, a.lat], [n.gas.lon, n.gas.lat])} (${howOf('gas')})` });
@@ -859,28 +938,35 @@ function fillStoryText() {
   const a = state.selected;
   const area = state.storyArea;
   const areaName = areaShort(area);
-  const r = a && state.routes[a.route_id];
+  const rr = a && state.routes[a.route_id];
+  const zero = zeroRoute(rr);
+  const r = zero ? null : rr; // the home sits on the feeder: no route to describe
   const c = (r && r.counts) || null;
   const st = state.areaStats;
+  const onFeeder = zero ? `Your home is right on ${exitPlain(rr.exit)}, so you are already at freeway access.` : '';
 
   // Intro
   $('s-intro-title').textContent = a ? a.label : areaName;
-  $('s-intro-text').textContent = a
+  $('s-intro-text').textContent = zero
+    ? `Here is your home in ${areaName}, right on the ${exitShort(rr.exit)}. Scroll to see what you might find around it after a storm. Most storms leave most streets open; this is about knowing your street.`
+    : a
     ? `Here is your home in ${areaName}. Scroll to follow your way out to the freeway after a storm, and what you might find along it. Most storms leave most streets open; this is about knowing your street.`
     : `Here is ${areaName}. Scroll to see how its streets connect to the freeways and what to watch for on them after a storm. For your own route out and counts along it, search your address.`;
   $('s-intro-search').hidden = !!a;
 
   // Roads
-  $('s-roads-title').textContent = a ? 'Your way out' : 'How the streets connect';
+  $('s-roads-title').textContent = zero ? `On the ${exitShort(rr.exit)}` : a ? 'Your way out' : 'How the streets connect';
   $('s-buildings-title').textContent = a ? 'Your neighbors' : 'Neighbors';
   $('s-buildings-text').textContent = a
     ? 'These are the homes and buildings around you. After a storm, the people on your block are often the first help, and the fastest.'
     : `These are the homes and buildings in ${areaName}. After a storm, the people on a block are often the first help, and the fastest.`;
-  $('s-roads-text').innerHTML = r
+  $('s-roads-text').innerHTML = zero
+    ? `${esc(onFeeder)} Darker, wider streets matter most for getting a whole neighborhood out: from side streets, to boulevards, to main roads and freeway access.`
+    : r
     ? `Your way out runs <strong>${dist(r.length_ft)}</strong> to <strong>${esc(r.exit)}</strong>, shown in teal. Darker, wider streets matter most for getting a whole neighborhood out: from side streets, to boulevards, to main roads and freeway access.`
     : 'Darker, wider streets matter most for getting the neighborhood out to a freeway: from side streets, to boulevards, to main roads and freeway access. Search an address to see its route out.';
   $('s-roads-legend').innerHTML = legendItems([...CRIT].reverse().map((x) => ({ ...x, w: 2 + x.rank }))) +
-    (r ? homeSwatch() + routeSwatch() : '');
+    (r ? homeSwatch() + routeSwatch() : a ? homeSwatch() : '');
 
   // Flood
   const floodBits = state.have.flood ? ' The blue shapes are mapped flood zones (private preview).' : '';
@@ -905,6 +991,10 @@ function fillStoryText() {
       $('s-flood-text').textContent = `Your way out does not cross a mapped flood zone. Heavy rain can still pond on any street. Your way out is drawn in orange here.${floodBits}`;
       $('s-flood-advice').textContent = 'After heavy rain, check conditions first.';
     }
+  } else if (zero) {
+    $('s-flood-count').innerHTML = `<small>No street to drive before the freeway</small>`;
+    $('s-flood-text').textContent = `${onFeeder} Blue streets nearby are inside mapped flood zones; darker blue means a higher-risk zone.${floodBits}`;
+    $('s-flood-advice').textContent = 'After heavy rain, check conditions on the feeder first.';
   } else {
     $('s-flood-count').innerHTML = st ? `${plural(st.flood, 'street block')} <small>of ${fmtInt(st.blocks)} touch a flood zone</small>` : '';
     $('s-flood-text').textContent = `Blue streets in ${areaName} are inside mapped flood zones; darker blue means a higher-risk zone.${floodBits}`;
@@ -913,13 +1003,16 @@ function fillStoryText() {
 
   const floodKey = [['Lighter blue: lower-risk zone', '#9ecae1'], ['Darker blue: higher-risk zone', '#2171b5'], ['Not in a flood zone', DIM]]
     .map(([label, color]) => ({ label, color, w: 4 }));
-  $('s-flood-legend').innerHTML = legendItems(floodKey) + (r ? homeSwatch() + routeSwatch(ROUTE_FLOOD) : '');
+  $('s-flood-legend').innerHTML = legendItems(floodKey) + (r ? homeSwatch() + routeSwatch(ROUTE_FLOOD) : a ? homeSwatch() : '');
 
   // Poles
   const poleAdvice = 'Downed lines may be live. Stay well back and report them to CenterPoint.';
   if (c) {
     $('s-poles-count').innerHTML = `${fmtInt(c.poles)} <small>${c.poles === 1 ? 'power pole' : 'power poles'} within reach</small>`;
     $('s-poles-text').textContent = (c.poles ? `${plural(c.poles, 'power pole')} stand close enough to your way out to reach it if they lean or fall. ` : 'No mapped power poles stand within reach of your way out. ') + poleAdvice;
+  } else if (zero) {
+    $('s-poles-count').innerHTML = '<small>No street to drive before the freeway</small>';
+    $('s-poles-text').textContent = `${onFeeder} ${poleAdvice}`;
   } else {
     $('s-poles-count').innerHTML = st ? `${fmtInt(st.poles)} <small>mapped power ${st.poles === 1 ? 'pole' : 'poles'}</small>` : '';
     $('s-poles-text').textContent = (st && st.poles
@@ -934,6 +1027,9 @@ function fillStoryText() {
     $('s-trees-text').textContent = c.trees
       ? `${plural(c.trees, 'tree')} along your route out could fall in high winds. ${treeHope}`
       : 'No large trees are close enough to reach your way out. One less thing to watch for.';
+  } else if (zero) {
+    $('s-trees-count').innerHTML = '<small>No street to drive before the freeway</small>';
+    $('s-trees-text').textContent = `${onFeeder} Trees along the feeder can still fall in high winds. ${treeHope}`;
   } else {
     $('s-trees-count').innerHTML = st ? `${plural(st.trees, 'street block')} <small>with many tall trees</small>` : '';
     $('s-trees-text').textContent = `Greener streets in ${areaName} have more tall trees close enough to reach the road in high winds. ${treeHope}`;
@@ -941,14 +1037,15 @@ function fillStoryText() {
 
   // Total
   const totalLegend = legendItems([...EXPO].reverse().map((x) => ({ ...x, label: `${x.label} exposure`, w: x.level === 'high' ? 6 : 4 })));
-  $('s-total-legend').innerHTML = totalLegend + (r ? homeSwatch() + routeSwatch() : '');
+  $('s-total-legend').innerHTML = totalLegend + (r ? homeSwatch() + routeSwatch() : a ? homeSwatch() : '');
   let totalText = 'Putting trees, flood zones and poles together, each street gets a low, moderate or high exposure. Exposure means something is possible, not that it will happen; this map never marks a road closed.';
   if (r) {
     // Every block driven, including the partly driven first (and last) block.
     const feats = state.map.querySourceFeatures('roads', { sourceLayer: 'blocks', filter: ['in', ['get', 'block_id'], ['literal', routeBlockIds(r)]] });
     const seen = new Map(); for (const f of feats) seen.set(f.properties.block_id, f.properties.total_level);
     const hi = [...seen.values()].filter((l) => l === 'high').length;
-    if (seen.size) totalText = `${hi ? `${plural(hi, 'block')} of your way out ${hi === 1 ? 'has' : 'have'} high exposure.` : 'Your way out has no high-exposure blocks.'} ` + totalText;
+    // Only state it once every block of the route is loaded (re-run on each step's 'idle').
+    if (seen.size && seen.size === routeBlockIds(r).length) totalText = `${hi ? `${plural(hi, 'block')} of your way out ${hi === 1 ? 'has' : 'have'} high exposure.` : 'Your way out has no high-exposure blocks.'} ` + totalText;
   } else if (st && st.blocks) {
     totalText = `${plural(st.high, 'block')} of ${fmtInt(st.blocks)} in ${areaName} ${st.high === 1 ? 'has' : 'have'} high exposure. ` + totalText;
   }
@@ -1002,7 +1099,8 @@ function applyFreeLayers({ list = true } = {}) {
   renderLegend();
 }
 function renderLayerList() {
-  const hasRoute = !!(state.selected && state.routes[state.selected.route_id]);
+  const sr = state.selected && state.routes[state.selected.route_id];
+  const hasRoute = !!sr && !zeroRoute(sr);
   const items = [
     ...(hasRoute ? [['route', 'Your way out']] : []),
     ...(state.have.buildings ? [['buildings', 'Buildings']] : []),
@@ -1029,7 +1127,8 @@ function renderLegend() {
   const on = state.layersOn;
   html += '<ul style="margin-top:8px">';
   if (state.selected) html += homeSwatch();
-  if (state.selected && on.route && state.routes[state.selected.route_id]) html += routeSwatch();
+  const sr = state.selected && state.routes[state.selected.route_id];
+  if (sr && !zeroRoute(sr) && on.route) html += routeSwatch();
   if (on.poles) html += '<li><span class="sw-dot"></span>Power pole: watch for</li>';
   if (on.places) html += placeSwatches(state.ptsKinds);
   if (state.have.flood && on.flood) html += FLOOD_ZONES.map((z) => `<li><span class="sw-fill" style="background:${z.color};opacity:.6"></span>${esc(z.label)}</li>`).join('');
@@ -1050,10 +1149,12 @@ function fillRouteCard() {
   const area = state.areaById.get(a.area_id);
   const r = state.routes[a.route_id];
   $('route-address').textContent = a.label + (area ? ` · ${areaShort(area)}` : '');
-  $('route-summary').innerHTML = r
+  $('route-summary').innerHTML = zeroRoute(r)
+    ? `Your home is right on <strong>${esc(exitPlain(r.exit))}</strong>: already at freeway access.`
+    : r
     ? `<strong>${dist(r.length_ft)}</strong> to <strong>${esc(r.exit)}</strong> <span class="muted">(${plural(routeBlockCount(r), 'block')})</span>`
     : 'No route out is available for this address yet.';
-  const c = r && r.counts;
+  const c = r && !zeroRoute(r) && r.counts;
   $('route-watch').textContent = c
     ? `Watch for along the way: ${plural(c.trees, 'tree')}, ${plural(c.poles, 'power pole')}${c.flood_worst ? `, a ${c.flood_worst.toLowerCase()} flood zone` : ''}.`
     : '';
@@ -1165,14 +1266,16 @@ function prepareExport() {
   setRouteStyle(state.selected ? 'solid' : 'off');
   setVis('poles', false);
   setVis('flood-fill', false); // the PDF is meant to be shared: never put private flood polygons in it
+  state.exporting = true; // full exit name on the printed map, also from a phone
   setPoints(state.selected ? ['exit', 'nearest'] : ['allplaces']);
+  state.exporting = false;
   // Render the snapshot on a smaller, page-shaped canvas at 3x pixel ratio with larger labels,
   // so the printed labels are legible (about 8-9 pt on Letter paper).
   const prevRatio = map.getPixelRatio();
   document.body.classList.add('exporting');
   map.resize();
   map.setPixelRatio(3);
-  if (map.getLayer('pts-label')) { map.setLayoutProperty('pts-label', 'text-size', 16); map.setLayoutProperty('home-label', 'text-size', 17); }
+  if (map.getLayer('pts-label')) { for (const id of ['pts-label', 'exit-label']) map.setLayoutProperty(id, 'text-size', 16); map.setLayoutProperty('home-label', 'text-size', 17); }
   // Fit what is drawn: home, route and nearest places; or, with no home, the places box. Wide side
   // padding keeps every label (they sit beside their point) inside the snapshot.
   const box = state.selected ? nearestBbox() : (state.storyArea ? placesBbox() : null);
@@ -1184,7 +1287,7 @@ function prepareExport() {
     document.body.classList.remove('exporting');
     map.setPixelRatio(prevRatio);
     map.resize();
-    if (map.getLayer('pts-label')) { map.setLayoutProperty('pts-label', 'text-size', 12.5); map.setLayoutProperty('home-label', 'text-size', 14); }
+    if (map.getLayer('pts-label')) { for (const id of ['pts-label', 'exit-label']) map.setLayoutProperty(id, 'text-size', 12.5); map.setLayoutProperty('home-label', 'text-size', 14); }
     setRoadPaint(prev.paint);
     setVis('poles', prev.poles === 'visible');
     setVis('flood-fill', prev.flood === 'visible');
@@ -1200,12 +1303,13 @@ function prepareExport() {
   $('print-directions').innerHTML = lines.length
     ? lines.map((l) => `<li><strong>${esc(l.title)}</strong>: ${esc(l.text)}</li>`).join('')
     : '<li>Search an address to add your way out and the nearest gas, groceries and on-ramp.</li>';
-  const c = a && state.routes[a.route_id]?.counts;
+  const pr = a && state.routes[a.route_id];
+  const c = pr && !zeroRoute(pr) ? pr.counts : null;
   if (c) {
     $('print-directions').insertAdjacentHTML('beforeend', `<li><strong>Watch for along your way out</strong>: ${plural(c.trees, 'tree')}, ${plural(c.poles, 'power pole')}${c.flood_worst ? `, and part of it is in ${FLOOD_WORDS[c.flood_worst]}. ${FLOOD_ADVICE[c.flood_worst]}` : '.'}</li>`);
   }
   $('print-legend').innerHTML = `<ul>${legendItems([...EXPO].reverse().map((x) => ({ ...x, label: `${x.label} exposure` })))}` +
-    `${a && state.routes[a.route_id] ? routeSwatch() : ''}${a ? homeSwatch() : ''}${placeSwatches(state.ptsKinds)}</ul>`;
+    `${pr && !zeroRoute(pr) ? routeSwatch() : ''}${a ? homeSwatch() : ''}${placeSwatches(state.ptsKinds)}</ul>`;
   return new Promise((res) => map.once('idle', () => {
     try { $('print-map').src = map.getCanvas().toDataURL('image/png'); } catch (e) { console.warn('[print] snapshot failed', e); }
     restore();

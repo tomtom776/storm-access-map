@@ -93,6 +93,7 @@ input[type=search]:focus, select:focus { border-color: var(--accent); outline: 3
   transition: opacity .55s ease, transform .55s ease;
 }
 .step.active .card { opacity: 1; transform: none; }
+.step .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .step h2 { font-size: 20px; margin-bottom: 6px; }
 .step p { margin: 6px 0 0; }
 .kicker { margin: 0 0 4px !important; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); }
@@ -235,8 +236,10 @@ body.export-ready .action-btn .ico-pdf { display: inline; }
   .landing { padding-top: 12vh; }
   .lede { font-size: 15.5px; margin-bottom: 20px; }
   .combo.big input { font-size: 16px; padding: 14px 14px 14px 46px; }
-  .step { align-items: flex-end; padding: 0 10px 84px; min-height: 100vh; }
+  .step { align-items: flex-end; padding: 0 10px 70px; min-height: 100vh; }
   .step[data-step="end"] { padding-bottom: 104px; } /* clear of the Export button */
+  /* Cap the card so the map above it always keeps room for the home and route; long cards scroll inside. */
+  .step .card { max-height: 46vh; overflow-y: auto; overscroll-behavior: contain; }
   .step .card { width: 100%; padding: 12px 14px; font-size: 14.5px; }
   .step h2 { font-size: 18px; }
   .map-key > summary { display: list-item; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent-ink); padding: 4px 0; }
