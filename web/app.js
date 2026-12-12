@@ -204,6 +204,14 @@ function addLayers(map) {
   map.addLayer({ id: 'all-areas-fill', type: 'fill', source: 'all-areas', layout: vis(false),
     paint: { 'fill-color': ['case', ['==', ['get', 'built'], true], ACCENT, '#8a949e'],
       'fill-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 0.55, ['==', ['get', 'built'], true], 0.35, 0.10] } }, before);
+  const builtPts = { type: 'FeatureCollection', features: state.allAreas.features.filter((f) => f.properties.built).map((f) => {
+    const [w, s, e, n] = areaBbox(f);
+    return { type: 'Feature', properties: { area_id: f.properties.area_id, name: f.properties.name }, geometry: { type: 'Point', coordinates: [(w + e) / 2, (s + n) / 2] } };
+  }) };
+  map.addSource('built-pts', { type: 'geojson', data: builtPts });
+  map.addLayer({ id: 'built-pts', type: 'circle', source: 'built-pts', layout: vis(false),
+    paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 7, 13, 0], 'circle-color': ACCENT, 'circle-stroke-color': '#fff', 'circle-stroke-width': 2,
+      'circle-opacity': ['interpolate', ['linear'], ['zoom'], 12, 1, 13, 0], 'circle-stroke-opacity': ['interpolate', ['linear'], ['zoom'], 12, 1, 13, 0] } });
   map.addLayer({ id: 'all-areas-line', type: 'line', source: 'all-areas', layout: vis(false),
     paint: { 'line-color': ['case', ['==', ['get', 'built'], true], ACCENT, '#7b858f'], 'line-width': 1, 'line-opacity': 0.7 } }, before);
 
@@ -303,7 +311,7 @@ function setRouteStyle(style) {
   map.setPaintProperty('route', 'line-opacity', outline ? 0.38 : 0.9);
   map.setPaintProperty('route', 'line-width', outline
     ? ['interpolate', ['linear'], ['zoom'], 11, 7, 14, 14, 17, 24]
-    : ['interpolate', ['linear'], ['zoom'], 11, 2.5, 14, 5, 17, 9]);
+    : ['interpolate', ['linear'], ['zoom'], 11, 3, 14, 6, 17, 11]);
   if (outline) {
     map.setPaintProperty('route-inner', 'line-color', state.paint === 'poles' ? '#5f6b76' : roadColor(state.paint));
     map.setPaintProperty('route-inner', 'line-width', ['interpolate', ['linear'], ['zoom'], 11, 2, 14, 4, 17, 8]);
@@ -400,18 +408,22 @@ function homeAreaBbox() {
 // ---------------------------------------------------------------- search
 const ABBR = { street: 'st', avenue: 'ave', boulevard: 'blvd', drive: 'dr', road: 'rd', lane: 'ln',
   court: 'ct', place: 'pl', parkway: 'pkwy', north: 'n', south: 's', east: 'e', west: 'w', circle: 'cir' };
-function normalize(s) {
-  return String(s || '').toLowerCase().replace(/[.,#]/g, ' ').split(/\s+/).filter(Boolean).map((t) => ABBR[t] || t).join(' ');
+const rawTokens = (s) => String(s || '').toLowerCase().replace(/[.,#]/g, ' ').split(/\s+/).filter(Boolean);
+function normalize(s) { return rawTokens(s).map((t) => ABBR[t] || t).join(' '); }
+// Label tokens in both spellings ("avenue" and "ave"), so partial typing ("aven") and abbreviations ("ave") both match.
+function labelTokens(label) {
+  const raw = rawTokens(label);
+  return [...new Set([...raw, ...raw.map((t) => ABBR[t] || t)])];
 }
 function searchAddresses(q, limit = 8) {
+  const qt = rawTokens(q);
+  if (!qt.length) return [];
   const nq = normalize(q);
-  if (!nq) return [];
-  const qt = nq.split(' ');
   const out = [];
   for (const a of state.addresses) {
-    const toks = a._norm.split(' ');
-    if (qt.every((t) => toks.some((w) => w.startsWith(t)))) {
-      out.push({ a, starts: a._norm.startsWith(nq) ? 0 : 1 });
+    a._toks ||= labelTokens(a.label);
+    if (qt.every((t) => { const f = ABBR[t] || t; return a._toks.some((w) => w.startsWith(t) || w.startsWith(f)); })) {
+      out.push({ a, starts: a._norm.startsWith(nq) || a.label.toLowerCase().startsWith(q.trim().toLowerCase()) ? 0 : 1 });
       if (out.length >= 400) break;
     }
   }
@@ -419,9 +431,9 @@ function searchAddresses(q, limit = 8) {
   return out.slice(0, limit).map((x) => x.a);
 }
 function highlight(label, q) {
-  const toks = normalize(q).split(' ').filter(Boolean);
+  const toks = rawTokens(q);
   return label.split(/(\s+)/).map((w) => {
-    const n = normalize(w);
+    const n = w.toLowerCase();
     const t = toks.find((x) => n && n.startsWith(x));
     return t ? `<mark>${esc(w.slice(0, t.length))}</mark>${esc(w.slice(t.length))}` : esc(w);
   }).join('');
@@ -475,6 +487,7 @@ function setPhase(phase) {
   const browse = phase === 'browse';
   setVis('all-areas-fill', browse);
   setVis('all-areas-line', browse);
+  setVis('built-pts', browse);
   // Story: the page scrolls, so the wheel scrolls the story instead of zooming the map.
   // Dragging stays allowed on mouse/trackpad; on touch screens a swipe scrolls the story.
   if (phase === 'story') { map.scrollZoom.disable(); if (COARSE_POINTER) map.dragPan.disable(); else map.dragPan.enable(); }
@@ -497,6 +510,12 @@ function enterLanding() {
   setTimeout(() => $('search').focus(), 50);
 }
 
+function renderBuiltList() {
+  const built = state.allAreas.features.filter((f) => f.properties.built);
+  $('browse-built').innerHTML = built.length
+    ? `<span class="muted">Scored so far:</span> ` + built.map((f) => `<button type="button" class="chip-btn" data-area="${esc(f.properties.area_id)}">${esc(f.properties.name)}</button>`).join(' ')
+    : '<span class="muted">No neighborhoods are scored yet.</span>';
+}
 function enterBrowse() {
   setPhase('browse');
   setRouteFilter(null); setPoints([]); showAreaOutline('');
@@ -651,13 +670,14 @@ function nearestLines() {
   const a = state.selected;
   if (!a) return [];
   const r = state.routes[a.route_id];
-  const how = /network|road/i.test(state.meta?.nearest_distance || '') ? 'by road' : 'straight line';
+  // meta.distances.{gas,grocery,onramp} (pipeline) or meta.nearest_distance (fixtures) say how distances were measured.
+  const howOf = (k) => (/network|by road|along the route/i.test(state.meta?.distances?.[k] || state.meta?.nearest_distance || '') ? 'by road' : 'straight line');
   const out = [];
   if (r) out.push({ kind: 'exit', tag: '→', title: `Freeway: ${r.exit}`, text: `${dist(r.length_ft)} along your way out (highlighted), ${bearingWord([a.lon, a.lat], r.exit_lonlat || [a.lon, a.lat])} of home` });
   const n = a.nearest || {};
-  if (n.onramp && !(r && r.exit === n.onramp.name)) out.push({ kind: 'onramp', tag: '→', title: `Nearest on-ramp: ${n.onramp.name}`, text: `${dist(n.onramp.dist_ft)} ${bearingWord([a.lon, a.lat], [n.onramp.lon, n.onramp.lat])} (${how})` });
-  if (n.gas) out.push({ kind: 'gas', tag: 'G', title: `Gas: ${n.gas.name}`, text: `${dist(n.gas.dist_ft)} ${bearingWord([a.lon, a.lat], [n.gas.lon, n.gas.lat])} (${how})` });
-  if (n.grocery) out.push({ kind: 'grocery', tag: 'F', title: `Groceries: ${n.grocery.name}`, text: `${dist(n.grocery.dist_ft)} ${bearingWord([a.lon, a.lat], [n.grocery.lon, n.grocery.lat])} (${how})` });
+  if (n.onramp && !(r && r.exit === n.onramp.name)) out.push({ kind: 'onramp', tag: '→', title: `Nearest on-ramp: ${n.onramp.name}`, text: `${dist(n.onramp.dist_ft)} ${bearingWord([a.lon, a.lat], [n.onramp.lon, n.onramp.lat])} (${howOf('onramp')})` });
+  if (n.gas) out.push({ kind: 'gas', tag: 'G', title: `Gas: ${n.gas.name}`, text: `${dist(n.gas.dist_ft)} ${bearingWord([a.lon, a.lat], [n.gas.lon, n.gas.lat])} (${howOf('gas')})` });
+  if (n.grocery) out.push({ kind: 'grocery', tag: 'F', title: `Groceries: ${n.grocery.name}`, text: `${dist(n.grocery.dist_ft)} ${bearingWord([a.lon, a.lat], [n.grocery.lon, n.grocery.lat])} (${howOf('grocery')})` });
   return out;
 }
 
@@ -875,7 +895,7 @@ function blockPopupHTML(p) {
 function fillInfo() {
   const m = state.meta;
   const built = m ? [m.built_at && `Built ${m.built_at}`, m.scoring_extent && `Scoring extent: ${m.scoring_extent}`].filter(Boolean).join(' · ') : 'Data details not available.';
-  $('info-built').textContent = built + (state.fixture ? ' · Showing FIXTURE data (invented, for testing).' : '');
+  $('info-built').textContent = built + (state.fixture ? ' · Showing FIXTURE data (invented, for testing).' : '') + (m && m.note ? ` · ${m.note}` : '');
   const srcs = (m && m.sources) || [];
   $('info-sources').innerHTML = srcs.map((s) => `<li>
       <div class="src-name">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</div>
@@ -888,10 +908,12 @@ function fillInfo() {
 let restoreAfterPrint = null;
 function prepareExport() {
   const map = state.map;
-  const prev = { paint: state.paint, center: map.getCenter(), zoom: map.getZoom(), poles: map.getLayoutProperty('poles', 'visibility') };
+  const prev = { paint: state.paint, center: map.getCenter(), zoom: map.getZoom(), poles: map.getLayoutProperty('poles', 'visibility'),
+    flood: map.getLayer('flood-fill') ? map.getLayoutProperty('flood-fill', 'visibility') : 'none' };
   setRoadPaint('exposure');
   setRouteStyle(state.selected ? 'solid' : 'off');
   setVis('poles', false);
+  setVis('flood-fill', false); // the PDF is meant to be shared: never put private flood polygons in it
   setPoints(state.selected ? ['exit', 'nearest'] : ['allplaces']);
   const box = state.selected ? nearestBbox() : (state.storyArea ? areaBbox(state.storyArea) : null);
   if (box) {
@@ -901,6 +923,7 @@ function prepareExport() {
   restoreAfterPrint = () => {
     setRoadPaint(prev.paint);
     setVis('poles', prev.poles === 'visible');
+    setVis('flood-fill', prev.flood === 'visible');
     if (state.phase === 'free') applyFreeLayers();
     map.jumpTo({ center: prev.center, zoom: prev.zoom });
   };
@@ -994,6 +1017,8 @@ async function main() {
   setupStoryObserver();
   document.querySelectorAll('input[name=mode]').forEach((r) => r.addEventListener('change', () => setMode(r.value)));
   $('browse-btn').addEventListener('click', enterBrowse);
+  renderBuiltList();
+  $('browse-built').addEventListener('click', (e) => { const b = e.target.closest('[data-area]'); if (b) startStoryForArea(b.dataset.area); });
   $('browse-back').addEventListener('click', enterLanding);
   $('explore-btn').addEventListener('click', enterFree);
   $('replay-btn').addEventListener('click', () => (state.selected || state.storyArea ? startStory() : enterLanding()));
@@ -1013,7 +1038,7 @@ async function main() {
   let hoverId = null;
   map.on('mousemove', 'all-areas-fill', (e) => {
     if (state.phase !== 'browse') return;
-    const f = e.features[0];
+    const f = e.features.find((x) => x.properties.built) || e.features[0];
     if (hoverId !== null) map.setFeatureState({ source: 'all-areas', id: hoverId }, { hover: false });
     hoverId = f.properties.area_id;
     map.setFeatureState({ source: 'all-areas', id: hoverId }, { hover: true });
@@ -1025,10 +1050,11 @@ async function main() {
     hoverId = null; map.getCanvas().style.cursor = ''; $('browse-hover').textContent = '';
   });
 
-  const popup = new maplibregl.Popup({ closeButton: true, maxWidth: '320px' });
+  const popup = new maplibregl.Popup({ closeButton: true, maxWidth: '360px' });
   map.on('click', (e) => {
     if (state.phase === 'browse') {
-      const f = map.queryRenderedFeatures(e.point, { layers: ['all-areas-fill'] })[0];
+      const hits = map.queryRenderedFeatures(e.point, { layers: ['built-pts', 'all-areas-fill'] });
+      const f = hits.find((x) => x.layer.id === 'built-pts') || hits.find((x) => x.properties.built === true || x.properties.built === 'true') || hits[0];
       if (f) startStoryForArea(f.properties.area_id);
       return;
     }
