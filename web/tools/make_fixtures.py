@@ -223,17 +223,25 @@ def build():
             off = 0.00012 * (1 if side else -1)
             lon = a[0] + (b[0] - a[0]) * t + (off if ns else 0)
             lat = a[1] + (b[1] - a[1]) * t + (0 if ns else off)
-            route_id = f"r_{blk['block_id']}"
-            if route_id not in routes:
-                path, ramp, length = route_from(idx)
-                routes[route_id] = {
-                    "blocks": [blocks[i]["block_id"] for i in path],
-                    "exit": ramp["exit"],
-                    "exit_lonlat": [round(ramp["node"][0], 6), round(ramp["node"][1], 6)],
-                    "length_ft": round(length, 0),
-                }
-                for i in path:
-                    blocks[i]["on_route"] = 1
+            # Contract round-1 format: one route per home start point; `first_leg` runs from the
+            # home's snapped point to the end of its block, `blocks` are the whole blocks after it.
+            route_id = f"r_{blk['block_id']}_{side}"
+            path, ramp, _ = route_from(idx)
+            nxt = blocks[path[1]]
+            end = a if key(a) in (key(nxt["a"]), key(nxt["b"])) else b
+            snap = (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+            length = dist_ft(snap, end) + sum(blocks[i]["length_ft"] for i in path[1:])
+            routes[route_id] = {
+                "first_block": blk["block_id"],
+                "first_leg": [[round(snap[0], 6), round(snap[1], 6)], [round(end[0], 6), round(end[1], 6)]],
+                "blocks": [blocks[i]["block_id"] for i in path[1:]],
+                "exit": ramp["exit"],
+                "exit_id": blocks[path[-1]]["block_id"],
+                "exit_lonlat": [round(ramp["node"][0], 6), round(ramp["node"][1], 6)],
+                "length_ft": round(length, 0),
+            }
+            for i in path:
+                blocks[i]["on_route"] = 1
             addresses.append({
                 "id": f"a{len(addresses) + 1:05d}",
                 "label": f"{num} {blk['name']}",
@@ -345,7 +353,7 @@ def extend(blocks, routes, addresses, poles, ramps, areas, meta):
     by_id = {b["block_id"]: b for b in blocks}
     weight = {"Extreme": 3, "High": 2, "Moderate": 1, "Community": 1}
     for r in routes.values():
-        rb = [by_id[i] for i in r["blocks"]]
+        rb = [by_id[i] for i in ([r["first_block"]] if r.get("first_block") else []) + r["blocks"]]
         trees = sum(round(b["tree_exp"] * b["length_ft"] / 100 * 0.35) for b in rb
                     if b["road_class"] != "motorway")
         npoles = sum(1 for p in poles

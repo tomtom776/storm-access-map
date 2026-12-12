@@ -6,7 +6,7 @@
    "lon": -95.35188,
    "lat": 29.80505,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0005:0",
+   "route_id": "r_08b2fixture0005:0_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -34,7 +34,7 @@
    "lon": -95.35212,
    "lat": 29.80445,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0005:0",
+   "route_id": "r_08b2fixture0005:0_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -62,7 +62,7 @@
    "lon": -95.35212,
    "lat": 29.80595,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0005:1",
+   "route_id": "r_08b2fixture0005:1_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -90,7 +90,7 @@
    "lon": -95.35188,
    "lat": 29.80655,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0005:1",
+   "route_id": "r_08b2fixture0005:1_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -118,7 +118,7 @@
    "lon": -95.35188,
    "lat": 29.80805,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0005:2",
+   "route_id": "r_08b2fixture0005:2_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -146,7 +146,7 @@
    "lon": -95.35212,
    "lat": 29.80745,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0005:2",
+   "route_id": "r_08b2fixture0005:2_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -174,7 +174,7 @@
    "lon": -95.35188,
    "lat": 29.80955,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0005:3",
+   "route_id": "r_08b2fixture0005:3_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -202,7 +202,7 @@
    "lon": -95.35212,
    "lat": 29.80895,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0005:3",
+   "route_id": "r_08b2fixture0005:3_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -230,7 +230,7 @@
    "lon": -95.35188,
    "lat": 29.81105,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0005:4",
+   "route_id": "r_08b2fixture0005:4_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -258,7 +258,7 @@
    "lon": -95.35212,
    "lat": 29.81045,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0005:4",
+   "route_id": "r_08b2fixture0005:4_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -286,7 +286,7 @@
    "lon": -95.35212,
    "lat": 29.81195,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0005:5",
+   "route_id": "r_08b2fixture0005:5_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -314,7 +314,7 @@
    "lon": -95.35188,
    "lat": 29.81255,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0005:5",
+   "route_id": "r_08b2fixture0005:5_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -342,7 +342,7 @@
    "lon": -95.35212,
    "lat": 29.81345,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0005:6",
+   "route_id": "r_08b2fixture0005:6_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -370,7 +370,7 @@
    "lon": -95.35188,
    "lat": 29.81405,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0005:6",
+   "route_id": "r_08b2fixture0005:6_1",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -398,7 +398,7 @@
    "lon": -95.35212,
    "lat": 29.81495,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0005:7",
+   "route_id": "r_08b2fixture0005:7_0",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -426,7 +426,7 @@
    "lon": -95.35188,
    "lat": 29.81555,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0005:7",
+   "route_id": "r_08b2fixture0005:7_1",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -454,7 +454,7 @@
    "lon": -95.35812,
    "lat": 29.80445,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0002:0",
+   "route_id": "r_08b2fixture0002:0_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -482,7 +482,7 @@
    "lon": -95.35788,
    "lat": 29.80505,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0002:0",
+   "route_id": "r_08b2fixture0002:0_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -510,7 +510,7 @@
    "lon": -95.35788,
    "lat": 29.80655,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0002:1",
+   "route_id": "r_08b2fixture0002:1_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -538,7 +538,7 @@
    "lon": -95.35812,
    "lat": 29.80595,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0002:1",
+   "route_id": "r_08b2fixture0002:1_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -566,7 +566,7 @@
    "lon": -95.35812,
    "lat": 29.80745,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0002:2",
+   "route_id": "r_08b2fixture0002:2_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -594,7 +594,7 @@
    "lon": -95.35788,
    "lat": 29.80805,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0002:2",
+   "route_id": "r_08b2fixture0002:2_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -622,7 +622,7 @@
    "lon": -95.35812,
    "lat": 29.80895,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0002:3",
+   "route_id": "r_08b2fixture0002:3_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -650,7 +650,7 @@
    "lon": -95.35788,
    "lat": 29.80955,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0002:3",
+   "route_id": "r_08b2fixture0002:3_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -678,7 +678,7 @@
    "lon": -95.35788,
    "lat": 29.81105,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0002:4",
+   "route_id": "r_08b2fixture0002:4_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -706,7 +706,7 @@
    "lon": -95.35812,
    "lat": 29.81045,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0002:4",
+   "route_id": "r_08b2fixture0002:4_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -734,7 +734,7 @@
    "lon": -95.35812,
    "lat": 29.81195,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0002:5",
+   "route_id": "r_08b2fixture0002:5_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -762,7 +762,7 @@
    "lon": -95.35788,
    "lat": 29.81255,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0002:5",
+   "route_id": "r_08b2fixture0002:5_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -790,7 +790,7 @@
    "lon": -95.35812,
    "lat": 29.81345,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0002:6",
+   "route_id": "r_08b2fixture0002:6_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -818,7 +818,7 @@
    "lon": -95.35788,
    "lat": 29.81405,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0002:6",
+   "route_id": "r_08b2fixture0002:6_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -846,7 +846,7 @@
    "lon": -95.35812,
    "lat": 29.81495,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0002:7",
+   "route_id": "r_08b2fixture0002:7_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -874,7 +874,7 @@
    "lon": -95.35788,
    "lat": 29.81555,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0002:7",
+   "route_id": "r_08b2fixture0002:7_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -902,7 +902,7 @@
    "lon": -95.3586,
    "lat": 29.80862,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0012:1",
+   "route_id": "r_08b2fixture0012:1_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -930,7 +930,7 @@
    "lon": -95.3594,
    "lat": 29.80838,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0012:1",
+   "route_id": "r_08b2fixture0012:1_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -958,7 +958,7 @@
    "lon": -95.3566,
    "lat": 29.80862,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0012:2",
+   "route_id": "r_08b2fixture0012:2_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -986,7 +986,7 @@
    "lon": -95.3574,
    "lat": 29.80838,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0012:2",
+   "route_id": "r_08b2fixture0012:2_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -1014,7 +1014,7 @@
    "lon": -95.3554,
    "lat": 29.80838,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0012:3",
+   "route_id": "r_08b2fixture0012:3_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -1042,7 +1042,7 @@
    "lon": -95.3546,
    "lat": 29.80862,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0012:3",
+   "route_id": "r_08b2fixture0012:3_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -1070,7 +1070,7 @@
    "lon": -95.3534,
    "lat": 29.80838,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0012:4",
+   "route_id": "r_08b2fixture0012:4_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -1098,7 +1098,7 @@
    "lon": -95.3526,
    "lat": 29.80862,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0012:4",
+   "route_id": "r_08b2fixture0012:4_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -1126,7 +1126,7 @@
    "lon": -95.3506,
    "lat": 29.80862,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0012:5",
+   "route_id": "r_08b2fixture0012:5_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -1154,7 +1154,7 @@
    "lon": -95.3514,
    "lat": 29.80838,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0012:5",
+   "route_id": "r_08b2fixture0012:5_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -1182,7 +1182,7 @@
    "lon": -95.3494,
    "lat": 29.80838,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0012:6",
+   "route_id": "r_08b2fixture0012:6_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -1210,7 +1210,7 @@
    "lon": -95.3486,
    "lat": 29.80862,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0012:6",
+   "route_id": "r_08b2fixture0012:6_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -1238,7 +1238,7 @@
    "lon": -95.3466,
    "lat": 29.80862,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0012:7",
+   "route_id": "r_08b2fixture0012:7_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -1266,7 +1266,7 @@
    "lon": -95.3474,
    "lat": 29.80838,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0012:7",
+   "route_id": "r_08b2fixture0012:7_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -1294,7 +1294,7 @@
    "lon": -95.34988,
    "lat": 29.80505,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0006:0",
+   "route_id": "r_08b2fixture0006:0_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -1322,7 +1322,7 @@
    "lon": -95.35012,
    "lat": 29.80445,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0006:0",
+   "route_id": "r_08b2fixture0006:0_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -1350,7 +1350,7 @@
    "lon": -95.35012,
    "lat": 29.80595,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0006:1",
+   "route_id": "r_08b2fixture0006:1_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -1378,7 +1378,7 @@
    "lon": -95.34988,
    "lat": 29.80655,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0006:1",
+   "route_id": "r_08b2fixture0006:1_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -1406,7 +1406,7 @@
    "lon": -95.35012,
    "lat": 29.80745,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0006:2",
+   "route_id": "r_08b2fixture0006:2_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -1434,7 +1434,7 @@
    "lon": -95.34988,
    "lat": 29.80805,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0006:2",
+   "route_id": "r_08b2fixture0006:2_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -1462,7 +1462,7 @@
    "lon": -95.34988,
    "lat": 29.80955,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0006:3",
+   "route_id": "r_08b2fixture0006:3_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -1490,7 +1490,7 @@
    "lon": -95.35012,
    "lat": 29.80895,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0006:3",
+   "route_id": "r_08b2fixture0006:3_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -1518,7 +1518,7 @@
    "lon": -95.34988,
    "lat": 29.81105,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0006:4",
+   "route_id": "r_08b2fixture0006:4_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -1546,7 +1546,7 @@
    "lon": -95.35012,
    "lat": 29.81045,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0006:4",
+   "route_id": "r_08b2fixture0006:4_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -1574,7 +1574,7 @@
    "lon": -95.35012,
    "lat": 29.81195,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0006:5",
+   "route_id": "r_08b2fixture0006:5_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -1602,7 +1602,7 @@
    "lon": -95.34988,
    "lat": 29.81255,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0006:5",
+   "route_id": "r_08b2fixture0006:5_1",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -1630,7 +1630,7 @@
    "lon": -95.35012,
    "lat": 29.81345,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0006:6",
+   "route_id": "r_08b2fixture0006:6_0",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -1658,7 +1658,7 @@
    "lon": -95.34988,
    "lat": 29.81405,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0006:6",
+   "route_id": "r_08b2fixture0006:6_1",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -1686,7 +1686,7 @@
    "lon": -95.34988,
    "lat": 29.81555,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0006:7",
+   "route_id": "r_08b2fixture0006:7_1",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -1714,7 +1714,7 @@
    "lon": -95.35012,
    "lat": 29.81495,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0006:7",
+   "route_id": "r_08b2fixture0006:7_0",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -1742,7 +1742,7 @@
    "lon": -95.3586,
    "lat": 29.81462,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0016:1",
+   "route_id": "r_08b2fixture0016:1_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -1770,7 +1770,7 @@
    "lon": -95.3594,
    "lat": 29.81438,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0016:1",
+   "route_id": "r_08b2fixture0016:1_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -1798,7 +1798,7 @@
    "lon": -95.3574,
    "lat": 29.81438,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0016:2",
+   "route_id": "r_08b2fixture0016:2_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -1826,7 +1826,7 @@
    "lon": -95.3566,
    "lat": 29.81462,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0016:2",
+   "route_id": "r_08b2fixture0016:2_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -1854,7 +1854,7 @@
    "lon": -95.3554,
    "lat": 29.81438,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0016:3",
+   "route_id": "r_08b2fixture0016:3_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -1882,7 +1882,7 @@
    "lon": -95.3546,
    "lat": 29.81462,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0016:3",
+   "route_id": "r_08b2fixture0016:3_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -1910,7 +1910,7 @@
    "lon": -95.3526,
    "lat": 29.81462,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0016:4",
+   "route_id": "r_08b2fixture0016:4_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -1938,7 +1938,7 @@
    "lon": -95.3534,
    "lat": 29.81438,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0016:4",
+   "route_id": "r_08b2fixture0016:4_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -1966,7 +1966,7 @@
    "lon": -95.3514,
    "lat": 29.81438,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0016:5",
+   "route_id": "r_08b2fixture0016:5_0",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -1994,7 +1994,7 @@
    "lon": -95.3506,
    "lat": 29.81462,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0016:5",
+   "route_id": "r_08b2fixture0016:5_1",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -2022,7 +2022,7 @@
    "lon": -95.3494,
    "lat": 29.81438,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0016:6",
+   "route_id": "r_08b2fixture0016:6_0",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -2050,7 +2050,7 @@
    "lon": -95.3486,
    "lat": 29.81462,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0016:6",
+   "route_id": "r_08b2fixture0016:6_1",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -2078,7 +2078,7 @@
    "lon": -95.3474,
    "lat": 29.81438,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0016:7",
+   "route_id": "r_08b2fixture0016:7_0",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -2106,7 +2106,7 @@
    "lon": -95.3466,
    "lat": 29.81462,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0016:7",
+   "route_id": "r_08b2fixture0016:7_1",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -2134,7 +2134,7 @@
    "lon": -95.3586,
    "lat": 29.81612,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0017:1",
+   "route_id": "r_08b2fixture0017:1_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -2162,7 +2162,7 @@
    "lon": -95.3594,
    "lat": 29.81588,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0017:1",
+   "route_id": "r_08b2fixture0017:1_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -2190,7 +2190,7 @@
    "lon": -95.3566,
    "lat": 29.81612,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0017:2",
+   "route_id": "r_08b2fixture0017:2_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -2218,7 +2218,7 @@
    "lon": -95.3574,
    "lat": 29.81588,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0017:2",
+   "route_id": "r_08b2fixture0017:2_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -2246,7 +2246,7 @@
    "lon": -95.3554,
    "lat": 29.81588,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0017:3",
+   "route_id": "r_08b2fixture0017:3_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -2274,7 +2274,7 @@
    "lon": -95.3546,
    "lat": 29.81612,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0017:3",
+   "route_id": "r_08b2fixture0017:3_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -2302,7 +2302,7 @@
    "lon": -95.3534,
    "lat": 29.81588,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0017:4",
+   "route_id": "r_08b2fixture0017:4_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -2330,7 +2330,7 @@
    "lon": -95.3526,
    "lat": 29.81612,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0017:4",
+   "route_id": "r_08b2fixture0017:4_1",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -2358,7 +2358,7 @@
    "lon": -95.3514,
    "lat": 29.81588,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0017:5",
+   "route_id": "r_08b2fixture0017:5_0",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -2386,7 +2386,7 @@
    "lon": -95.3506,
    "lat": 29.81612,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0017:5",
+   "route_id": "r_08b2fixture0017:5_1",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -2414,7 +2414,7 @@
    "lon": -95.3486,
    "lat": 29.81612,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0017:6",
+   "route_id": "r_08b2fixture0017:6_1",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -2442,7 +2442,7 @@
    "lon": -95.3494,
    "lat": 29.81588,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0017:6",
+   "route_id": "r_08b2fixture0017:6_0",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -2470,7 +2470,7 @@
    "lon": -95.3474,
    "lat": 29.81588,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0017:7",
+   "route_id": "r_08b2fixture0017:7_0",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -2498,7 +2498,7 @@
    "lon": -95.3466,
    "lat": 29.81612,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0017:7",
+   "route_id": "r_08b2fixture0017:7_1",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -2526,7 +2526,7 @@
    "lon": -95.35588,
    "lat": 29.80505,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0003:0",
+   "route_id": "r_08b2fixture0003:0_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -2554,7 +2554,7 @@
    "lon": -95.35612,
    "lat": 29.80445,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0003:0",
+   "route_id": "r_08b2fixture0003:0_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -2582,7 +2582,7 @@
    "lon": -95.35612,
    "lat": 29.80595,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0003:1",
+   "route_id": "r_08b2fixture0003:1_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -2610,7 +2610,7 @@
    "lon": -95.35588,
    "lat": 29.80655,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0003:1",
+   "route_id": "r_08b2fixture0003:1_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -2638,7 +2638,7 @@
    "lon": -95.35612,
    "lat": 29.80745,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0003:2",
+   "route_id": "r_08b2fixture0003:2_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -2666,7 +2666,7 @@
    "lon": -95.35588,
    "lat": 29.80805,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0003:2",
+   "route_id": "r_08b2fixture0003:2_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -2694,7 +2694,7 @@
    "lon": -95.35588,
    "lat": 29.80955,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0003:3",
+   "route_id": "r_08b2fixture0003:3_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -2722,7 +2722,7 @@
    "lon": -95.35612,
    "lat": 29.80895,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0003:3",
+   "route_id": "r_08b2fixture0003:3_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -2750,7 +2750,7 @@
    "lon": -95.35588,
    "lat": 29.81105,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0003:4",
+   "route_id": "r_08b2fixture0003:4_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -2778,7 +2778,7 @@
    "lon": -95.35612,
    "lat": 29.81045,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0003:4",
+   "route_id": "r_08b2fixture0003:4_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -2806,7 +2806,7 @@
    "lon": -95.35588,
    "lat": 29.81255,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0003:5",
+   "route_id": "r_08b2fixture0003:5_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -2834,7 +2834,7 @@
    "lon": -95.35612,
    "lat": 29.81195,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0003:5",
+   "route_id": "r_08b2fixture0003:5_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -2862,7 +2862,7 @@
    "lon": -95.35612,
    "lat": 29.81345,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0003:6",
+   "route_id": "r_08b2fixture0003:6_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -2890,7 +2890,7 @@
    "lon": -95.35588,
    "lat": 29.81405,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0003:6",
+   "route_id": "r_08b2fixture0003:6_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -2918,7 +2918,7 @@
    "lon": -95.35588,
    "lat": 29.81555,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0003:7",
+   "route_id": "r_08b2fixture0003:7_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -2946,7 +2946,7 @@
    "lon": -95.35612,
    "lat": 29.81495,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0003:7",
+   "route_id": "r_08b2fixture0003:7_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -2974,7 +2974,7 @@
    "lon": -95.35988,
    "lat": 29.80505,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0001:0",
+   "route_id": "r_08b2fixture0001:0_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3002,7 +3002,7 @@
    "lon": -95.36012,
    "lat": 29.80445,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0001:0",
+   "route_id": "r_08b2fixture0001:0_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3030,7 +3030,7 @@
    "lon": -95.35988,
    "lat": 29.80655,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0001:1",
+   "route_id": "r_08b2fixture0001:1_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3058,7 +3058,7 @@
    "lon": -95.36012,
    "lat": 29.80595,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0001:1",
+   "route_id": "r_08b2fixture0001:1_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3086,7 +3086,7 @@
    "lon": -95.35988,
    "lat": 29.80805,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0001:2",
+   "route_id": "r_08b2fixture0001:2_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3114,7 +3114,7 @@
    "lon": -95.36012,
    "lat": 29.80745,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0001:2",
+   "route_id": "r_08b2fixture0001:2_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3142,7 +3142,7 @@
    "lon": -95.35988,
    "lat": 29.80955,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0001:3",
+   "route_id": "r_08b2fixture0001:3_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3170,7 +3170,7 @@
    "lon": -95.36012,
    "lat": 29.80895,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0001:3",
+   "route_id": "r_08b2fixture0001:3_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3198,7 +3198,7 @@
    "lon": -95.36012,
    "lat": 29.81045,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0001:4",
+   "route_id": "r_08b2fixture0001:4_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3226,7 +3226,7 @@
    "lon": -95.35988,
    "lat": 29.81105,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0001:4",
+   "route_id": "r_08b2fixture0001:4_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3254,7 +3254,7 @@
    "lon": -95.35988,
    "lat": 29.81255,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0001:5",
+   "route_id": "r_08b2fixture0001:5_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3282,7 +3282,7 @@
    "lon": -95.36012,
    "lat": 29.81195,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0001:5",
+   "route_id": "r_08b2fixture0001:5_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3310,7 +3310,7 @@
    "lon": -95.36012,
    "lat": 29.81345,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0001:6",
+   "route_id": "r_08b2fixture0001:6_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3338,7 +3338,7 @@
    "lon": -95.35988,
    "lat": 29.81405,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0001:6",
+   "route_id": "r_08b2fixture0001:6_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3366,7 +3366,7 @@
    "lon": -95.35988,
    "lat": 29.81555,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0001:7",
+   "route_id": "r_08b2fixture0001:7_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3394,7 +3394,7 @@
    "lon": -95.36012,
    "lat": 29.81495,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0001:7",
+   "route_id": "r_08b2fixture0001:7_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3422,7 +3422,7 @@
    "lon": -95.3586,
    "lat": 29.80712,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0011:1",
+   "route_id": "r_08b2fixture0011:1_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3450,7 +3450,7 @@
    "lon": -95.3594,
    "lat": 29.80688,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0011:1",
+   "route_id": "r_08b2fixture0011:1_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3478,7 +3478,7 @@
    "lon": -95.3574,
    "lat": 29.80688,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0011:2",
+   "route_id": "r_08b2fixture0011:2_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3506,7 +3506,7 @@
    "lon": -95.3566,
    "lat": 29.80712,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0011:2",
+   "route_id": "r_08b2fixture0011:2_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3534,7 +3534,7 @@
    "lon": -95.3546,
    "lat": 29.80712,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0011:3",
+   "route_id": "r_08b2fixture0011:3_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3562,7 +3562,7 @@
    "lon": -95.3554,
    "lat": 29.80688,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0011:3",
+   "route_id": "r_08b2fixture0011:3_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3590,7 +3590,7 @@
    "lon": -95.3534,
    "lat": 29.80688,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0011:4",
+   "route_id": "r_08b2fixture0011:4_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3618,7 +3618,7 @@
    "lon": -95.3526,
    "lat": 29.80712,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0011:4",
+   "route_id": "r_08b2fixture0011:4_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -3646,7 +3646,7 @@
    "lon": -95.3506,
    "lat": 29.80712,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0011:5",
+   "route_id": "r_08b2fixture0011:5_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -3674,7 +3674,7 @@
    "lon": -95.3514,
    "lat": 29.80688,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0011:5",
+   "route_id": "r_08b2fixture0011:5_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -3702,7 +3702,7 @@
    "lon": -95.3486,
    "lat": 29.80712,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0011:6",
+   "route_id": "r_08b2fixture0011:6_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -3730,7 +3730,7 @@
    "lon": -95.3494,
    "lat": 29.80688,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0011:6",
+   "route_id": "r_08b2fixture0011:6_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -3758,7 +3758,7 @@
    "lon": -95.3474,
    "lat": 29.80688,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0011:7",
+   "route_id": "r_08b2fixture0011:7_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -3786,7 +3786,7 @@
    "lon": -95.3466,
    "lat": 29.80712,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0011:7",
+   "route_id": "r_08b2fixture0011:7_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -3814,7 +3814,7 @@
    "lon": -95.35388,
    "lat": 29.80505,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0004:0",
+   "route_id": "r_08b2fixture0004:0_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3842,7 +3842,7 @@
    "lon": -95.35412,
    "lat": 29.80445,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0004:0",
+   "route_id": "r_08b2fixture0004:0_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3870,7 +3870,7 @@
    "lon": -95.35388,
    "lat": 29.80655,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0004:1",
+   "route_id": "r_08b2fixture0004:1_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3898,7 +3898,7 @@
    "lon": -95.35412,
    "lat": 29.80595,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0004:1",
+   "route_id": "r_08b2fixture0004:1_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3926,7 +3926,7 @@
    "lon": -95.35388,
    "lat": 29.80805,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0004:2",
+   "route_id": "r_08b2fixture0004:2_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3954,7 +3954,7 @@
    "lon": -95.35412,
    "lat": 29.80745,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0004:2",
+   "route_id": "r_08b2fixture0004:2_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -3982,7 +3982,7 @@
    "lon": -95.35412,
    "lat": 29.80895,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0004:3",
+   "route_id": "r_08b2fixture0004:3_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -4010,7 +4010,7 @@
    "lon": -95.35388,
    "lat": 29.80955,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0004:3",
+   "route_id": "r_08b2fixture0004:3_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -4038,7 +4038,7 @@
    "lon": -95.35388,
    "lat": 29.81105,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0004:4",
+   "route_id": "r_08b2fixture0004:4_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -4066,7 +4066,7 @@
    "lon": -95.35412,
    "lat": 29.81045,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0004:4",
+   "route_id": "r_08b2fixture0004:4_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -4094,7 +4094,7 @@
    "lon": -95.35412,
    "lat": 29.81195,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0004:5",
+   "route_id": "r_08b2fixture0004:5_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -4122,7 +4122,7 @@
    "lon": -95.35388,
    "lat": 29.81255,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0004:5",
+   "route_id": "r_08b2fixture0004:5_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -4150,7 +4150,7 @@
    "lon": -95.35388,
    "lat": 29.81405,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0004:6",
+   "route_id": "r_08b2fixture0004:6_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -4178,7 +4178,7 @@
    "lon": -95.35412,
    "lat": 29.81345,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0004:6",
+   "route_id": "r_08b2fixture0004:6_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -4206,7 +4206,7 @@
    "lon": -95.35412,
    "lat": 29.81495,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0004:7",
+   "route_id": "r_08b2fixture0004:7_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -4234,7 +4234,7 @@
    "lon": -95.35388,
    "lat": 29.81555,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0004:7",
+   "route_id": "r_08b2fixture0004:7_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -4262,7 +4262,7 @@
    "lon": -95.3586,
    "lat": 29.80562,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0010:1",
+   "route_id": "r_08b2fixture0010:1_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -4290,7 +4290,7 @@
    "lon": -95.3594,
    "lat": 29.80538,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0010:1",
+   "route_id": "r_08b2fixture0010:1_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -4318,7 +4318,7 @@
    "lon": -95.3574,
    "lat": 29.80538,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0010:2",
+   "route_id": "r_08b2fixture0010:2_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -4346,7 +4346,7 @@
    "lon": -95.3566,
    "lat": 29.80562,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0010:2",
+   "route_id": "r_08b2fixture0010:2_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -4374,7 +4374,7 @@
    "lon": -95.3546,
    "lat": 29.80562,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0010:3",
+   "route_id": "r_08b2fixture0010:3_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -4402,7 +4402,7 @@
    "lon": -95.3554,
    "lat": 29.80538,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0010:3",
+   "route_id": "r_08b2fixture0010:3_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -4430,7 +4430,7 @@
    "lon": -95.3534,
    "lat": 29.80538,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0010:4",
+   "route_id": "r_08b2fixture0010:4_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -4458,7 +4458,7 @@
    "lon": -95.3526,
    "lat": 29.80562,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0010:4",
+   "route_id": "r_08b2fixture0010:4_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -4486,7 +4486,7 @@
    "lon": -95.3506,
    "lat": 29.80562,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0010:5",
+   "route_id": "r_08b2fixture0010:5_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -4514,7 +4514,7 @@
    "lon": -95.3514,
    "lat": 29.80538,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0010:5",
+   "route_id": "r_08b2fixture0010:5_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -4542,7 +4542,7 @@
    "lon": -95.3494,
    "lat": 29.80538,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0010:6",
+   "route_id": "r_08b2fixture0010:6_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -4570,7 +4570,7 @@
    "lon": -95.3486,
    "lat": 29.80562,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0010:6",
+   "route_id": "r_08b2fixture0010:6_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -4598,7 +4598,7 @@
    "lon": -95.3466,
    "lat": 29.80562,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0010:7",
+   "route_id": "r_08b2fixture0010:7_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -4626,7 +4626,7 @@
    "lon": -95.3474,
    "lat": 29.80538,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0010:7",
+   "route_id": "r_08b2fixture0010:7_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -4654,7 +4654,7 @@
    "lon": -95.3594,
    "lat": 29.80388,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0009:1",
+   "route_id": "r_08b2fixture0009:1_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -4682,7 +4682,7 @@
    "lon": -95.3586,
    "lat": 29.80412,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0009:1",
+   "route_id": "r_08b2fixture0009:1_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -4710,7 +4710,7 @@
    "lon": -95.3566,
    "lat": 29.80412,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0009:2",
+   "route_id": "r_08b2fixture0009:2_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -4738,7 +4738,7 @@
    "lon": -95.3574,
    "lat": 29.80388,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0009:2",
+   "route_id": "r_08b2fixture0009:2_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -4766,7 +4766,7 @@
    "lon": -95.3554,
    "lat": 29.80388,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0009:3",
+   "route_id": "r_08b2fixture0009:3_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -4794,7 +4794,7 @@
    "lon": -95.3546,
    "lat": 29.80412,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0009:3",
+   "route_id": "r_08b2fixture0009:3_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -4822,7 +4822,7 @@
    "lon": -95.3534,
    "lat": 29.80388,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0009:4",
+   "route_id": "r_08b2fixture0009:4_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -4850,7 +4850,7 @@
    "lon": -95.3526,
    "lat": 29.80412,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0009:4",
+   "route_id": "r_08b2fixture0009:4_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -4878,7 +4878,7 @@
    "lon": -95.3506,
    "lat": 29.80412,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0009:5",
+   "route_id": "r_08b2fixture0009:5_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -4906,7 +4906,7 @@
    "lon": -95.3514,
    "lat": 29.80388,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0009:5",
+   "route_id": "r_08b2fixture0009:5_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -4934,7 +4934,7 @@
    "lon": -95.3486,
    "lat": 29.80412,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0009:6",
+   "route_id": "r_08b2fixture0009:6_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -4962,7 +4962,7 @@
    "lon": -95.3494,
    "lat": 29.80388,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0009:6",
+   "route_id": "r_08b2fixture0009:6_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -4990,7 +4990,7 @@
    "lon": -95.3474,
    "lat": 29.80388,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0009:7",
+   "route_id": "r_08b2fixture0009:7_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -5018,7 +5018,7 @@
    "lon": -95.3466,
    "lat": 29.80412,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0009:7",
+   "route_id": "r_08b2fixture0009:7_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -5046,7 +5046,7 @@
    "lon": -95.3586,
    "lat": 29.81312,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0015:1",
+   "route_id": "r_08b2fixture0015:1_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -5074,7 +5074,7 @@
    "lon": -95.3594,
    "lat": 29.81288,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0015:1",
+   "route_id": "r_08b2fixture0015:1_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -5102,7 +5102,7 @@
    "lon": -95.3574,
    "lat": 29.81288,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0015:2",
+   "route_id": "r_08b2fixture0015:2_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -5130,7 +5130,7 @@
    "lon": -95.3566,
    "lat": 29.81312,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0015:2",
+   "route_id": "r_08b2fixture0015:2_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -5158,7 +5158,7 @@
    "lon": -95.3554,
    "lat": 29.81288,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0015:3",
+   "route_id": "r_08b2fixture0015:3_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -5186,7 +5186,7 @@
    "lon": -95.3546,
    "lat": 29.81312,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0015:3",
+   "route_id": "r_08b2fixture0015:3_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -5214,7 +5214,7 @@
    "lon": -95.3526,
    "lat": 29.81312,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0015:4",
+   "route_id": "r_08b2fixture0015:4_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -5242,7 +5242,7 @@
    "lon": -95.3534,
    "lat": 29.81288,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0015:4",
+   "route_id": "r_08b2fixture0015:4_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -5270,7 +5270,7 @@
    "lon": -95.3506,
    "lat": 29.81312,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0015:5",
+   "route_id": "r_08b2fixture0015:5_1",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -5298,7 +5298,7 @@
    "lon": -95.3514,
    "lat": 29.81288,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0015:5",
+   "route_id": "r_08b2fixture0015:5_0",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -5326,7 +5326,7 @@
    "lon": -95.3486,
    "lat": 29.81312,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0015:6",
+   "route_id": "r_08b2fixture0015:6_1",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -5354,7 +5354,7 @@
    "lon": -95.3494,
    "lat": 29.81288,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0015:6",
+   "route_id": "r_08b2fixture0015:6_0",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -5382,7 +5382,7 @@
    "lon": -95.3466,
    "lat": 29.81312,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0015:7",
+   "route_id": "r_08b2fixture0015:7_1",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -5410,7 +5410,7 @@
    "lon": -95.3474,
    "lat": 29.81288,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0015:7",
+   "route_id": "r_08b2fixture0015:7_0",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -5438,7 +5438,7 @@
    "lon": -95.3586,
    "lat": 29.81162,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0014:1",
+   "route_id": "r_08b2fixture0014:1_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -5466,7 +5466,7 @@
    "lon": -95.3594,
    "lat": 29.81138,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0014:1",
+   "route_id": "r_08b2fixture0014:1_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -5494,7 +5494,7 @@
    "lon": -95.3574,
    "lat": 29.81138,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0014:2",
+   "route_id": "r_08b2fixture0014:2_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -5522,7 +5522,7 @@
    "lon": -95.3566,
    "lat": 29.81162,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0014:2",
+   "route_id": "r_08b2fixture0014:2_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -5550,7 +5550,7 @@
    "lon": -95.3546,
    "lat": 29.81162,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0014:3",
+   "route_id": "r_08b2fixture0014:3_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -5578,7 +5578,7 @@
    "lon": -95.3554,
    "lat": 29.81138,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0014:3",
+   "route_id": "r_08b2fixture0014:3_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -5606,7 +5606,7 @@
    "lon": -95.3526,
    "lat": 29.81162,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0014:4",
+   "route_id": "r_08b2fixture0014:4_1",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -5634,7 +5634,7 @@
    "lon": -95.3534,
    "lat": 29.81138,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0014:4",
+   "route_id": "r_08b2fixture0014:4_0",
    "nearest": {
     "gas": {
      "name": "Northside Gas & Go (fixture)",
@@ -5662,7 +5662,7 @@
    "lon": -95.3514,
    "lat": 29.81138,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0014:5",
+   "route_id": "r_08b2fixture0014:5_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -5690,7 +5690,7 @@
    "lon": -95.3506,
    "lat": 29.81162,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0014:5",
+   "route_id": "r_08b2fixture0014:5_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -5718,7 +5718,7 @@
    "lon": -95.3486,
    "lat": 29.81162,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0014:6",
+   "route_id": "r_08b2fixture0014:6_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -5746,7 +5746,7 @@
    "lon": -95.3494,
    "lat": 29.81138,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0014:6",
+   "route_id": "r_08b2fixture0014:6_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -5774,7 +5774,7 @@
    "lon": -95.3466,
    "lat": 29.81162,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0014:7",
+   "route_id": "r_08b2fixture0014:7_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -5802,7 +5802,7 @@
    "lon": -95.3474,
    "lat": 29.81138,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0014:7",
+   "route_id": "r_08b2fixture0014:7_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -5830,7 +5830,7 @@
    "lon": -95.34812,
    "lat": 29.80445,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0007:0",
+   "route_id": "r_08b2fixture0007:0_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -5858,7 +5858,7 @@
    "lon": -95.34788,
    "lat": 29.80505,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0007:0",
+   "route_id": "r_08b2fixture0007:0_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -5886,7 +5886,7 @@
    "lon": -95.34788,
    "lat": 29.80655,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0007:1",
+   "route_id": "r_08b2fixture0007:1_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -5914,7 +5914,7 @@
    "lon": -95.34812,
    "lat": 29.80595,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0007:1",
+   "route_id": "r_08b2fixture0007:1_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -5942,7 +5942,7 @@
    "lon": -95.34812,
    "lat": 29.80745,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0007:2",
+   "route_id": "r_08b2fixture0007:2_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -5970,7 +5970,7 @@
    "lon": -95.34788,
    "lat": 29.80805,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0007:2",
+   "route_id": "r_08b2fixture0007:2_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -5998,7 +5998,7 @@
    "lon": -95.34812,
    "lat": 29.80895,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0007:3",
+   "route_id": "r_08b2fixture0007:3_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -6026,7 +6026,7 @@
    "lon": -95.34788,
    "lat": 29.80955,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0007:3",
+   "route_id": "r_08b2fixture0007:3_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -6054,7 +6054,7 @@
    "lon": -95.34812,
    "lat": 29.81045,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0007:4",
+   "route_id": "r_08b2fixture0007:4_0",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -6082,7 +6082,7 @@
    "lon": -95.34788,
    "lat": 29.81105,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0007:4",
+   "route_id": "r_08b2fixture0007:4_1",
    "nearest": {
     "gas": {
      "name": "Fixture Fuel #1",
@@ -6110,7 +6110,7 @@
    "lon": -95.34812,
    "lat": 29.81195,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0007:5",
+   "route_id": "r_08b2fixture0007:5_0",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -6138,7 +6138,7 @@
    "lon": -95.34788,
    "lat": 29.81255,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0007:5",
+   "route_id": "r_08b2fixture0007:5_1",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -6166,7 +6166,7 @@
    "lon": -95.34812,
    "lat": 29.81345,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0007:6",
+   "route_id": "r_08b2fixture0007:6_0",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -6194,7 +6194,7 @@
    "lon": -95.34788,
    "lat": 29.81405,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0007:6",
+   "route_id": "r_08b2fixture0007:6_1",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -6222,7 +6222,7 @@
    "lon": -95.34788,
    "lat": 29.81555,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0007:7",
+   "route_id": "r_08b2fixture0007:7_1",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",
@@ -6250,7 +6250,7 @@
    "lon": -95.34812,
    "lat": 29.81495,
    "area_id": "cc_fixture_lindale",
-   "route_id": "r_08b2fixture0007:7",
+   "route_id": "r_08b2fixture0007:7_0",
    "nearest": {
     "gas": {
      "name": "Quick Stop Fuel (fixture)",

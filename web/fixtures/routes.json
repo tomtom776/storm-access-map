@@ -1,17 +1,28 @@
 {
  "routes": {
-  "r_08b2fixture0001:0": {
+  "r_08b2fixture0001:0_0": {
+   "first_block": "08b2fixture0001:0",
+   "first_leg": [
+    [
+     -95.36,
+     29.80445
+    ],
+    [
+     -95.36,
+     29.8055
+    ]
+   ],
    "blocks": [
-    "08b2fixture0001:0",
     "08b2fixture0010:0",
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 1528.0,
+   "length_ft": 1636.0,
    "counts": {
     "trees": 6,
     "poles": 0,
@@ -24,18 +35,64 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0001:1": {
+  "r_08b2fixture0001:0_1": {
+   "first_block": "08b2fixture0001:0",
+   "first_leg": [
+    [
+     -95.36,
+     29.80505
+    ],
+    [
+     -95.36,
+     29.8055
+    ]
+   ],
    "blocks": [
-    "08b2fixture0001:1",
     "08b2fixture0010:0",
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 1528.0,
+   "length_ft": 1419.0,
+   "counts": {
+    "trees": 6,
+    "poles": 0,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 539,
+     "Moderate": 360,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0001:1_0": {
+   "first_block": "08b2fixture0001:1",
+   "first_leg": [
+    [
+     -95.36,
+     29.80595
+    ],
+    [
+     -95.36,
+     29.8055
+    ]
+   ],
+   "blocks": [
+    "08b2fixture0010:0",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 1419.0,
    "counts": {
     "trees": 7,
     "poles": 1,
@@ -48,19 +105,65 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0001:2": {
+  "r_08b2fixture0001:1_1": {
+   "first_block": "08b2fixture0001:1",
+   "first_leg": [
+    [
+     -95.36,
+     29.80655
+    ],
+    [
+     -95.36,
+     29.8055
+    ]
+   ],
    "blocks": [
-    "08b2fixture0001:2",
+    "08b2fixture0010:0",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 1636.0,
+   "counts": {
+    "trees": 7,
+    "poles": 1,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 960,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0001:2_0": {
+   "first_block": "08b2fixture0001:2",
+   "first_leg": [
+    [
+     -95.36,
+     29.80745
+    ],
+    [
+     -95.36,
+     29.807
+    ]
+   ],
+   "blocks": [
     "08b2fixture0011:0",
     "08b2fixture0018:2",
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 2072.0,
+   "length_ft": 1963.0,
    "counts": {
     "trees": 15,
     "poles": 5,
@@ -73,20 +176,67 @@
     "flood_worst": null
    }
   },
-  "r_08b2fixture0001:3": {
+  "r_08b2fixture0001:2_1": {
+   "first_block": "08b2fixture0001:2",
+   "first_leg": [
+    [
+     -95.36,
+     29.80805
+    ],
+    [
+     -95.36,
+     29.807
+    ]
+   ],
    "blocks": [
-    "08b2fixture0001:3",
+    "08b2fixture0011:0",
+    "08b2fixture0018:2",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 2181.0,
+   "counts": {
+    "trees": 15,
+    "poles": 5,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": null
+   }
+  },
+  "r_08b2fixture0001:3_0": {
+   "first_block": "08b2fixture0001:3",
+   "first_leg": [
+    [
+     -95.36,
+     29.80895
+    ],
+    [
+     -95.36,
+     29.81
+    ]
+   ],
+   "blocks": [
     "08b2fixture0013:0",
     "08b2fixture0018:5",
     "08b2fixture0018:6",
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 2616.0,
+   "length_ft": 2725.0,
    "counts": {
     "trees": 14,
     "poles": 0,
@@ -99,19 +249,67 @@
     "flood_worst": "Community"
    }
   },
-  "r_08b2fixture0001:4": {
+  "r_08b2fixture0001:3_1": {
+   "first_block": "08b2fixture0001:3",
+   "first_leg": [
+    [
+     -95.36,
+     29.80955
+    ],
+    [
+     -95.36,
+     29.81
+    ]
+   ],
    "blocks": [
-    "08b2fixture0001:4",
+    "08b2fixture0013:0",
+    "08b2fixture0018:5",
+    "08b2fixture0018:6",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 2507.0,
+   "counts": {
+    "trees": 14,
+    "poles": 0,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 298
+    },
+    "flood_worst": "Community"
+   }
+  },
+  "r_08b2fixture0001:4_0": {
+   "first_block": "08b2fixture0001:4",
+   "first_leg": [
+    [
+     -95.36,
+     29.81045
+    ],
+    [
+     -95.36,
+     29.8115
+    ]
+   ],
+   "blocks": [
     "08b2fixture0014:0",
     "08b2fixture0018:6",
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 2072.0,
+   "length_ft": 2181.0,
    "counts": {
     "trees": 17,
     "poles": 1,
@@ -124,18 +322,65 @@
     "flood_worst": "Community"
    }
   },
-  "r_08b2fixture0001:5": {
+  "r_08b2fixture0001:4_1": {
+   "first_block": "08b2fixture0001:4",
+   "first_leg": [
+    [
+     -95.36,
+     29.81105
+    ],
+    [
+     -95.36,
+     29.8115
+    ]
+   ],
    "blocks": [
-    "08b2fixture0001:5",
-    "08b2fixture0015:0",
+    "08b2fixture0014:0",
+    "08b2fixture0018:6",
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 1528.0,
+   "length_ft": 1963.0,
+   "counts": {
+    "trees": 17,
+    "poles": 1,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 298
+    },
+    "flood_worst": "Community"
+   }
+  },
+  "r_08b2fixture0001:5_0": {
+   "first_block": "08b2fixture0001:5",
+   "first_leg": [
+    [
+     -95.36,
+     29.81195
+    ],
+    [
+     -95.36,
+     29.813
+    ]
+   ],
+   "blocks": [
+    "08b2fixture0015:0",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 1636.0,
    "counts": {
     "trees": 18,
     "poles": 8,
@@ -148,18 +393,64 @@
     "flood_worst": null
    }
   },
-  "r_08b2fixture0001:6": {
+  "r_08b2fixture0001:5_1": {
+   "first_block": "08b2fixture0001:5",
+   "first_leg": [
+    [
+     -95.36,
+     29.81255
+    ],
+    [
+     -95.36,
+     29.813
+    ]
+   ],
    "blocks": [
-    "08b2fixture0001:6",
     "08b2fixture0015:0",
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 1528.0,
+   "length_ft": 1419.0,
+   "counts": {
+    "trees": 18,
+    "poles": 8,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": null
+   }
+  },
+  "r_08b2fixture0001:6_0": {
+   "first_block": "08b2fixture0001:6",
+   "first_leg": [
+    [
+     -95.36,
+     29.81345
+    ],
+    [
+     -95.36,
+     29.813
+    ]
+   ],
+   "blocks": [
+    "08b2fixture0015:0",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 1419.0,
    "counts": {
     "trees": 19,
     "poles": 4,
@@ -172,19 +463,65 @@
     "flood_worst": null
    }
   },
-  "r_08b2fixture0001:7": {
+  "r_08b2fixture0001:6_1": {
+   "first_block": "08b2fixture0001:6",
+   "first_leg": [
+    [
+     -95.36,
+     29.81405
+    ],
+    [
+     -95.36,
+     29.813
+    ]
+   ],
    "blocks": [
-    "08b2fixture0001:7",
+    "08b2fixture0015:0",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 1636.0,
+   "counts": {
+    "trees": 19,
+    "poles": 4,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": null
+   }
+  },
+  "r_08b2fixture0001:7_0": {
+   "first_block": "08b2fixture0001:7",
+   "first_leg": [
+    [
+     -95.36,
+     29.81495
+    ],
+    [
+     -95.36,
+     29.8145
+    ]
+   ],
+   "blocks": [
     "08b2fixture0016:0",
     "08b2fixture0018:7",
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 2072.0,
+   "length_ft": 1963.0,
    "counts": {
     "trees": 26,
     "poles": 7,
@@ -197,19 +534,66 @@
     "flood_worst": null
    }
   },
-  "r_08b2fixture0002:0": {
+  "r_08b2fixture0001:7_1": {
+   "first_block": "08b2fixture0001:7",
+   "first_leg": [
+    [
+     -95.36,
+     29.81555
+    ],
+    [
+     -95.36,
+     29.8145
+    ]
+   ],
    "blocks": [
-    "08b2fixture0002:0",
+    "08b2fixture0016:0",
+    "08b2fixture0018:7",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 2181.0,
+   "counts": {
+    "trees": 26,
+    "poles": 7,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": null
+   }
+  },
+  "r_08b2fixture0002:0_0": {
+   "first_block": "08b2fixture0002:0",
+   "first_leg": [
+    [
+     -95.358,
+     29.80445
+    ],
+    [
+     -95.358,
+     29.8055
+    ]
+   ],
+   "blocks": [
     "08b2fixture0010:1",
     "08b2fixture0010:0",
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 2161.0,
+   "length_ft": 2270.0,
    "counts": {
     "trees": 17,
     "poles": 4,
@@ -222,19 +606,66 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0002:1": {
+  "r_08b2fixture0002:0_1": {
+   "first_block": "08b2fixture0002:0",
+   "first_leg": [
+    [
+     -95.358,
+     29.80505
+    ],
+    [
+     -95.358,
+     29.8055
+    ]
+   ],
    "blocks": [
-    "08b2fixture0002:1",
     "08b2fixture0010:1",
     "08b2fixture0010:0",
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 2161.0,
+   "length_ft": 2052.0,
+   "counts": {
+    "trees": 17,
+    "poles": 4,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0002:1_0": {
+   "first_block": "08b2fixture0002:1",
+   "first_leg": [
+    [
+     -95.358,
+     29.80595
+    ],
+    [
+     -95.358,
+     29.8055
+    ]
+   ],
+   "blocks": [
+    "08b2fixture0010:1",
+    "08b2fixture0010:0",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 2052.0,
    "counts": {
     "trees": 17,
     "poles": 4,
@@ -247,20 +678,67 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0002:2": {
+  "r_08b2fixture0002:1_1": {
+   "first_block": "08b2fixture0002:1",
+   "first_leg": [
+    [
+     -95.358,
+     29.80655
+    ],
+    [
+     -95.358,
+     29.8055
+    ]
+   ],
    "blocks": [
-    "08b2fixture0002:2",
+    "08b2fixture0010:1",
+    "08b2fixture0010:0",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 2270.0,
+   "counts": {
+    "trees": 17,
+    "poles": 4,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1449,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0002:2_0": {
+   "first_block": "08b2fixture0002:2",
+   "first_leg": [
+    [
+     -95.358,
+     29.80745
+    ],
+    [
+     -95.358,
+     29.807
+    ]
+   ],
+   "blocks": [
     "08b2fixture0011:1",
     "08b2fixture0011:0",
     "08b2fixture0018:2",
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 2706.0,
+   "length_ft": 2597.0,
    "counts": {
     "trees": 28,
     "poles": 6,
@@ -273,9 +751,56 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0002:3": {
+  "r_08b2fixture0002:2_1": {
+   "first_block": "08b2fixture0002:2",
+   "first_leg": [
+    [
+     -95.358,
+     29.80805
+    ],
+    [
+     -95.358,
+     29.807
+    ]
+   ],
    "blocks": [
-    "08b2fixture0002:3",
+    "08b2fixture0011:1",
+    "08b2fixture0011:0",
+    "08b2fixture0018:2",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 2814.0,
+   "counts": {
+    "trees": 28,
+    "poles": 6,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 444,
+     "Moderate": 340,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0002:3_0": {
+   "first_block": "08b2fixture0002:3",
+   "first_leg": [
+    [
+     -95.358,
+     29.80895
+    ],
+    [
+     -95.358,
+     29.81
+    ]
+   ],
+   "blocks": [
     "08b2fixture0013:1",
     "08b2fixture0013:0",
     "08b2fixture0018:5",
@@ -283,11 +808,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 3250.0,
+   "length_ft": 3359.0,
    "counts": {
     "trees": 21,
     "poles": 9,
@@ -300,20 +826,69 @@
     "flood_worst": "Community"
    }
   },
-  "r_08b2fixture0002:4": {
+  "r_08b2fixture0002:3_1": {
+   "first_block": "08b2fixture0002:3",
+   "first_leg": [
+    [
+     -95.358,
+     29.80955
+    ],
+    [
+     -95.358,
+     29.81
+    ]
+   ],
    "blocks": [
-    "08b2fixture0002:4",
+    "08b2fixture0013:1",
+    "08b2fixture0013:0",
+    "08b2fixture0018:5",
+    "08b2fixture0018:6",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 3141.0,
+   "counts": {
+    "trees": 21,
+    "poles": 9,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 298
+    },
+    "flood_worst": "Community"
+   }
+  },
+  "r_08b2fixture0002:4_0": {
+   "first_block": "08b2fixture0002:4",
+   "first_leg": [
+    [
+     -95.358,
+     29.81045
+    ],
+    [
+     -95.358,
+     29.8115
+    ]
+   ],
+   "blocks": [
     "08b2fixture0014:1",
     "08b2fixture0014:0",
     "08b2fixture0018:6",
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 2706.0,
+   "length_ft": 2814.0,
    "counts": {
     "trees": 27,
     "poles": 5,
@@ -326,19 +901,67 @@
     "flood_worst": "Community"
    }
   },
-  "r_08b2fixture0002:5": {
+  "r_08b2fixture0002:4_1": {
+   "first_block": "08b2fixture0002:4",
+   "first_leg": [
+    [
+     -95.358,
+     29.81105
+    ],
+    [
+     -95.358,
+     29.8115
+    ]
+   ],
    "blocks": [
-    "08b2fixture0002:5",
+    "08b2fixture0014:1",
+    "08b2fixture0014:0",
+    "08b2fixture0018:6",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 2597.0,
+   "counts": {
+    "trees": 27,
+    "poles": 5,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 623
+    },
+    "flood_worst": "Community"
+   }
+  },
+  "r_08b2fixture0002:5_0": {
+   "first_block": "08b2fixture0002:5",
+   "first_leg": [
+    [
+     -95.358,
+     29.81195
+    ],
+    [
+     -95.358,
+     29.813
+    ]
+   ],
+   "blocks": [
     "08b2fixture0015:1",
     "08b2fixture0015:0",
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 2161.0,
+   "length_ft": 2270.0,
    "counts": {
     "trees": 38,
     "poles": 12,
@@ -351,19 +974,66 @@
     "flood_worst": null
    }
   },
-  "r_08b2fixture0002:6": {
+  "r_08b2fixture0002:5_1": {
+   "first_block": "08b2fixture0002:5",
+   "first_leg": [
+    [
+     -95.358,
+     29.81255
+    ],
+    [
+     -95.358,
+     29.813
+    ]
+   ],
    "blocks": [
-    "08b2fixture0002:6",
     "08b2fixture0015:1",
     "08b2fixture0015:0",
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 2161.0,
+   "length_ft": 2052.0,
+   "counts": {
+    "trees": 38,
+    "poles": 12,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": null
+   }
+  },
+  "r_08b2fixture0002:6_0": {
+   "first_block": "08b2fixture0002:6",
+   "first_leg": [
+    [
+     -95.358,
+     29.81345
+    ],
+    [
+     -95.358,
+     29.813
+    ]
+   ],
+   "blocks": [
+    "08b2fixture0015:1",
+    "08b2fixture0015:0",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 2052.0,
    "counts": {
     "trees": 37,
     "poles": 4,
@@ -376,20 +1046,67 @@
     "flood_worst": null
    }
   },
-  "r_08b2fixture0002:7": {
+  "r_08b2fixture0002:6_1": {
+   "first_block": "08b2fixture0002:6",
+   "first_leg": [
+    [
+     -95.358,
+     29.81405
+    ],
+    [
+     -95.358,
+     29.813
+    ]
+   ],
    "blocks": [
-    "08b2fixture0002:7",
+    "08b2fixture0015:1",
+    "08b2fixture0015:0",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 2270.0,
+   "counts": {
+    "trees": 37,
+    "poles": 4,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": null
+   }
+  },
+  "r_08b2fixture0002:7_0": {
+   "first_block": "08b2fixture0002:7",
+   "first_leg": [
+    [
+     -95.358,
+     29.81495
+    ],
+    [
+     -95.358,
+     29.8145
+    ]
+   ],
+   "blocks": [
     "08b2fixture0016:1",
     "08b2fixture0016:0",
     "08b2fixture0018:7",
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 2706.0,
+   "length_ft": 2597.0,
    "counts": {
     "trees": 35,
     "poles": 8,
@@ -402,20 +1119,68 @@
     "flood_worst": "Community"
    }
   },
-  "r_08b2fixture0003:0": {
+  "r_08b2fixture0002:7_1": {
+   "first_block": "08b2fixture0002:7",
+   "first_leg": [
+    [
+     -95.358,
+     29.81555
+    ],
+    [
+     -95.358,
+     29.8145
+    ]
+   ],
    "blocks": [
-    "08b2fixture0003:0",
+    "08b2fixture0016:1",
+    "08b2fixture0016:0",
+    "08b2fixture0018:7",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 2814.0,
+   "counts": {
+    "trees": 35,
+    "poles": 8,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 246
+    },
+    "flood_worst": "Community"
+   }
+  },
+  "r_08b2fixture0003:0_0": {
+   "first_block": "08b2fixture0003:0",
+   "first_leg": [
+    [
+     -95.356,
+     29.80445
+    ],
+    [
+     -95.356,
+     29.8055
+    ]
+   ],
+   "blocks": [
     "08b2fixture0010:2",
     "08b2fixture0010:1",
     "08b2fixture0010:0",
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 2795.0,
+   "length_ft": 2904.0,
    "counts": {
     "trees": 27,
     "poles": 15,
@@ -428,20 +1193,68 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0003:1": {
+  "r_08b2fixture0003:0_1": {
+   "first_block": "08b2fixture0003:0",
+   "first_leg": [
+    [
+     -95.356,
+     29.80505
+    ],
+    [
+     -95.356,
+     29.8055
+    ]
+   ],
    "blocks": [
-    "08b2fixture0003:1",
     "08b2fixture0010:2",
     "08b2fixture0010:1",
     "08b2fixture0010:0",
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 2795.0,
+   "length_ft": 2686.0,
+   "counts": {
+    "trees": 27,
+    "poles": 15,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0003:1_0": {
+   "first_block": "08b2fixture0003:1",
+   "first_leg": [
+    [
+     -95.356,
+     29.80595
+    ],
+    [
+     -95.356,
+     29.8055
+    ]
+   ],
+   "blocks": [
+    "08b2fixture0010:2",
+    "08b2fixture0010:1",
+    "08b2fixture0010:0",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 2686.0,
    "counts": {
     "trees": 30,
     "poles": 9,
@@ -454,9 +1267,56 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0003:2": {
+  "r_08b2fixture0003:1_1": {
+   "first_block": "08b2fixture0003:1",
+   "first_leg": [
+    [
+     -95.356,
+     29.80655
+    ],
+    [
+     -95.356,
+     29.8055
+    ]
+   ],
    "blocks": [
-    "08b2fixture0003:2",
+    "08b2fixture0010:2",
+    "08b2fixture0010:1",
+    "08b2fixture0010:0",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 2904.0,
+   "counts": {
+    "trees": 30,
+    "poles": 9,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0003:2_0": {
+   "first_block": "08b2fixture0003:2",
+   "first_leg": [
+    [
+     -95.356,
+     29.80745
+    ],
+    [
+     -95.356,
+     29.807
+    ]
+   ],
+   "blocks": [
     "08b2fixture0011:2",
     "08b2fixture0011:1",
     "08b2fixture0011:0",
@@ -464,11 +1324,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 3339.0,
+   "length_ft": 3230.0,
    "counts": {
     "trees": 34,
     "poles": 8,
@@ -481,9 +1342,57 @@
     "flood_worst": "Extreme"
    }
   },
-  "r_08b2fixture0003:3": {
+  "r_08b2fixture0003:2_1": {
+   "first_block": "08b2fixture0003:2",
+   "first_leg": [
+    [
+     -95.356,
+     29.80805
+    ],
+    [
+     -95.356,
+     29.807
+    ]
+   ],
    "blocks": [
-    "08b2fixture0003:3",
+    "08b2fixture0011:2",
+    "08b2fixture0011:1",
+    "08b2fixture0011:0",
+    "08b2fixture0018:2",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 3448.0,
+   "counts": {
+    "trees": 34,
+    "poles": 8,
+    "flood_ft": {
+     "Extreme": 524,
+     "High": 1007,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": "Extreme"
+   }
+  },
+  "r_08b2fixture0003:3_0": {
+   "first_block": "08b2fixture0003:3",
+   "first_leg": [
+    [
+     -95.356,
+     29.80895
+    ],
+    [
+     -95.356,
+     29.81
+    ]
+   ],
+   "blocks": [
     "08b2fixture0013:2",
     "08b2fixture0013:1",
     "08b2fixture0013:0",
@@ -492,11 +1401,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 3884.0,
+   "length_ft": 3992.0,
    "counts": {
     "trees": 27,
     "poles": 8,
@@ -509,9 +1419,58 @@
     "flood_worst": "Community"
    }
   },
-  "r_08b2fixture0003:4": {
+  "r_08b2fixture0003:3_1": {
+   "first_block": "08b2fixture0003:3",
+   "first_leg": [
+    [
+     -95.356,
+     29.80955
+    ],
+    [
+     -95.356,
+     29.81
+    ]
+   ],
    "blocks": [
-    "08b2fixture0003:4",
+    "08b2fixture0013:2",
+    "08b2fixture0013:1",
+    "08b2fixture0013:0",
+    "08b2fixture0018:5",
+    "08b2fixture0018:6",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 3775.0,
+   "counts": {
+    "trees": 27,
+    "poles": 8,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 557
+    },
+    "flood_worst": "Community"
+   }
+  },
+  "r_08b2fixture0003:4_0": {
+   "first_block": "08b2fixture0003:4",
+   "first_leg": [
+    [
+     -95.356,
+     29.81045
+    ],
+    [
+     -95.356,
+     29.8115
+    ]
+   ],
+   "blocks": [
     "08b2fixture0014:2",
     "08b2fixture0014:1",
     "08b2fixture0014:0",
@@ -519,11 +1478,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 3339.0,
+   "length_ft": 3448.0,
    "counts": {
     "trees": 43,
     "poles": 10,
@@ -536,20 +1496,69 @@
     "flood_worst": "Community"
    }
   },
-  "r_08b2fixture0003:5": {
+  "r_08b2fixture0003:4_1": {
+   "first_block": "08b2fixture0003:4",
+   "first_leg": [
+    [
+     -95.356,
+     29.81105
+    ],
+    [
+     -95.356,
+     29.8115
+    ]
+   ],
    "blocks": [
-    "08b2fixture0003:5",
+    "08b2fixture0014:2",
+    "08b2fixture0014:1",
+    "08b2fixture0014:0",
+    "08b2fixture0018:6",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 3230.0,
+   "counts": {
+    "trees": 43,
+    "poles": 10,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 904
+    },
+    "flood_worst": "Community"
+   }
+  },
+  "r_08b2fixture0003:5_0": {
+   "first_block": "08b2fixture0003:5",
+   "first_leg": [
+    [
+     -95.356,
+     29.81195
+    ],
+    [
+     -95.356,
+     29.813
+    ]
+   ],
+   "blocks": [
     "08b2fixture0015:2",
     "08b2fixture0015:1",
     "08b2fixture0015:0",
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 2795.0,
+   "length_ft": 2904.0,
    "counts": {
     "trees": 50,
     "poles": 10,
@@ -562,20 +1571,68 @@
     "flood_worst": null
    }
   },
-  "r_08b2fixture0003:6": {
+  "r_08b2fixture0003:5_1": {
+   "first_block": "08b2fixture0003:5",
+   "first_leg": [
+    [
+     -95.356,
+     29.81255
+    ],
+    [
+     -95.356,
+     29.813
+    ]
+   ],
    "blocks": [
-    "08b2fixture0003:6",
     "08b2fixture0015:2",
     "08b2fixture0015:1",
     "08b2fixture0015:0",
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 2795.0,
+   "length_ft": 2686.0,
+   "counts": {
+    "trees": 50,
+    "poles": 10,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": null
+   }
+  },
+  "r_08b2fixture0003:6_0": {
+   "first_block": "08b2fixture0003:6",
+   "first_leg": [
+    [
+     -95.356,
+     29.81345
+    ],
+    [
+     -95.356,
+     29.813
+    ]
+   ],
+   "blocks": [
+    "08b2fixture0015:2",
+    "08b2fixture0015:1",
+    "08b2fixture0015:0",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 2686.0,
    "counts": {
     "trees": 52,
     "poles": 9,
@@ -588,9 +1645,56 @@
     "flood_worst": null
    }
   },
-  "r_08b2fixture0003:7": {
+  "r_08b2fixture0003:6_1": {
+   "first_block": "08b2fixture0003:6",
+   "first_leg": [
+    [
+     -95.356,
+     29.81405
+    ],
+    [
+     -95.356,
+     29.813
+    ]
+   ],
    "blocks": [
-    "08b2fixture0003:7",
+    "08b2fixture0015:2",
+    "08b2fixture0015:1",
+    "08b2fixture0015:0",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 2904.0,
+   "counts": {
+    "trees": 52,
+    "poles": 9,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": null
+   }
+  },
+  "r_08b2fixture0003:7_0": {
+   "first_block": "08b2fixture0003:7",
+   "first_leg": [
+    [
+     -95.356,
+     29.81495
+    ],
+    [
+     -95.356,
+     29.8145
+    ]
+   ],
+   "blocks": [
     "08b2fixture0016:2",
     "08b2fixture0016:1",
     "08b2fixture0016:0",
@@ -598,11 +1702,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 3339.0,
+   "length_ft": 3230.0,
    "counts": {
     "trees": 50,
     "poles": 7,
@@ -615,9 +1720,57 @@
     "flood_worst": null
    }
   },
-  "r_08b2fixture0004:0": {
+  "r_08b2fixture0003:7_1": {
+   "first_block": "08b2fixture0003:7",
+   "first_leg": [
+    [
+     -95.356,
+     29.81555
+    ],
+    [
+     -95.356,
+     29.8145
+    ]
+   ],
    "blocks": [
-    "08b2fixture0004:0",
+    "08b2fixture0016:2",
+    "08b2fixture0016:1",
+    "08b2fixture0016:0",
+    "08b2fixture0018:7",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 3448.0,
+   "counts": {
+    "trees": 50,
+    "poles": 7,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": null
+   }
+  },
+  "r_08b2fixture0004:0_0": {
+   "first_block": "08b2fixture0004:0",
+   "first_leg": [
+    [
+     -95.354,
+     29.80445
+    ],
+    [
+     -95.354,
+     29.8055
+    ]
+   ],
+   "blocks": [
     "08b2fixture0010:3",
     "08b2fixture0010:2",
     "08b2fixture0010:1",
@@ -625,11 +1778,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 3429.0,
+   "length_ft": 3538.0,
    "counts": {
     "trees": 34,
     "poles": 8,
@@ -642,9 +1796,19 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0004:1": {
+  "r_08b2fixture0004:0_1": {
+   "first_block": "08b2fixture0004:0",
+   "first_leg": [
+    [
+     -95.354,
+     29.80505
+    ],
+    [
+     -95.354,
+     29.8055
+    ]
+   ],
    "blocks": [
-    "08b2fixture0004:1",
     "08b2fixture0010:3",
     "08b2fixture0010:2",
     "08b2fixture0010:1",
@@ -652,11 +1816,50 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 3429.0,
+   "length_ft": 3320.0,
+   "counts": {
+    "trees": 34,
+    "poles": 8,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0004:1_0": {
+   "first_block": "08b2fixture0004:1",
+   "first_leg": [
+    [
+     -95.354,
+     29.80595
+    ],
+    [
+     -95.354,
+     29.8055
+    ]
+   ],
+   "blocks": [
+    "08b2fixture0010:3",
+    "08b2fixture0010:2",
+    "08b2fixture0010:1",
+    "08b2fixture0010:0",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 3320.0,
    "counts": {
     "trees": 40,
     "poles": 16,
@@ -669,9 +1872,57 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0004:2": {
+  "r_08b2fixture0004:1_1": {
+   "first_block": "08b2fixture0004:1",
+   "first_leg": [
+    [
+     -95.354,
+     29.80655
+    ],
+    [
+     -95.354,
+     29.8055
+    ]
+   ],
    "blocks": [
-    "08b2fixture0004:2",
+    "08b2fixture0010:3",
+    "08b2fixture0010:2",
+    "08b2fixture0010:1",
+    "08b2fixture0010:0",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 3538.0,
+   "counts": {
+    "trees": 40,
+    "poles": 16,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0004:2_0": {
+   "first_block": "08b2fixture0004:2",
+   "first_leg": [
+    [
+     -95.354,
+     29.80745
+    ],
+    [
+     -95.354,
+     29.807
+    ]
+   ],
+   "blocks": [
     "08b2fixture0011:3",
     "08b2fixture0011:2",
     "08b2fixture0011:1",
@@ -680,11 +1931,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 3973.0,
+   "length_ft": 3864.0,
    "counts": {
     "trees": 45,
     "poles": 3,
@@ -697,9 +1949,58 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0004:3": {
+  "r_08b2fixture0004:2_1": {
+   "first_block": "08b2fixture0004:2",
+   "first_leg": [
+    [
+     -95.354,
+     29.80805
+    ],
+    [
+     -95.354,
+     29.807
+    ]
+   ],
    "blocks": [
-    "08b2fixture0004:3",
+    "08b2fixture0011:3",
+    "08b2fixture0011:2",
+    "08b2fixture0011:1",
+    "08b2fixture0011:0",
+    "08b2fixture0018:2",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 4082.0,
+   "counts": {
+    "trees": 45,
+    "poles": 3,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 299,
+     "Community": 300
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0004:3_0": {
+   "first_block": "08b2fixture0004:3",
+   "first_leg": [
+    [
+     -95.354,
+     29.80895
+    ],
+    [
+     -95.354,
+     29.81
+    ]
+   ],
+   "blocks": [
     "08b2fixture0013:3",
     "08b2fixture0013:2",
     "08b2fixture0013:1",
@@ -709,11 +2010,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 4517.0,
+   "length_ft": 4626.0,
    "counts": {
     "trees": 32,
     "poles": 5,
@@ -726,9 +2028,19 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0004:4": {
+  "r_08b2fixture0004:3_1": {
+   "first_block": "08b2fixture0004:3",
+   "first_leg": [
+    [
+     -95.354,
+     29.80955
+    ],
+    [
+     -95.354,
+     29.81
+    ]
+   ],
    "blocks": [
-    "08b2fixture0004:4",
     "08b2fixture0013:3",
     "08b2fixture0013:2",
     "08b2fixture0013:1",
@@ -738,11 +2050,52 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 4517.0,
+   "length_ft": 4408.0,
+   "counts": {
+    "trees": 32,
+    "poles": 5,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 483,
+     "Moderate": 0,
+     "Community": 298
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0004:4_0": {
+   "first_block": "08b2fixture0004:4",
+   "first_leg": [
+    [
+     -95.354,
+     29.81045
+    ],
+    [
+     -95.354,
+     29.81
+    ]
+   ],
+   "blocks": [
+    "08b2fixture0013:3",
+    "08b2fixture0013:2",
+    "08b2fixture0013:1",
+    "08b2fixture0013:0",
+    "08b2fixture0018:5",
+    "08b2fixture0018:6",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 4408.0,
    "counts": {
     "trees": 30,
     "poles": 13,
@@ -755,9 +2108,59 @@
     "flood_worst": "Community"
    }
   },
-  "r_08b2fixture0004:5": {
+  "r_08b2fixture0004:4_1": {
+   "first_block": "08b2fixture0004:4",
+   "first_leg": [
+    [
+     -95.354,
+     29.81105
+    ],
+    [
+     -95.354,
+     29.81
+    ]
+   ],
    "blocks": [
-    "08b2fixture0004:5",
+    "08b2fixture0013:3",
+    "08b2fixture0013:2",
+    "08b2fixture0013:1",
+    "08b2fixture0013:0",
+    "08b2fixture0018:5",
+    "08b2fixture0018:6",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 4626.0,
+   "counts": {
+    "trees": 30,
+    "poles": 13,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 298
+    },
+    "flood_worst": "Community"
+   }
+  },
+  "r_08b2fixture0004:5_0": {
+   "first_block": "08b2fixture0004:5",
+   "first_leg": [
+    [
+     -95.354,
+     29.81195
+    ],
+    [
+     -95.354,
+     29.813
+    ]
+   ],
+   "blocks": [
     "08b2fixture0015:3",
     "08b2fixture0015:2",
     "08b2fixture0015:1",
@@ -765,11 +2168,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 3429.0,
+   "length_ft": 3538.0,
    "counts": {
     "trees": 66,
     "poles": 13,
@@ -782,9 +2186,19 @@
     "flood_worst": "Community"
    }
   },
-  "r_08b2fixture0004:6": {
+  "r_08b2fixture0004:5_1": {
+   "first_block": "08b2fixture0004:5",
+   "first_leg": [
+    [
+     -95.354,
+     29.81255
+    ],
+    [
+     -95.354,
+     29.813
+    ]
+   ],
    "blocks": [
-    "08b2fixture0004:6",
     "08b2fixture0015:3",
     "08b2fixture0015:2",
     "08b2fixture0015:1",
@@ -792,11 +2206,50 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 3429.0,
+   "length_ft": 3320.0,
+   "counts": {
+    "trees": 66,
+    "poles": 13,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 328
+    },
+    "flood_worst": "Community"
+   }
+  },
+  "r_08b2fixture0004:6_0": {
+   "first_block": "08b2fixture0004:6",
+   "first_leg": [
+    [
+     -95.354,
+     29.81345
+    ],
+    [
+     -95.354,
+     29.813
+    ]
+   ],
+   "blocks": [
+    "08b2fixture0015:3",
+    "08b2fixture0015:2",
+    "08b2fixture0015:1",
+    "08b2fixture0015:0",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 3320.0,
    "counts": {
     "trees": 69,
     "poles": 14,
@@ -809,9 +2262,57 @@
     "flood_worst": "Community"
    }
   },
-  "r_08b2fixture0004:7": {
+  "r_08b2fixture0004:6_1": {
+   "first_block": "08b2fixture0004:6",
+   "first_leg": [
+    [
+     -95.354,
+     29.81405
+    ],
+    [
+     -95.354,
+     29.813
+    ]
+   ],
    "blocks": [
-    "08b2fixture0004:7",
+    "08b2fixture0015:3",
+    "08b2fixture0015:2",
+    "08b2fixture0015:1",
+    "08b2fixture0015:0",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 3538.0,
+   "counts": {
+    "trees": 69,
+    "poles": 14,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 328
+    },
+    "flood_worst": "Community"
+   }
+  },
+  "r_08b2fixture0004:7_0": {
+   "first_block": "08b2fixture0004:7",
+   "first_leg": [
+    [
+     -95.354,
+     29.81495
+    ],
+    [
+     -95.354,
+     29.8145
+    ]
+   ],
+   "blocks": [
     "08b2fixture0016:3",
     "08b2fixture0016:2",
     "08b2fixture0016:1",
@@ -820,11 +2321,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 3973.0,
+   "length_ft": 3864.0,
    "counts": {
     "trees": 66,
     "poles": 7,
@@ -837,9 +2339,58 @@
     "flood_worst": null
    }
   },
-  "r_08b2fixture0005:0": {
+  "r_08b2fixture0004:7_1": {
+   "first_block": "08b2fixture0004:7",
+   "first_leg": [
+    [
+     -95.354,
+     29.81555
+    ],
+    [
+     -95.354,
+     29.8145
+    ]
+   ],
    "blocks": [
-    "08b2fixture0005:0",
+    "08b2fixture0016:3",
+    "08b2fixture0016:2",
+    "08b2fixture0016:1",
+    "08b2fixture0016:0",
+    "08b2fixture0018:7",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 4082.0,
+   "counts": {
+    "trees": 66,
+    "poles": 7,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": null
+   }
+  },
+  "r_08b2fixture0005:0_0": {
+   "first_block": "08b2fixture0005:0",
+   "first_leg": [
+    [
+     -95.352,
+     29.80445
+    ],
+    [
+     -95.352,
+     29.8055
+    ]
+   ],
+   "blocks": [
     "08b2fixture0010:4",
     "08b2fixture0010:3",
     "08b2fixture0010:2",
@@ -848,11 +2399,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 4063.0,
+   "length_ft": 4172.0,
    "counts": {
     "trees": 51,
     "poles": 12,
@@ -865,9 +2417,19 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0005:1": {
+  "r_08b2fixture0005:0_1": {
+   "first_block": "08b2fixture0005:0",
+   "first_leg": [
+    [
+     -95.352,
+     29.80505
+    ],
+    [
+     -95.352,
+     29.8055
+    ]
+   ],
    "blocks": [
-    "08b2fixture0005:1",
     "08b2fixture0010:4",
     "08b2fixture0010:3",
     "08b2fixture0010:2",
@@ -876,11 +2438,51 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 4063.0,
+   "length_ft": 3954.0,
+   "counts": {
+    "trees": 51,
+    "poles": 12,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 379,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0005:1_0": {
+   "first_block": "08b2fixture0005:1",
+   "first_leg": [
+    [
+     -95.352,
+     29.80595
+    ],
+    [
+     -95.352,
+     29.8055
+    ]
+   ],
+   "blocks": [
+    "08b2fixture0010:4",
+    "08b2fixture0010:3",
+    "08b2fixture0010:2",
+    "08b2fixture0010:1",
+    "08b2fixture0010:0",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 3954.0,
    "counts": {
     "trees": 53,
     "poles": 14,
@@ -893,9 +2495,58 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0005:2": {
+  "r_08b2fixture0005:1_1": {
+   "first_block": "08b2fixture0005:1",
+   "first_leg": [
+    [
+     -95.352,
+     29.80655
+    ],
+    [
+     -95.352,
+     29.8055
+    ]
+   ],
    "blocks": [
-    "08b2fixture0005:2",
+    "08b2fixture0010:4",
+    "08b2fixture0010:3",
+    "08b2fixture0010:2",
+    "08b2fixture0010:1",
+    "08b2fixture0010:0",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 4172.0,
+   "counts": {
+    "trees": 53,
+    "poles": 14,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 379,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0005:2_0": {
+   "first_block": "08b2fixture0005:2",
+   "first_leg": [
+    [
+     -95.352,
+     29.80745
+    ],
+    [
+     -95.352,
+     29.807
+    ]
+   ],
+   "blocks": [
     "08b2fixture0011:4",
     "08b2fixture0011:3",
     "08b2fixture0011:2",
@@ -905,11 +2556,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 4607.0,
+   "length_ft": 4498.0,
    "counts": {
     "trees": 58,
     "poles": 9,
@@ -922,9 +2574,59 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0005:3": {
+  "r_08b2fixture0005:2_1": {
+   "first_block": "08b2fixture0005:2",
+   "first_leg": [
+    [
+     -95.352,
+     29.80805
+    ],
+    [
+     -95.352,
+     29.807
+    ]
+   ],
    "blocks": [
-    "08b2fixture0005:3",
+    "08b2fixture0011:4",
+    "08b2fixture0011:3",
+    "08b2fixture0011:2",
+    "08b2fixture0011:1",
+    "08b2fixture0011:0",
+    "08b2fixture0018:2",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 4716.0,
+   "counts": {
+    "trees": 58,
+    "poles": 9,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 0,
+     "Community": 300
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0005:3_0": {
+   "first_block": "08b2fixture0005:3",
+   "first_leg": [
+    [
+     -95.352,
+     29.80895
+    ],
+    [
+     -95.352,
+     29.81
+    ]
+   ],
+   "blocks": [
     "08b2fixture0013:4",
     "08b2fixture0013:3",
     "08b2fixture0013:2",
@@ -935,11 +2637,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 5151.0,
+   "length_ft": 5260.0,
    "counts": {
     "trees": 36,
     "poles": 11,
@@ -952,9 +2655,19 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0005:4": {
+  "r_08b2fixture0005:3_1": {
+   "first_block": "08b2fixture0005:3",
+   "first_leg": [
+    [
+     -95.352,
+     29.80955
+    ],
+    [
+     -95.352,
+     29.81
+    ]
+   ],
    "blocks": [
-    "08b2fixture0005:4",
     "08b2fixture0013:4",
     "08b2fixture0013:3",
     "08b2fixture0013:2",
@@ -965,11 +2678,53 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 5151.0,
+   "length_ft": 5042.0,
+   "counts": {
+    "trees": 36,
+    "poles": 11,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 896,
+     "Moderate": 0,
+     "Community": 298
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0005:4_0": {
+   "first_block": "08b2fixture0005:4",
+   "first_leg": [
+    [
+     -95.352,
+     29.81045
+    ],
+    [
+     -95.352,
+     29.81
+    ]
+   ],
+   "blocks": [
+    "08b2fixture0013:4",
+    "08b2fixture0013:3",
+    "08b2fixture0013:2",
+    "08b2fixture0013:1",
+    "08b2fixture0013:0",
+    "08b2fixture0018:5",
+    "08b2fixture0018:6",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 5042.0,
    "counts": {
     "trees": 34,
     "poles": 7,
@@ -982,9 +2737,60 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0005:5": {
+  "r_08b2fixture0005:4_1": {
+   "first_block": "08b2fixture0005:4",
+   "first_leg": [
+    [
+     -95.352,
+     29.81105
+    ],
+    [
+     -95.352,
+     29.81
+    ]
+   ],
    "blocks": [
-    "08b2fixture0005:5",
+    "08b2fixture0013:4",
+    "08b2fixture0013:3",
+    "08b2fixture0013:2",
+    "08b2fixture0013:1",
+    "08b2fixture0013:0",
+    "08b2fixture0018:5",
+    "08b2fixture0018:6",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 5260.0,
+   "counts": {
+    "trees": 34,
+    "poles": 7,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 917,
+     "Moderate": 0,
+     "Community": 298
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0005:5_0": {
+   "first_block": "08b2fixture0005:5",
+   "first_leg": [
+    [
+     -95.352,
+     29.81195
+    ],
+    [
+     -95.352,
+     29.813
+    ]
+   ],
+   "blocks": [
     "08b2fixture0015:4",
     "08b2fixture0015:3",
     "08b2fixture0015:2",
@@ -993,11 +2799,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 4063.0,
+   "length_ft": 4172.0,
    "counts": {
     "trees": 90,
     "poles": 21,
@@ -1010,9 +2817,19 @@
     "flood_worst": "Community"
    }
   },
-  "r_08b2fixture0005:6": {
+  "r_08b2fixture0005:5_1": {
+   "first_block": "08b2fixture0005:5",
+   "first_leg": [
+    [
+     -95.352,
+     29.81255
+    ],
+    [
+     -95.352,
+     29.813
+    ]
+   ],
    "blocks": [
-    "08b2fixture0005:6",
     "08b2fixture0015:4",
     "08b2fixture0015:3",
     "08b2fixture0015:2",
@@ -1021,11 +2838,51 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 4063.0,
+   "length_ft": 3954.0,
+   "counts": {
+    "trees": 90,
+    "poles": 21,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 328
+    },
+    "flood_worst": "Community"
+   }
+  },
+  "r_08b2fixture0005:6_0": {
+   "first_block": "08b2fixture0005:6",
+   "first_leg": [
+    [
+     -95.352,
+     29.81345
+    ],
+    [
+     -95.352,
+     29.813
+    ]
+   ],
+   "blocks": [
+    "08b2fixture0015:4",
+    "08b2fixture0015:3",
+    "08b2fixture0015:2",
+    "08b2fixture0015:1",
+    "08b2fixture0015:0",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 3954.0,
    "counts": {
     "trees": 89,
     "poles": 13,
@@ -1038,9 +2895,58 @@
     "flood_worst": "Community"
    }
   },
-  "r_08b2fixture0005:7": {
+  "r_08b2fixture0005:6_1": {
+   "first_block": "08b2fixture0005:6",
+   "first_leg": [
+    [
+     -95.352,
+     29.81405
+    ],
+    [
+     -95.352,
+     29.813
+    ]
+   ],
    "blocks": [
-    "08b2fixture0005:7",
+    "08b2fixture0015:4",
+    "08b2fixture0015:3",
+    "08b2fixture0015:2",
+    "08b2fixture0015:1",
+    "08b2fixture0015:0",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 4172.0,
+   "counts": {
+    "trees": 89,
+    "poles": 13,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 328
+    },
+    "flood_worst": "Community"
+   }
+  },
+  "r_08b2fixture0005:7_0": {
+   "first_block": "08b2fixture0005:7",
+   "first_leg": [
+    [
+     -95.352,
+     29.81495
+    ],
+    [
+     -95.352,
+     29.8145
+    ]
+   ],
+   "blocks": [
     "08b2fixture0016:4",
     "08b2fixture0016:3",
     "08b2fixture0016:2",
@@ -1050,11 +2956,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 4607.0,
+   "length_ft": 4498.0,
    "counts": {
     "trees": 88,
     "poles": 7,
@@ -1067,9 +2974,59 @@
     "flood_worst": null
    }
   },
-  "r_08b2fixture0006:0": {
+  "r_08b2fixture0005:7_1": {
+   "first_block": "08b2fixture0005:7",
+   "first_leg": [
+    [
+     -95.352,
+     29.81555
+    ],
+    [
+     -95.352,
+     29.8145
+    ]
+   ],
    "blocks": [
-    "08b2fixture0006:0",
+    "08b2fixture0016:4",
+    "08b2fixture0016:3",
+    "08b2fixture0016:2",
+    "08b2fixture0016:1",
+    "08b2fixture0016:0",
+    "08b2fixture0018:7",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 4716.0,
+   "counts": {
+    "trees": 88,
+    "poles": 7,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": null
+   }
+  },
+  "r_08b2fixture0006:0_0": {
+   "first_block": "08b2fixture0006:0",
+   "first_leg": [
+    [
+     -95.35,
+     29.80445
+    ],
+    [
+     -95.35,
+     29.8055
+    ]
+   ],
+   "blocks": [
     "08b2fixture0010:5",
     "08b2fixture0010:4",
     "08b2fixture0010:3",
@@ -1079,11 +3036,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 4696.0,
+   "length_ft": 4805.0,
    "counts": {
     "trees": 69,
     "poles": 19,
@@ -1096,9 +3054,19 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0006:1": {
+  "r_08b2fixture0006:0_1": {
+   "first_block": "08b2fixture0006:0",
+   "first_leg": [
+    [
+     -95.35,
+     29.80505
+    ],
+    [
+     -95.35,
+     29.8055
+    ]
+   ],
    "blocks": [
-    "08b2fixture0006:1",
     "08b2fixture0010:5",
     "08b2fixture0010:4",
     "08b2fixture0010:3",
@@ -1108,11 +3076,52 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 4696.0,
+   "length_ft": 4588.0,
+   "counts": {
+    "trees": 69,
+    "poles": 19,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 379,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0006:1_0": {
+   "first_block": "08b2fixture0006:1",
+   "first_leg": [
+    [
+     -95.35,
+     29.80595
+    ],
+    [
+     -95.35,
+     29.8055
+    ]
+   ],
+   "blocks": [
+    "08b2fixture0010:5",
+    "08b2fixture0010:4",
+    "08b2fixture0010:3",
+    "08b2fixture0010:2",
+    "08b2fixture0010:1",
+    "08b2fixture0010:0",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 4588.0,
    "counts": {
     "trees": 68,
     "poles": 19,
@@ -1125,9 +3134,59 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0006:2": {
+  "r_08b2fixture0006:1_1": {
+   "first_block": "08b2fixture0006:1",
+   "first_leg": [
+    [
+     -95.35,
+     29.80655
+    ],
+    [
+     -95.35,
+     29.8055
+    ]
+   ],
    "blocks": [
-    "08b2fixture0006:2",
+    "08b2fixture0010:5",
+    "08b2fixture0010:4",
+    "08b2fixture0010:3",
+    "08b2fixture0010:2",
+    "08b2fixture0010:1",
+    "08b2fixture0010:0",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 4805.0,
+   "counts": {
+    "trees": 68,
+    "poles": 19,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 379,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0006:2_0": {
+   "first_block": "08b2fixture0006:2",
+   "first_leg": [
+    [
+     -95.35,
+     29.80745
+    ],
+    [
+     -95.35,
+     29.807
+    ]
+   ],
+   "blocks": [
     "08b2fixture0011:5",
     "08b2fixture0011:4",
     "08b2fixture0011:3",
@@ -1138,11 +3197,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 5241.0,
+   "length_ft": 5132.0,
    "counts": {
     "trees": 76,
     "poles": 9,
@@ -1155,9 +3215,60 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0006:3": {
+  "r_08b2fixture0006:2_1": {
+   "first_block": "08b2fixture0006:2",
+   "first_leg": [
+    [
+     -95.35,
+     29.80805
+    ],
+    [
+     -95.35,
+     29.807
+    ]
+   ],
    "blocks": [
-    "08b2fixture0006:3",
+    "08b2fixture0011:5",
+    "08b2fixture0011:4",
+    "08b2fixture0011:3",
+    "08b2fixture0011:2",
+    "08b2fixture0011:1",
+    "08b2fixture0011:0",
+    "08b2fixture0018:2",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 5350.0,
+   "counts": {
+    "trees": 76,
+    "poles": 9,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 0,
+     "Community": 300
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0006:3_0": {
+   "first_block": "08b2fixture0006:3",
+   "first_leg": [
+    [
+     -95.35,
+     29.80895
+    ],
+    [
+     -95.35,
+     29.81
+    ]
+   ],
+   "blocks": [
     "08b2fixture0013:5",
     "08b2fixture0013:4",
     "08b2fixture0013:3",
@@ -1169,11 +3280,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 5785.0,
+   "length_ft": 5894.0,
    "counts": {
     "trees": 45,
     "poles": 11,
@@ -1186,9 +3298,19 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0006:4": {
+  "r_08b2fixture0006:3_1": {
+   "first_block": "08b2fixture0006:3",
+   "first_leg": [
+    [
+     -95.35,
+     29.80955
+    ],
+    [
+     -95.35,
+     29.81
+    ]
+   ],
    "blocks": [
-    "08b2fixture0006:4",
     "08b2fixture0013:5",
     "08b2fixture0013:4",
     "08b2fixture0013:3",
@@ -1200,11 +3322,54 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 5785.0,
+   "length_ft": 5676.0,
+   "counts": {
+    "trees": 45,
+    "poles": 11,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 0,
+     "Community": 298
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0006:4_0": {
+   "first_block": "08b2fixture0006:4",
+   "first_leg": [
+    [
+     -95.35,
+     29.81045
+    ],
+    [
+     -95.35,
+     29.81
+    ]
+   ],
+   "blocks": [
+    "08b2fixture0013:5",
+    "08b2fixture0013:4",
+    "08b2fixture0013:3",
+    "08b2fixture0013:2",
+    "08b2fixture0013:1",
+    "08b2fixture0013:0",
+    "08b2fixture0018:5",
+    "08b2fixture0018:6",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 5676.0,
    "counts": {
     "trees": 45,
     "poles": 13,
@@ -1217,9 +3382,61 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0006:5": {
+  "r_08b2fixture0006:4_1": {
+   "first_block": "08b2fixture0006:4",
+   "first_leg": [
+    [
+     -95.35,
+     29.81105
+    ],
+    [
+     -95.35,
+     29.81
+    ]
+   ],
    "blocks": [
-    "08b2fixture0006:5",
+    "08b2fixture0013:5",
+    "08b2fixture0013:4",
+    "08b2fixture0013:3",
+    "08b2fixture0013:2",
+    "08b2fixture0013:1",
+    "08b2fixture0013:0",
+    "08b2fixture0018:5",
+    "08b2fixture0018:6",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 5894.0,
+   "counts": {
+    "trees": 45,
+    "poles": 13,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1470,
+     "Moderate": 0,
+     "Community": 298
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0006:5_0": {
+   "first_block": "08b2fixture0006:5",
+   "first_leg": [
+    [
+     -95.35,
+     29.81195
+    ],
+    [
+     -95.35,
+     29.813
+    ]
+   ],
+   "blocks": [
     "08b2fixture0015:5",
     "08b2fixture0015:4",
     "08b2fixture0015:3",
@@ -1229,11 +3446,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 4696.0,
+   "length_ft": 4805.0,
    "counts": {
     "trees": 113,
     "poles": 19,
@@ -1246,9 +3464,19 @@
     "flood_worst": "Moderate"
    }
   },
-  "r_08b2fixture0006:6": {
+  "r_08b2fixture0006:5_1": {
+   "first_block": "08b2fixture0006:5",
+   "first_leg": [
+    [
+     -95.35,
+     29.81255
+    ],
+    [
+     -95.35,
+     29.813
+    ]
+   ],
    "blocks": [
-    "08b2fixture0006:6",
     "08b2fixture0015:5",
     "08b2fixture0015:4",
     "08b2fixture0015:3",
@@ -1258,11 +3486,52 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 4696.0,
+   "length_ft": 4588.0,
+   "counts": {
+    "trees": 113,
+    "poles": 19,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 320,
+     "Community": 328
+    },
+    "flood_worst": "Moderate"
+   }
+  },
+  "r_08b2fixture0006:6_0": {
+   "first_block": "08b2fixture0006:6",
+   "first_leg": [
+    [
+     -95.35,
+     29.81345
+    ],
+    [
+     -95.35,
+     29.813
+    ]
+   ],
+   "blocks": [
+    "08b2fixture0015:5",
+    "08b2fixture0015:4",
+    "08b2fixture0015:3",
+    "08b2fixture0015:2",
+    "08b2fixture0015:1",
+    "08b2fixture0015:0",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 4588.0,
    "counts": {
     "trees": 110,
     "poles": 13,
@@ -1275,9 +3544,59 @@
     "flood_worst": "Moderate"
    }
   },
-  "r_08b2fixture0006:7": {
+  "r_08b2fixture0006:6_1": {
+   "first_block": "08b2fixture0006:6",
+   "first_leg": [
+    [
+     -95.35,
+     29.81405
+    ],
+    [
+     -95.35,
+     29.813
+    ]
+   ],
    "blocks": [
-    "08b2fixture0006:7",
+    "08b2fixture0015:5",
+    "08b2fixture0015:4",
+    "08b2fixture0015:3",
+    "08b2fixture0015:2",
+    "08b2fixture0015:1",
+    "08b2fixture0015:0",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 4805.0,
+   "counts": {
+    "trees": 110,
+    "poles": 13,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 308,
+     "Community": 328
+    },
+    "flood_worst": "Moderate"
+   }
+  },
+  "r_08b2fixture0006:7_0": {
+   "first_block": "08b2fixture0006:7",
+   "first_leg": [
+    [
+     -95.35,
+     29.81495
+    ],
+    [
+     -95.35,
+     29.8145
+    ]
+   ],
+   "blocks": [
     "08b2fixture0016:5",
     "08b2fixture0016:4",
     "08b2fixture0016:3",
@@ -1288,11 +3607,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 5241.0,
+   "length_ft": 5132.0,
    "counts": {
     "trees": 110,
     "poles": 13,
@@ -1305,9 +3625,60 @@
     "flood_worst": null
    }
   },
-  "r_08b2fixture0007:0": {
+  "r_08b2fixture0006:7_1": {
+   "first_block": "08b2fixture0006:7",
+   "first_leg": [
+    [
+     -95.35,
+     29.81555
+    ],
+    [
+     -95.35,
+     29.8145
+    ]
+   ],
    "blocks": [
-    "08b2fixture0007:0",
+    "08b2fixture0016:5",
+    "08b2fixture0016:4",
+    "08b2fixture0016:3",
+    "08b2fixture0016:2",
+    "08b2fixture0016:1",
+    "08b2fixture0016:0",
+    "08b2fixture0018:7",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 5350.0,
+   "counts": {
+    "trees": 110,
+    "poles": 13,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": null
+   }
+  },
+  "r_08b2fixture0007:0_0": {
+   "first_block": "08b2fixture0007:0",
+   "first_leg": [
+    [
+     -95.348,
+     29.80445
+    ],
+    [
+     -95.348,
+     29.8055
+    ]
+   ],
+   "blocks": [
     "08b2fixture0010:6",
     "08b2fixture0010:5",
     "08b2fixture0010:4",
@@ -1318,11 +3689,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 5330.0,
+   "length_ft": 5439.0,
    "counts": {
     "trees": 83,
     "poles": 28,
@@ -1335,9 +3707,19 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0007:1": {
+  "r_08b2fixture0007:0_1": {
+   "first_block": "08b2fixture0007:0",
+   "first_leg": [
+    [
+     -95.348,
+     29.80505
+    ],
+    [
+     -95.348,
+     29.8055
+    ]
+   ],
    "blocks": [
-    "08b2fixture0007:1",
     "08b2fixture0010:6",
     "08b2fixture0010:5",
     "08b2fixture0010:4",
@@ -1348,11 +3730,53 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 5330.0,
+   "length_ft": 5221.0,
+   "counts": {
+    "trees": 83,
+    "poles": 28,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 379,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0007:1_0": {
+   "first_block": "08b2fixture0007:1",
+   "first_leg": [
+    [
+     -95.348,
+     29.80595
+    ],
+    [
+     -95.348,
+     29.8055
+    ]
+   ],
+   "blocks": [
+    "08b2fixture0010:6",
+    "08b2fixture0010:5",
+    "08b2fixture0010:4",
+    "08b2fixture0010:3",
+    "08b2fixture0010:2",
+    "08b2fixture0010:1",
+    "08b2fixture0010:0",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 5221.0,
    "counts": {
     "trees": 85,
     "poles": 21,
@@ -1365,9 +3789,60 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0007:2": {
+  "r_08b2fixture0007:1_1": {
+   "first_block": "08b2fixture0007:1",
+   "first_leg": [
+    [
+     -95.348,
+     29.80655
+    ],
+    [
+     -95.348,
+     29.8055
+    ]
+   ],
    "blocks": [
-    "08b2fixture0007:2",
+    "08b2fixture0010:6",
+    "08b2fixture0010:5",
+    "08b2fixture0010:4",
+    "08b2fixture0010:3",
+    "08b2fixture0010:2",
+    "08b2fixture0010:1",
+    "08b2fixture0010:0",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 5439.0,
+   "counts": {
+    "trees": 85,
+    "poles": 21,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 379,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0007:2_0": {
+   "first_block": "08b2fixture0007:2",
+   "first_leg": [
+    [
+     -95.348,
+     29.80745
+    ],
+    [
+     -95.348,
+     29.807
+    ]
+   ],
+   "blocks": [
     "08b2fixture0011:6",
     "08b2fixture0011:5",
     "08b2fixture0011:4",
@@ -1379,11 +3854,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 5874.0,
+   "length_ft": 5766.0,
    "counts": {
     "trees": 87,
     "poles": 22,
@@ -1396,9 +3872,61 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0007:3": {
+  "r_08b2fixture0007:2_1": {
+   "first_block": "08b2fixture0007:2",
+   "first_leg": [
+    [
+     -95.348,
+     29.80805
+    ],
+    [
+     -95.348,
+     29.807
+    ]
+   ],
    "blocks": [
-    "08b2fixture0007:3",
+    "08b2fixture0011:6",
+    "08b2fixture0011:5",
+    "08b2fixture0011:4",
+    "08b2fixture0011:3",
+    "08b2fixture0011:2",
+    "08b2fixture0011:1",
+    "08b2fixture0011:0",
+    "08b2fixture0018:2",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 5983.0,
+   "counts": {
+    "trees": 87,
+    "poles": 22,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 0,
+     "Community": 300
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0007:3_0": {
+   "first_block": "08b2fixture0007:3",
+   "first_leg": [
+    [
+     -95.348,
+     29.80895
+    ],
+    [
+     -95.348,
+     29.81
+    ]
+   ],
+   "blocks": [
     "08b2fixture0013:6",
     "08b2fixture0013:5",
     "08b2fixture0013:4",
@@ -1411,11 +3939,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 6419.0,
+   "length_ft": 6528.0,
    "counts": {
     "trees": 53,
     "poles": 18,
@@ -1428,9 +3957,19 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0007:4": {
+  "r_08b2fixture0007:3_1": {
+   "first_block": "08b2fixture0007:3",
+   "first_leg": [
+    [
+     -95.348,
+     29.80955
+    ],
+    [
+     -95.348,
+     29.81
+    ]
+   ],
    "blocks": [
-    "08b2fixture0007:4",
     "08b2fixture0013:6",
     "08b2fixture0013:5",
     "08b2fixture0013:4",
@@ -1443,11 +3982,55 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 6419.0,
+   "length_ft": 6310.0,
+   "counts": {
+    "trees": 53,
+    "poles": 18,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 0,
+     "Community": 298
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0007:4_0": {
+   "first_block": "08b2fixture0007:4",
+   "first_leg": [
+    [
+     -95.348,
+     29.81045
+    ],
+    [
+     -95.348,
+     29.81
+    ]
+   ],
+   "blocks": [
+    "08b2fixture0013:6",
+    "08b2fixture0013:5",
+    "08b2fixture0013:4",
+    "08b2fixture0013:3",
+    "08b2fixture0013:2",
+    "08b2fixture0013:1",
+    "08b2fixture0013:0",
+    "08b2fixture0018:5",
+    "08b2fixture0018:6",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 6310.0,
    "counts": {
     "trees": 57,
     "poles": 21,
@@ -1460,9 +4043,62 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0007:5": {
+  "r_08b2fixture0007:4_1": {
+   "first_block": "08b2fixture0007:4",
+   "first_leg": [
+    [
+     -95.348,
+     29.81105
+    ],
+    [
+     -95.348,
+     29.81
+    ]
+   ],
    "blocks": [
-    "08b2fixture0007:5",
+    "08b2fixture0013:6",
+    "08b2fixture0013:5",
+    "08b2fixture0013:4",
+    "08b2fixture0013:3",
+    "08b2fixture0013:2",
+    "08b2fixture0013:1",
+    "08b2fixture0013:0",
+    "08b2fixture0018:5",
+    "08b2fixture0018:6",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 6528.0,
+   "counts": {
+    "trees": 57,
+    "poles": 21,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 0,
+     "Community": 536
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0007:5_0": {
+   "first_block": "08b2fixture0007:5",
+   "first_leg": [
+    [
+     -95.348,
+     29.81195
+    ],
+    [
+     -95.348,
+     29.813
+    ]
+   ],
+   "blocks": [
     "08b2fixture0015:6",
     "08b2fixture0015:5",
     "08b2fixture0015:4",
@@ -1473,11 +4109,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 5330.0,
+   "length_ft": 5439.0,
    "counts": {
     "trees": 131,
     "poles": 16,
@@ -1490,9 +4127,19 @@
     "flood_worst": "Extreme"
    }
   },
-  "r_08b2fixture0007:6": {
+  "r_08b2fixture0007:5_1": {
+   "first_block": "08b2fixture0007:5",
+   "first_leg": [
+    [
+     -95.348,
+     29.81255
+    ],
+    [
+     -95.348,
+     29.813
+    ]
+   ],
    "blocks": [
-    "08b2fixture0007:6",
     "08b2fixture0015:6",
     "08b2fixture0015:5",
     "08b2fixture0015:4",
@@ -1503,11 +4150,53 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 5330.0,
+   "length_ft": 5221.0,
+   "counts": {
+    "trees": 131,
+    "poles": 16,
+    "flood_ft": {
+     "Extreme": 544,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 653
+    },
+    "flood_worst": "Extreme"
+   }
+  },
+  "r_08b2fixture0007:6_0": {
+   "first_block": "08b2fixture0007:6",
+   "first_leg": [
+    [
+     -95.348,
+     29.81345
+    ],
+    [
+     -95.348,
+     29.813
+    ]
+   ],
+   "blocks": [
+    "08b2fixture0015:6",
+    "08b2fixture0015:5",
+    "08b2fixture0015:4",
+    "08b2fixture0015:3",
+    "08b2fixture0015:2",
+    "08b2fixture0015:1",
+    "08b2fixture0015:0",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 5221.0,
    "counts": {
     "trees": 136,
     "poles": 15,
@@ -1520,9 +4209,60 @@
     "flood_worst": "Community"
    }
   },
-  "r_08b2fixture0007:7": {
+  "r_08b2fixture0007:6_1": {
+   "first_block": "08b2fixture0007:6",
+   "first_leg": [
+    [
+     -95.348,
+     29.81405
+    ],
+    [
+     -95.348,
+     29.813
+    ]
+   ],
    "blocks": [
-    "08b2fixture0007:7",
+    "08b2fixture0015:6",
+    "08b2fixture0015:5",
+    "08b2fixture0015:4",
+    "08b2fixture0015:3",
+    "08b2fixture0015:2",
+    "08b2fixture0015:1",
+    "08b2fixture0015:0",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 5439.0,
+   "counts": {
+    "trees": 136,
+    "poles": 15,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 891
+    },
+    "flood_worst": "Community"
+   }
+  },
+  "r_08b2fixture0007:7_0": {
+   "first_block": "08b2fixture0007:7",
+   "first_leg": [
+    [
+     -95.348,
+     29.81495
+    ],
+    [
+     -95.348,
+     29.8145
+    ]
+   ],
+   "blocks": [
     "08b2fixture0016:6",
     "08b2fixture0016:5",
     "08b2fixture0016:4",
@@ -1534,11 +4274,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 5874.0,
+   "length_ft": 5766.0,
    "counts": {
     "trees": 138,
     "poles": 27,
@@ -1551,19 +4292,72 @@
     "flood_worst": null
    }
   },
-  "r_08b2fixture0009:1": {
+  "r_08b2fixture0007:7_1": {
+   "first_block": "08b2fixture0007:7",
+   "first_leg": [
+    [
+     -95.348,
+     29.81555
+    ],
+    [
+     -95.348,
+     29.8145
+    ]
+   ],
    "blocks": [
-    "08b2fixture0009:1",
+    "08b2fixture0016:6",
+    "08b2fixture0016:5",
+    "08b2fixture0016:4",
+    "08b2fixture0016:3",
+    "08b2fixture0016:2",
+    "08b2fixture0016:1",
+    "08b2fixture0016:0",
+    "08b2fixture0018:7",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 5983.0,
+   "counts": {
+    "trees": 138,
+    "poles": 27,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": null
+   }
+  },
+  "r_08b2fixture0009:1_0": {
+   "first_block": "08b2fixture0009:1",
+   "first_leg": [
+    [
+     -95.3594,
+     29.804
+    ],
+    [
+     -95.36,
+     29.804
+    ]
+   ],
+   "blocks": [
     "08b2fixture0009:0",
     "08b2fixture0018:1",
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 2116.0,
+   "length_ft": 1990.0,
    "counts": {
     "trees": 8,
     "poles": 11,
@@ -1576,20 +4370,67 @@
     "flood_worst": "Extreme"
    }
   },
-  "r_08b2fixture0009:2": {
+  "r_08b2fixture0009:1_1": {
+   "first_block": "08b2fixture0009:1",
+   "first_leg": [
+    [
+     -95.3586,
+     29.804
+    ],
+    [
+     -95.36,
+     29.804
+    ]
+   ],
    "blocks": [
-    "08b2fixture0009:2",
+    "08b2fixture0009:0",
+    "08b2fixture0018:1",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 2243.0,
+   "counts": {
+    "trees": 8,
+    "poles": 11,
+    "flood_ft": {
+     "Extreme": 504,
+     "High": 0,
+     "Moderate": 373,
+     "Community": 0
+    },
+    "flood_worst": "Extreme"
+   }
+  },
+  "r_08b2fixture0009:2_0": {
+   "first_block": "08b2fixture0009:2",
+   "first_leg": [
+    [
+     -95.3574,
+     29.804
+    ],
+    [
+     -95.358,
+     29.804
+    ]
+   ],
+   "blocks": [
     "08b2fixture0009:1",
     "08b2fixture0009:0",
     "08b2fixture0018:1",
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 2750.0,
+   "length_ft": 2624.0,
    "counts": {
     "trees": 17,
     "poles": 20,
@@ -1602,9 +4443,56 @@
     "flood_worst": "Extreme"
    }
   },
-  "r_08b2fixture0009:3": {
+  "r_08b2fixture0009:2_1": {
+   "first_block": "08b2fixture0009:2",
+   "first_leg": [
+    [
+     -95.3566,
+     29.804
+    ],
+    [
+     -95.358,
+     29.804
+    ]
+   ],
    "blocks": [
-    "08b2fixture0009:3",
+    "08b2fixture0009:1",
+    "08b2fixture0009:0",
+    "08b2fixture0018:1",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 2877.0,
+   "counts": {
+    "trees": 17,
+    "poles": 20,
+    "flood_ft": {
+     "Extreme": 504,
+     "High": 0,
+     "Moderate": 373,
+     "Community": 0
+    },
+    "flood_worst": "Extreme"
+   }
+  },
+  "r_08b2fixture0009:3_0": {
+   "first_block": "08b2fixture0009:3",
+   "first_leg": [
+    [
+     -95.3554,
+     29.804
+    ],
+    [
+     -95.356,
+     29.804
+    ]
+   ],
+   "blocks": [
     "08b2fixture0009:2",
     "08b2fixture0009:1",
     "08b2fixture0009:0",
@@ -1612,11 +4500,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 3384.0,
+   "length_ft": 3257.0,
    "counts": {
     "trees": 23,
     "poles": 23,
@@ -1629,9 +4518,57 @@
     "flood_worst": "Extreme"
    }
   },
-  "r_08b2fixture0009:4": {
+  "r_08b2fixture0009:3_1": {
+   "first_block": "08b2fixture0009:3",
+   "first_leg": [
+    [
+     -95.3546,
+     29.804
+    ],
+    [
+     -95.356,
+     29.804
+    ]
+   ],
    "blocks": [
-    "08b2fixture0009:4",
+    "08b2fixture0009:2",
+    "08b2fixture0009:1",
+    "08b2fixture0009:0",
+    "08b2fixture0018:1",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 3511.0,
+   "counts": {
+    "trees": 23,
+    "poles": 23,
+    "flood_ft": {
+     "Extreme": 504,
+     "High": 0,
+     "Moderate": 373,
+     "Community": 0
+    },
+    "flood_worst": "Extreme"
+   }
+  },
+  "r_08b2fixture0009:4_0": {
+   "first_block": "08b2fixture0009:4",
+   "first_leg": [
+    [
+     -95.3534,
+     29.804
+    ],
+    [
+     -95.354,
+     29.804
+    ]
+   ],
+   "blocks": [
     "08b2fixture0009:3",
     "08b2fixture0009:2",
     "08b2fixture0009:1",
@@ -1640,11 +4577,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 4018.0,
+   "length_ft": 3891.0,
    "counts": {
     "trees": 33,
     "poles": 23,
@@ -1657,9 +4595,58 @@
     "flood_worst": "Extreme"
    }
   },
-  "r_08b2fixture0009:5": {
+  "r_08b2fixture0009:4_1": {
+   "first_block": "08b2fixture0009:4",
+   "first_leg": [
+    [
+     -95.3526,
+     29.804
+    ],
+    [
+     -95.354,
+     29.804
+    ]
+   ],
    "blocks": [
-    "08b2fixture0009:5",
+    "08b2fixture0009:3",
+    "08b2fixture0009:2",
+    "08b2fixture0009:1",
+    "08b2fixture0009:0",
+    "08b2fixture0018:1",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 4145.0,
+   "counts": {
+    "trees": 33,
+    "poles": 23,
+    "flood_ft": {
+     "Extreme": 504,
+     "High": 0,
+     "Moderate": 373,
+     "Community": 0
+    },
+    "flood_worst": "Extreme"
+   }
+  },
+  "r_08b2fixture0009:5_0": {
+   "first_block": "08b2fixture0009:5",
+   "first_leg": [
+    [
+     -95.3514,
+     29.804
+    ],
+    [
+     -95.352,
+     29.804
+    ]
+   ],
+   "blocks": [
     "08b2fixture0009:4",
     "08b2fixture0009:3",
     "08b2fixture0009:2",
@@ -1669,11 +4656,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 4652.0,
+   "length_ft": 4525.0,
    "counts": {
     "trees": 43,
     "poles": 29,
@@ -1686,9 +4674,59 @@
     "flood_worst": "Extreme"
    }
   },
-  "r_08b2fixture0009:6": {
+  "r_08b2fixture0009:5_1": {
+   "first_block": "08b2fixture0009:5",
+   "first_leg": [
+    [
+     -95.3506,
+     29.804
+    ],
+    [
+     -95.352,
+     29.804
+    ]
+   ],
    "blocks": [
-    "08b2fixture0009:6",
+    "08b2fixture0009:4",
+    "08b2fixture0009:3",
+    "08b2fixture0009:2",
+    "08b2fixture0009:1",
+    "08b2fixture0009:0",
+    "08b2fixture0018:1",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 4778.0,
+   "counts": {
+    "trees": 43,
+    "poles": 29,
+    "flood_ft": {
+     "Extreme": 504,
+     "High": 0,
+     "Moderate": 373,
+     "Community": 0
+    },
+    "flood_worst": "Extreme"
+   }
+  },
+  "r_08b2fixture0009:6_0": {
+   "first_block": "08b2fixture0009:6",
+   "first_leg": [
+    [
+     -95.3494,
+     29.804
+    ],
+    [
+     -95.35,
+     29.804
+    ]
+   ],
+   "blocks": [
     "08b2fixture0009:5",
     "08b2fixture0009:4",
     "08b2fixture0009:3",
@@ -1699,11 +4737,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 5285.0,
+   "length_ft": 5159.0,
    "counts": {
     "trees": 57,
     "poles": 29,
@@ -1716,9 +4755,60 @@
     "flood_worst": "Extreme"
    }
   },
-  "r_08b2fixture0009:7": {
+  "r_08b2fixture0009:6_1": {
+   "first_block": "08b2fixture0009:6",
+   "first_leg": [
+    [
+     -95.3486,
+     29.804
+    ],
+    [
+     -95.35,
+     29.804
+    ]
+   ],
    "blocks": [
-    "08b2fixture0009:7",
+    "08b2fixture0009:5",
+    "08b2fixture0009:4",
+    "08b2fixture0009:3",
+    "08b2fixture0009:2",
+    "08b2fixture0009:1",
+    "08b2fixture0009:0",
+    "08b2fixture0018:1",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 5412.0,
+   "counts": {
+    "trees": 57,
+    "poles": 29,
+    "flood_ft": {
+     "Extreme": 504,
+     "High": 0,
+     "Moderate": 373,
+     "Community": 0
+    },
+    "flood_worst": "Extreme"
+   }
+  },
+  "r_08b2fixture0009:7_0": {
+   "first_block": "08b2fixture0009:7",
+   "first_leg": [
+    [
+     -95.3474,
+     29.804
+    ],
+    [
+     -95.348,
+     29.804
+    ]
+   ],
+   "blocks": [
     "08b2fixture0009:6",
     "08b2fixture0009:5",
     "08b2fixture0009:4",
@@ -1730,11 +4820,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 5919.0,
+   "length_ft": 5793.0,
    "counts": {
     "trees": 71,
     "poles": 29,
@@ -1747,18 +4838,71 @@
     "flood_worst": "Extreme"
    }
   },
-  "r_08b2fixture0010:1": {
+  "r_08b2fixture0009:7_1": {
+   "first_block": "08b2fixture0009:7",
+   "first_leg": [
+    [
+     -95.3466,
+     29.804
+    ],
+    [
+     -95.348,
+     29.804
+    ]
+   ],
    "blocks": [
-    "08b2fixture0010:1",
-    "08b2fixture0010:0",
+    "08b2fixture0009:6",
+    "08b2fixture0009:5",
+    "08b2fixture0009:4",
+    "08b2fixture0009:3",
+    "08b2fixture0009:2",
+    "08b2fixture0009:1",
+    "08b2fixture0009:0",
+    "08b2fixture0018:1",
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 1572.0,
+   "length_ft": 6046.0,
+   "counts": {
+    "trees": 71,
+    "poles": 29,
+    "flood_ft": {
+     "Extreme": 504,
+     "High": 0,
+     "Moderate": 373,
+     "Community": 0
+    },
+    "flood_worst": "Extreme"
+   }
+  },
+  "r_08b2fixture0010:1_0": {
+   "first_block": "08b2fixture0010:1",
+   "first_leg": [
+    [
+     -95.3594,
+     29.8055
+    ],
+    [
+     -95.36,
+     29.8055
+    ]
+   ],
+   "blocks": [
+    "08b2fixture0010:0",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 1446.0,
    "counts": {
     "trees": 10,
     "poles": 3,
@@ -1771,19 +4915,65 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0010:2": {
+  "r_08b2fixture0010:1_1": {
+   "first_block": "08b2fixture0010:1",
+   "first_leg": [
+    [
+     -95.3586,
+     29.8055
+    ],
+    [
+     -95.36,
+     29.8055
+    ]
+   ],
    "blocks": [
-    "08b2fixture0010:2",
+    "08b2fixture0010:0",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 1699.0,
+   "counts": {
+    "trees": 10,
+    "poles": 3,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0010:2_0": {
+   "first_block": "08b2fixture0010:2",
+   "first_leg": [
+    [
+     -95.3574,
+     29.8055
+    ],
+    [
+     -95.358,
+     29.8055
+    ]
+   ],
+   "blocks": [
     "08b2fixture0010:1",
     "08b2fixture0010:0",
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 2206.0,
+   "length_ft": 2079.0,
    "counts": {
     "trees": 20,
     "poles": 7,
@@ -1796,20 +4986,67 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0010:3": {
+  "r_08b2fixture0010:2_1": {
+   "first_block": "08b2fixture0010:2",
+   "first_leg": [
+    [
+     -95.3566,
+     29.8055
+    ],
+    [
+     -95.358,
+     29.8055
+    ]
+   ],
    "blocks": [
-    "08b2fixture0010:3",
+    "08b2fixture0010:1",
+    "08b2fixture0010:0",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 2333.0,
+   "counts": {
+    "trees": 20,
+    "poles": 7,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0010:3_0": {
+   "first_block": "08b2fixture0010:3",
+   "first_leg": [
+    [
+     -95.3554,
+     29.8055
+    ],
+    [
+     -95.356,
+     29.8055
+    ]
+   ],
+   "blocks": [
     "08b2fixture0010:2",
     "08b2fixture0010:1",
     "08b2fixture0010:0",
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 2840.0,
+   "length_ft": 2713.0,
    "counts": {
     "trees": 27,
     "poles": 8,
@@ -1822,9 +5059,56 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0010:4": {
+  "r_08b2fixture0010:3_1": {
+   "first_block": "08b2fixture0010:3",
+   "first_leg": [
+    [
+     -95.3546,
+     29.8055
+    ],
+    [
+     -95.356,
+     29.8055
+    ]
+   ],
    "blocks": [
-    "08b2fixture0010:4",
+    "08b2fixture0010:2",
+    "08b2fixture0010:1",
+    "08b2fixture0010:0",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 2967.0,
+   "counts": {
+    "trees": 27,
+    "poles": 8,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0010:4_0": {
+   "first_block": "08b2fixture0010:4",
+   "first_leg": [
+    [
+     -95.3534,
+     29.8055
+    ],
+    [
+     -95.354,
+     29.8055
+    ]
+   ],
+   "blocks": [
     "08b2fixture0010:3",
     "08b2fixture0010:2",
     "08b2fixture0010:1",
@@ -1832,11 +5116,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 3474.0,
+   "length_ft": 3347.0,
    "counts": {
     "trees": 40,
     "poles": 11,
@@ -1849,9 +5134,57 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0010:5": {
+  "r_08b2fixture0010:4_1": {
+   "first_block": "08b2fixture0010:4",
+   "first_leg": [
+    [
+     -95.3526,
+     29.8055
+    ],
+    [
+     -95.354,
+     29.8055
+    ]
+   ],
    "blocks": [
-    "08b2fixture0010:5",
+    "08b2fixture0010:3",
+    "08b2fixture0010:2",
+    "08b2fixture0010:1",
+    "08b2fixture0010:0",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 3600.0,
+   "counts": {
+    "trees": 40,
+    "poles": 11,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 379,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0010:5_0": {
+   "first_block": "08b2fixture0010:5",
+   "first_leg": [
+    [
+     -95.3514,
+     29.8055
+    ],
+    [
+     -95.352,
+     29.8055
+    ]
+   ],
+   "blocks": [
     "08b2fixture0010:4",
     "08b2fixture0010:3",
     "08b2fixture0010:2",
@@ -1860,11 +5193,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 4108.0,
+   "length_ft": 3981.0,
    "counts": {
     "trees": 55,
     "poles": 14,
@@ -1877,9 +5211,58 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0010:6": {
+  "r_08b2fixture0010:5_1": {
+   "first_block": "08b2fixture0010:5",
+   "first_leg": [
+    [
+     -95.3506,
+     29.8055
+    ],
+    [
+     -95.352,
+     29.8055
+    ]
+   ],
    "blocks": [
-    "08b2fixture0010:6",
+    "08b2fixture0010:4",
+    "08b2fixture0010:3",
+    "08b2fixture0010:2",
+    "08b2fixture0010:1",
+    "08b2fixture0010:0",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 4234.0,
+   "counts": {
+    "trees": 55,
+    "poles": 14,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 379,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0010:6_0": {
+   "first_block": "08b2fixture0010:6",
+   "first_leg": [
+    [
+     -95.3494,
+     29.8055
+    ],
+    [
+     -95.35,
+     29.8055
+    ]
+   ],
+   "blocks": [
     "08b2fixture0010:5",
     "08b2fixture0010:4",
     "08b2fixture0010:3",
@@ -1889,11 +5272,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 4741.0,
+   "length_ft": 4615.0,
    "counts": {
     "trees": 69,
     "poles": 20,
@@ -1906,9 +5290,59 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0010:7": {
+  "r_08b2fixture0010:6_1": {
+   "first_block": "08b2fixture0010:6",
+   "first_leg": [
+    [
+     -95.3486,
+     29.8055
+    ],
+    [
+     -95.35,
+     29.8055
+    ]
+   ],
    "blocks": [
-    "08b2fixture0010:7",
+    "08b2fixture0010:5",
+    "08b2fixture0010:4",
+    "08b2fixture0010:3",
+    "08b2fixture0010:2",
+    "08b2fixture0010:1",
+    "08b2fixture0010:0",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 4868.0,
+   "counts": {
+    "trees": 69,
+    "poles": 20,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 379,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0010:7_0": {
+   "first_block": "08b2fixture0010:7",
+   "first_leg": [
+    [
+     -95.3474,
+     29.8055
+    ],
+    [
+     -95.348,
+     29.8055
+    ]
+   ],
+   "blocks": [
     "08b2fixture0010:6",
     "08b2fixture0010:5",
     "08b2fixture0010:4",
@@ -1919,11 +5353,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 5375.0,
+   "length_ft": 5248.0,
    "counts": {
     "trees": 85,
     "poles": 21,
@@ -1936,19 +5371,71 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0011:1": {
+  "r_08b2fixture0010:7_1": {
+   "first_block": "08b2fixture0010:7",
+   "first_leg": [
+    [
+     -95.3466,
+     29.8055
+    ],
+    [
+     -95.348,
+     29.8055
+    ]
+   ],
    "blocks": [
-    "08b2fixture0011:1",
+    "08b2fixture0010:6",
+    "08b2fixture0010:5",
+    "08b2fixture0010:4",
+    "08b2fixture0010:3",
+    "08b2fixture0010:2",
+    "08b2fixture0010:1",
+    "08b2fixture0010:0",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 5502.0,
+   "counts": {
+    "trees": 85,
+    "poles": 21,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 379,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0011:1_0": {
+   "first_block": "08b2fixture0011:1",
+   "first_leg": [
+    [
+     -95.3594,
+     29.807
+    ],
+    [
+     -95.36,
+     29.807
+    ]
+   ],
+   "blocks": [
     "08b2fixture0011:0",
     "08b2fixture0018:2",
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 2116.0,
+   "length_ft": 1990.0,
    "counts": {
     "trees": 18,
     "poles": 2,
@@ -1961,20 +5448,67 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0011:2": {
+  "r_08b2fixture0011:1_1": {
+   "first_block": "08b2fixture0011:1",
+   "first_leg": [
+    [
+     -95.3586,
+     29.807
+    ],
+    [
+     -95.36,
+     29.807
+    ]
+   ],
    "blocks": [
-    "08b2fixture0011:2",
+    "08b2fixture0011:0",
+    "08b2fixture0018:2",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 2243.0,
+   "counts": {
+    "trees": 18,
+    "poles": 2,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 444,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0011:2_0": {
+   "first_block": "08b2fixture0011:2",
+   "first_leg": [
+    [
+     -95.3574,
+     29.807
+    ],
+    [
+     -95.358,
+     29.807
+    ]
+   ],
+   "blocks": [
     "08b2fixture0011:1",
     "08b2fixture0011:0",
     "08b2fixture0018:2",
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 2750.0,
+   "length_ft": 2624.0,
    "counts": {
     "trees": 24,
     "poles": 2,
@@ -1987,9 +5521,56 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0011:3": {
+  "r_08b2fixture0011:2_1": {
+   "first_block": "08b2fixture0011:2",
+   "first_leg": [
+    [
+     -95.3566,
+     29.807
+    ],
+    [
+     -95.358,
+     29.807
+    ]
+   ],
    "blocks": [
-    "08b2fixture0011:3",
+    "08b2fixture0011:1",
+    "08b2fixture0011:0",
+    "08b2fixture0018:2",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 2877.0,
+   "counts": {
+    "trees": 24,
+    "poles": 2,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0011:3_0": {
+   "first_block": "08b2fixture0011:3",
+   "first_leg": [
+    [
+     -95.3554,
+     29.807
+    ],
+    [
+     -95.356,
+     29.807
+    ]
+   ],
+   "blocks": [
     "08b2fixture0011:2",
     "08b2fixture0011:1",
     "08b2fixture0011:0",
@@ -1997,11 +5578,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 3384.0,
+   "length_ft": 3257.0,
    "counts": {
     "trees": 35,
     "poles": 3,
@@ -2014,9 +5596,57 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0011:4": {
+  "r_08b2fixture0011:3_1": {
+   "first_block": "08b2fixture0011:3",
+   "first_leg": [
+    [
+     -95.3546,
+     29.807
+    ],
+    [
+     -95.356,
+     29.807
+    ]
+   ],
    "blocks": [
-    "08b2fixture0011:4",
+    "08b2fixture0011:2",
+    "08b2fixture0011:1",
+    "08b2fixture0011:0",
+    "08b2fixture0018:2",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 3511.0,
+   "counts": {
+    "trees": 35,
+    "poles": 3,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 0,
+     "Community": 300
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0011:4_0": {
+   "first_block": "08b2fixture0011:4",
+   "first_leg": [
+    [
+     -95.3534,
+     29.807
+    ],
+    [
+     -95.354,
+     29.807
+    ]
+   ],
+   "blocks": [
     "08b2fixture0011:3",
     "08b2fixture0011:2",
     "08b2fixture0011:1",
@@ -2025,11 +5655,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 4018.0,
+   "length_ft": 3891.0,
    "counts": {
     "trees": 46,
     "poles": 3,
@@ -2042,9 +5673,58 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0011:5": {
+  "r_08b2fixture0011:4_1": {
+   "first_block": "08b2fixture0011:4",
+   "first_leg": [
+    [
+     -95.3526,
+     29.807
+    ],
+    [
+     -95.354,
+     29.807
+    ]
+   ],
    "blocks": [
-    "08b2fixture0011:5",
+    "08b2fixture0011:3",
+    "08b2fixture0011:2",
+    "08b2fixture0011:1",
+    "08b2fixture0011:0",
+    "08b2fixture0018:2",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 4145.0,
+   "counts": {
+    "trees": 46,
+    "poles": 3,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 0,
+     "Community": 300
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0011:5_0": {
+   "first_block": "08b2fixture0011:5",
+   "first_leg": [
+    [
+     -95.3514,
+     29.807
+    ],
+    [
+     -95.352,
+     29.807
+    ]
+   ],
+   "blocks": [
     "08b2fixture0011:4",
     "08b2fixture0011:3",
     "08b2fixture0011:2",
@@ -2054,11 +5734,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 4652.0,
+   "length_ft": 4525.0,
    "counts": {
     "trees": 59,
     "poles": 9,
@@ -2071,9 +5752,59 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0011:6": {
+  "r_08b2fixture0011:5_1": {
+   "first_block": "08b2fixture0011:5",
+   "first_leg": [
+    [
+     -95.3506,
+     29.807
+    ],
+    [
+     -95.352,
+     29.807
+    ]
+   ],
    "blocks": [
-    "08b2fixture0011:6",
+    "08b2fixture0011:4",
+    "08b2fixture0011:3",
+    "08b2fixture0011:2",
+    "08b2fixture0011:1",
+    "08b2fixture0011:0",
+    "08b2fixture0018:2",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 4778.0,
+   "counts": {
+    "trees": 59,
+    "poles": 9,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 0,
+     "Community": 300
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0011:6_0": {
+   "first_block": "08b2fixture0011:6",
+   "first_leg": [
+    [
+     -95.3494,
+     29.807
+    ],
+    [
+     -95.35,
+     29.807
+    ]
+   ],
+   "blocks": [
     "08b2fixture0011:5",
     "08b2fixture0011:4",
     "08b2fixture0011:3",
@@ -2084,11 +5815,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 5285.0,
+   "length_ft": 5159.0,
    "counts": {
     "trees": 73,
     "poles": 19,
@@ -2101,9 +5833,60 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0011:7": {
+  "r_08b2fixture0011:6_1": {
+   "first_block": "08b2fixture0011:6",
+   "first_leg": [
+    [
+     -95.3486,
+     29.807
+    ],
+    [
+     -95.35,
+     29.807
+    ]
+   ],
    "blocks": [
-    "08b2fixture0011:7",
+    "08b2fixture0011:5",
+    "08b2fixture0011:4",
+    "08b2fixture0011:3",
+    "08b2fixture0011:2",
+    "08b2fixture0011:1",
+    "08b2fixture0011:0",
+    "08b2fixture0018:2",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 5412.0,
+   "counts": {
+    "trees": 73,
+    "poles": 19,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 0,
+     "Community": 300
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0011:7_0": {
+   "first_block": "08b2fixture0011:7",
+   "first_leg": [
+    [
+     -95.3474,
+     29.807
+    ],
+    [
+     -95.348,
+     29.807
+    ]
+   ],
+   "blocks": [
     "08b2fixture0011:6",
     "08b2fixture0011:5",
     "08b2fixture0011:4",
@@ -2115,11 +5898,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 5919.0,
+   "length_ft": 5793.0,
    "counts": {
     "trees": 89,
     "poles": 21,
@@ -2132,20 +5916,73 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0012:1": {
+  "r_08b2fixture0011:7_1": {
+   "first_block": "08b2fixture0011:7",
+   "first_leg": [
+    [
+     -95.3466,
+     29.807
+    ],
+    [
+     -95.348,
+     29.807
+    ]
+   ],
    "blocks": [
-    "08b2fixture0012:1",
+    "08b2fixture0011:6",
+    "08b2fixture0011:5",
+    "08b2fixture0011:4",
+    "08b2fixture0011:3",
+    "08b2fixture0011:2",
+    "08b2fixture0011:1",
+    "08b2fixture0011:0",
+    "08b2fixture0018:2",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 6046.0,
+   "counts": {
+    "trees": 89,
+    "poles": 21,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 0,
+     "Community": 300
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0012:1_0": {
+   "first_block": "08b2fixture0012:1",
+   "first_leg": [
+    [
+     -95.3594,
+     29.8085
+    ],
+    [
+     -95.36,
+     29.8085
+    ]
+   ],
+   "blocks": [
     "08b2fixture0012:0",
     "08b2fixture0018:3",
     "08b2fixture0018:2",
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 2661.0,
+   "length_ft": 2534.0,
    "counts": {
     "trees": 14,
     "poles": 3,
@@ -2158,9 +5995,56 @@
     "flood_worst": "Community"
    }
   },
-  "r_08b2fixture0012:2": {
+  "r_08b2fixture0012:1_1": {
+   "first_block": "08b2fixture0012:1",
+   "first_leg": [
+    [
+     -95.3586,
+     29.8085
+    ],
+    [
+     -95.36,
+     29.8085
+    ]
+   ],
    "blocks": [
-    "08b2fixture0012:2",
+    "08b2fixture0012:0",
+    "08b2fixture0018:3",
+    "08b2fixture0018:2",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 2787.0,
+   "counts": {
+    "trees": 14,
+    "poles": 3,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 330
+    },
+    "flood_worst": "Community"
+   }
+  },
+  "r_08b2fixture0012:2_0": {
+   "first_block": "08b2fixture0012:2",
+   "first_leg": [
+    [
+     -95.3574,
+     29.8085
+    ],
+    [
+     -95.358,
+     29.8085
+    ]
+   ],
+   "blocks": [
     "08b2fixture0012:1",
     "08b2fixture0012:0",
     "08b2fixture0018:3",
@@ -2168,11 +6052,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 3294.0,
+   "length_ft": 3168.0,
    "counts": {
     "trees": 22,
     "poles": 5,
@@ -2185,9 +6070,57 @@
     "flood_worst": "Moderate"
    }
   },
-  "r_08b2fixture0012:3": {
+  "r_08b2fixture0012:2_1": {
+   "first_block": "08b2fixture0012:2",
+   "first_leg": [
+    [
+     -95.3566,
+     29.8085
+    ],
+    [
+     -95.358,
+     29.8085
+    ]
+   ],
    "blocks": [
-    "08b2fixture0012:3",
+    "08b2fixture0012:1",
+    "08b2fixture0012:0",
+    "08b2fixture0018:3",
+    "08b2fixture0018:2",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 3421.0,
+   "counts": {
+    "trees": 22,
+    "poles": 5,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 349,
+     "Community": 330
+    },
+    "flood_worst": "Moderate"
+   }
+  },
+  "r_08b2fixture0012:3_0": {
+   "first_block": "08b2fixture0012:3",
+   "first_leg": [
+    [
+     -95.3554,
+     29.8085
+    ],
+    [
+     -95.356,
+     29.8085
+    ]
+   ],
+   "blocks": [
     "08b2fixture0012:2",
     "08b2fixture0012:1",
     "08b2fixture0012:0",
@@ -2196,11 +6129,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 3928.0,
+   "length_ft": 3802.0,
    "counts": {
     "trees": 33,
     "poles": 14,
@@ -2213,9 +6147,58 @@
     "flood_worst": "Extreme"
    }
   },
-  "r_08b2fixture0012:4": {
+  "r_08b2fixture0012:3_1": {
+   "first_block": "08b2fixture0012:3",
+   "first_leg": [
+    [
+     -95.3546,
+     29.8085
+    ],
+    [
+     -95.356,
+     29.8085
+    ]
+   ],
    "blocks": [
-    "08b2fixture0012:4",
+    "08b2fixture0012:2",
+    "08b2fixture0012:1",
+    "08b2fixture0012:0",
+    "08b2fixture0018:3",
+    "08b2fixture0018:2",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 4055.0,
+   "counts": {
+    "trees": 33,
+    "poles": 14,
+    "flood_ft": {
+     "Extreme": 610,
+     "High": 0,
+     "Moderate": 349,
+     "Community": 330
+    },
+    "flood_worst": "Extreme"
+   }
+  },
+  "r_08b2fixture0012:4_0": {
+   "first_block": "08b2fixture0012:4",
+   "first_leg": [
+    [
+     -95.3534,
+     29.8085
+    ],
+    [
+     -95.354,
+     29.8085
+    ]
+   ],
+   "blocks": [
     "08b2fixture0012:3",
     "08b2fixture0012:2",
     "08b2fixture0012:1",
@@ -2225,11 +6208,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 4562.0,
+   "length_ft": 4435.0,
    "counts": {
     "trees": 45,
     "poles": 15,
@@ -2242,9 +6226,59 @@
     "flood_worst": "Extreme"
    }
   },
-  "r_08b2fixture0012:5": {
+  "r_08b2fixture0012:4_1": {
+   "first_block": "08b2fixture0012:4",
+   "first_leg": [
+    [
+     -95.3526,
+     29.8085
+    ],
+    [
+     -95.354,
+     29.8085
+    ]
+   ],
    "blocks": [
-    "08b2fixture0012:5",
+    "08b2fixture0012:3",
+    "08b2fixture0012:2",
+    "08b2fixture0012:1",
+    "08b2fixture0012:0",
+    "08b2fixture0018:3",
+    "08b2fixture0018:2",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 4689.0,
+   "counts": {
+    "trees": 45,
+    "poles": 15,
+    "flood_ft": {
+     "Extreme": 610,
+     "High": 0,
+     "Moderate": 746,
+     "Community": 330
+    },
+    "flood_worst": "Extreme"
+   }
+  },
+  "r_08b2fixture0012:5_0": {
+   "first_block": "08b2fixture0012:5",
+   "first_leg": [
+    [
+     -95.3514,
+     29.8085
+    ],
+    [
+     -95.352,
+     29.8085
+    ]
+   ],
+   "blocks": [
     "08b2fixture0012:4",
     "08b2fixture0012:3",
     "08b2fixture0012:2",
@@ -2255,11 +6289,12 @@
     "08b2fixture0020:0"
    ],
    "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
    "exit_lonlat": [
     -95.362,
     29.8055
    ],
-   "length_ft": 5196.0,
+   "length_ft": 5069.0,
    "counts": {
     "trees": 61,
     "poles": 24,
@@ -2272,9 +6307,60 @@
     "flood_worst": "Extreme"
    }
   },
-  "r_08b2fixture0012:6": {
+  "r_08b2fixture0012:5_1": {
+   "first_block": "08b2fixture0012:5",
+   "first_leg": [
+    [
+     -95.3506,
+     29.8085
+    ],
+    [
+     -95.352,
+     29.8085
+    ]
+   ],
    "blocks": [
-    "08b2fixture0012:6",
+    "08b2fixture0012:4",
+    "08b2fixture0012:3",
+    "08b2fixture0012:2",
+    "08b2fixture0012:1",
+    "08b2fixture0012:0",
+    "08b2fixture0018:3",
+    "08b2fixture0018:2",
+    "08b2fixture0020:0"
+   ],
+   "exit": "I-45 South on-ramp at Magnolia St",
+   "exit_id": "08b2fixture0020:0",
+   "exit_lonlat": [
+    -95.362,
+    29.8055
+   ],
+   "length_ft": 5323.0,
+   "counts": {
+    "trees": 61,
+    "poles": 24,
+    "flood_ft": {
+     "Extreme": 610,
+     "High": 0,
+     "Moderate": 746,
+     "Community": 330
+    },
+    "flood_worst": "Extreme"
+   }
+  },
+  "r_08b2fixture0012:6_0": {
+   "first_block": "08b2fixture0012:6",
+   "first_leg": [
+    [
+     -95.3494,
+     29.8085
+    ],
+    [
+     -95.35,
+     29.8085
+    ]
+   ],
+   "blocks": [
     "08b2fixture0006:3",
     "08b2fixture0013:5",
     "08b2fixture0013:4",
@@ -2287,11 +6373,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 6374.0,
+   "length_ft": 6247.0,
    "counts": {
     "trees": 63,
     "poles": 17,
@@ -2304,9 +6391,62 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0012:7": {
+  "r_08b2fixture0012:6_1": {
+   "first_block": "08b2fixture0012:6",
+   "first_leg": [
+    [
+     -95.3486,
+     29.8085
+    ],
+    [
+     -95.35,
+     29.8085
+    ]
+   ],
    "blocks": [
-    "08b2fixture0012:7",
+    "08b2fixture0006:3",
+    "08b2fixture0013:5",
+    "08b2fixture0013:4",
+    "08b2fixture0013:3",
+    "08b2fixture0013:2",
+    "08b2fixture0013:1",
+    "08b2fixture0013:0",
+    "08b2fixture0018:5",
+    "08b2fixture0018:6",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 6501.0,
+   "counts": {
+    "trees": 63,
+    "poles": 17,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 0,
+     "Community": 298
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0012:7_0": {
+   "first_block": "08b2fixture0012:7",
+   "first_leg": [
+    [
+     -95.3474,
+     29.8085
+    ],
+    [
+     -95.348,
+     29.8085
+    ]
+   ],
+   "blocks": [
     "08b2fixture0007:3",
     "08b2fixture0013:6",
     "08b2fixture0013:5",
@@ -2320,11 +6460,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 7008.0,
+   "length_ft": 6881.0,
    "counts": {
     "trees": 73,
     "poles": 24,
@@ -2337,19 +6478,74 @@
     "flood_worst": "High"
    }
   },
-  "r_08b2fixture0014:1": {
+  "r_08b2fixture0012:7_1": {
+   "first_block": "08b2fixture0012:7",
+   "first_leg": [
+    [
+     -95.3466,
+     29.8085
+    ],
+    [
+     -95.348,
+     29.8085
+    ]
+   ],
    "blocks": [
-    "08b2fixture0014:1",
+    "08b2fixture0007:3",
+    "08b2fixture0013:6",
+    "08b2fixture0013:5",
+    "08b2fixture0013:4",
+    "08b2fixture0013:3",
+    "08b2fixture0013:2",
+    "08b2fixture0013:1",
+    "08b2fixture0013:0",
+    "08b2fixture0018:5",
+    "08b2fixture0018:6",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 7134.0,
+   "counts": {
+    "trees": 73,
+    "poles": 24,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 1007,
+     "Moderate": 0,
+     "Community": 298
+    },
+    "flood_worst": "High"
+   }
+  },
+  "r_08b2fixture0014:1_0": {
+   "first_block": "08b2fixture0014:1",
+   "first_leg": [
+    [
+     -95.3594,
+     29.8115
+    ],
+    [
+     -95.36,
+     29.8115
+    ]
+   ],
+   "blocks": [
     "08b2fixture0014:0",
     "08b2fixture0018:6",
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 2116.0,
+   "length_ft": 1990.0,
    "counts": {
     "trees": 19,
     "poles": 0,
@@ -2362,20 +6558,67 @@
     "flood_worst": "Community"
    }
   },
-  "r_08b2fixture0014:2": {
+  "r_08b2fixture0014:1_1": {
+   "first_block": "08b2fixture0014:1",
+   "first_leg": [
+    [
+     -95.3586,
+     29.8115
+    ],
+    [
+     -95.36,
+     29.8115
+    ]
+   ],
    "blocks": [
-    "08b2fixture0014:2",
+    "08b2fixture0014:0",
+    "08b2fixture0018:6",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 2243.0,
+   "counts": {
+    "trees": 19,
+    "poles": 0,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 623
+    },
+    "flood_worst": "Community"
+   }
+  },
+  "r_08b2fixture0014:2_0": {
+   "first_block": "08b2fixture0014:2",
+   "first_leg": [
+    [
+     -95.3574,
+     29.8115
+    ],
+    [
+     -95.358,
+     29.8115
+    ]
+   ],
+   "blocks": [
     "08b2fixture0014:1",
     "08b2fixture0014:0",
     "08b2fixture0018:6",
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 2750.0,
+   "length_ft": 2624.0,
    "counts": {
     "trees": 34,
     "poles": 10,
@@ -2388,9 +6631,56 @@
     "flood_worst": "Community"
    }
   },
-  "r_08b2fixture0014:3": {
+  "r_08b2fixture0014:2_1": {
+   "first_block": "08b2fixture0014:2",
+   "first_leg": [
+    [
+     -95.3566,
+     29.8115
+    ],
+    [
+     -95.358,
+     29.8115
+    ]
+   ],
    "blocks": [
-    "08b2fixture0014:3",
+    "08b2fixture0014:1",
+    "08b2fixture0014:0",
+    "08b2fixture0018:6",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 2877.0,
+   "counts": {
+    "trees": 34,
+    "poles": 10,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 904
+    },
+    "flood_worst": "Community"
+   }
+  },
+  "r_08b2fixture0014:3_0": {
+   "first_block": "08b2fixture0014:3",
+   "first_leg": [
+    [
+     -95.3554,
+     29.8115
+    ],
+    [
+     -95.356,
+     29.8115
+    ]
+   ],
+   "blocks": [
     "08b2fixture0014:2",
     "08b2fixture0014:1",
     "08b2fixture0014:0",
@@ -2398,11 +6688,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 3384.0,
+   "length_ft": 3257.0,
    "counts": {
     "trees": 47,
     "poles": 11,
@@ -2415,9 +6706,57 @@
     "flood_worst": "Community"
    }
   },
-  "r_08b2fixture0014:4": {
+  "r_08b2fixture0014:3_1": {
+   "first_block": "08b2fixture0014:3",
+   "first_leg": [
+    [
+     -95.3546,
+     29.8115
+    ],
+    [
+     -95.356,
+     29.8115
+    ]
+   ],
    "blocks": [
-    "08b2fixture0014:4",
+    "08b2fixture0014:2",
+    "08b2fixture0014:1",
+    "08b2fixture0014:0",
+    "08b2fixture0018:6",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 3511.0,
+   "counts": {
+    "trees": 47,
+    "poles": 11,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 904
+    },
+    "flood_worst": "Community"
+   }
+  },
+  "r_08b2fixture0014:4_0": {
+   "first_block": "08b2fixture0014:4",
+   "first_leg": [
+    [
+     -95.3534,
+     29.8115
+    ],
+    [
+     -95.354,
+     29.8115
+    ]
+   ],
+   "blocks": [
     "08b2fixture0014:3",
     "08b2fixture0014:2",
     "08b2fixture0014:1",
@@ -2426,11 +6765,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 4018.0,
+   "length_ft": 3891.0,
    "counts": {
     "trees": 66,
     "poles": 12,
@@ -2443,9 +6783,58 @@
     "flood_worst": "Community"
    }
   },
-  "r_08b2fixture0014:5": {
+  "r_08b2fixture0014:4_1": {
+   "first_block": "08b2fixture0014:4",
+   "first_leg": [
+    [
+     -95.3526,
+     29.8115
+    ],
+    [
+     -95.354,
+     29.8115
+    ]
+   ],
    "blocks": [
-    "08b2fixture0014:5",
+    "08b2fixture0014:3",
+    "08b2fixture0014:2",
+    "08b2fixture0014:1",
+    "08b2fixture0014:0",
+    "08b2fixture0018:6",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 4145.0,
+   "counts": {
+    "trees": 66,
+    "poles": 12,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 904
+    },
+    "flood_worst": "Community"
+   }
+  },
+  "r_08b2fixture0014:5_0": {
+   "first_block": "08b2fixture0014:5",
+   "first_leg": [
+    [
+     -95.3514,
+     29.8115
+    ],
+    [
+     -95.352,
+     29.8115
+    ]
+   ],
+   "blocks": [
     "08b2fixture0014:4",
     "08b2fixture0014:3",
     "08b2fixture0014:2",
@@ -2455,11 +6844,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 4652.0,
+   "length_ft": 4525.0,
    "counts": {
     "trees": 87,
     "poles": 20,
@@ -2472,9 +6862,59 @@
     "flood_worst": "Moderate"
    }
   },
-  "r_08b2fixture0014:6": {
+  "r_08b2fixture0014:5_1": {
+   "first_block": "08b2fixture0014:5",
+   "first_leg": [
+    [
+     -95.3506,
+     29.8115
+    ],
+    [
+     -95.352,
+     29.8115
+    ]
+   ],
    "blocks": [
-    "08b2fixture0014:6",
+    "08b2fixture0014:4",
+    "08b2fixture0014:3",
+    "08b2fixture0014:2",
+    "08b2fixture0014:1",
+    "08b2fixture0014:0",
+    "08b2fixture0018:6",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 4778.0,
+   "counts": {
+    "trees": 87,
+    "poles": 20,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 420,
+     "Community": 904
+    },
+    "flood_worst": "Moderate"
+   }
+  },
+  "r_08b2fixture0014:6_0": {
+   "first_block": "08b2fixture0014:6",
+   "first_leg": [
+    [
+     -95.3494,
+     29.8115
+    ],
+    [
+     -95.35,
+     29.8115
+    ]
+   ],
+   "blocks": [
     "08b2fixture0014:5",
     "08b2fixture0014:4",
     "08b2fixture0014:3",
@@ -2485,11 +6925,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 5285.0,
+   "length_ft": 5159.0,
    "counts": {
     "trees": 107,
     "poles": 29,
@@ -2502,9 +6943,60 @@
     "flood_worst": "Extreme"
    }
   },
-  "r_08b2fixture0014:7": {
+  "r_08b2fixture0014:6_1": {
+   "first_block": "08b2fixture0014:6",
+   "first_leg": [
+    [
+     -95.3486,
+     29.8115
+    ],
+    [
+     -95.35,
+     29.8115
+    ]
+   ],
    "blocks": [
-    "08b2fixture0014:7",
+    "08b2fixture0014:5",
+    "08b2fixture0014:4",
+    "08b2fixture0014:3",
+    "08b2fixture0014:2",
+    "08b2fixture0014:1",
+    "08b2fixture0014:0",
+    "08b2fixture0018:6",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 5412.0,
+   "counts": {
+    "trees": 107,
+    "poles": 29,
+    "flood_ft": {
+     "Extreme": 586,
+     "High": 0,
+     "Moderate": 420,
+     "Community": 904
+    },
+    "flood_worst": "Extreme"
+   }
+  },
+  "r_08b2fixture0014:7_0": {
+   "first_block": "08b2fixture0014:7",
+   "first_leg": [
+    [
+     -95.3474,
+     29.8115
+    ],
+    [
+     -95.348,
+     29.8115
+    ]
+   ],
+   "blocks": [
     "08b2fixture0014:6",
     "08b2fixture0014:5",
     "08b2fixture0014:4",
@@ -2516,11 +7008,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 5919.0,
+   "length_ft": 5793.0,
    "counts": {
     "trees": 130,
     "poles": 31,
@@ -2533,18 +7026,71 @@
     "flood_worst": "Extreme"
    }
   },
-  "r_08b2fixture0015:1": {
+  "r_08b2fixture0014:7_1": {
+   "first_block": "08b2fixture0014:7",
+   "first_leg": [
+    [
+     -95.3466,
+     29.8115
+    ],
+    [
+     -95.348,
+     29.8115
+    ]
+   ],
    "blocks": [
-    "08b2fixture0015:1",
-    "08b2fixture0015:0",
+    "08b2fixture0014:6",
+    "08b2fixture0014:5",
+    "08b2fixture0014:4",
+    "08b2fixture0014:3",
+    "08b2fixture0014:2",
+    "08b2fixture0014:1",
+    "08b2fixture0014:0",
+    "08b2fixture0018:6",
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 1572.0,
+   "length_ft": 6046.0,
+   "counts": {
+    "trees": 130,
+    "poles": 31,
+    "flood_ft": {
+     "Extreme": 586,
+     "High": 0,
+     "Moderate": 420,
+     "Community": 1229
+    },
+    "flood_worst": "Extreme"
+   }
+  },
+  "r_08b2fixture0015:1_0": {
+   "first_block": "08b2fixture0015:1",
+   "first_leg": [
+    [
+     -95.3594,
+     29.813
+    ],
+    [
+     -95.36,
+     29.813
+    ]
+   ],
+   "blocks": [
+    "08b2fixture0015:0",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 1446.0,
    "counts": {
     "trees": 25,
     "poles": 4,
@@ -2557,19 +7103,65 @@
     "flood_worst": null
    }
   },
-  "r_08b2fixture0015:2": {
+  "r_08b2fixture0015:1_1": {
+   "first_block": "08b2fixture0015:1",
+   "first_leg": [
+    [
+     -95.3586,
+     29.813
+    ],
+    [
+     -95.36,
+     29.813
+    ]
+   ],
    "blocks": [
-    "08b2fixture0015:2",
+    "08b2fixture0015:0",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 1699.0,
+   "counts": {
+    "trees": 25,
+    "poles": 4,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": null
+   }
+  },
+  "r_08b2fixture0015:2_0": {
+   "first_block": "08b2fixture0015:2",
+   "first_leg": [
+    [
+     -95.3574,
+     29.813
+    ],
+    [
+     -95.358,
+     29.813
+    ]
+   ],
+   "blocks": [
     "08b2fixture0015:1",
     "08b2fixture0015:0",
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 2206.0,
+   "length_ft": 2079.0,
    "counts": {
     "trees": 39,
     "poles": 9,
@@ -2582,20 +7174,67 @@
     "flood_worst": null
    }
   },
-  "r_08b2fixture0015:3": {
+  "r_08b2fixture0015:2_1": {
+   "first_block": "08b2fixture0015:2",
+   "first_leg": [
+    [
+     -95.3566,
+     29.813
+    ],
+    [
+     -95.358,
+     29.813
+    ]
+   ],
    "blocks": [
-    "08b2fixture0015:3",
+    "08b2fixture0015:1",
+    "08b2fixture0015:0",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 2333.0,
+   "counts": {
+    "trees": 39,
+    "poles": 9,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": null
+   }
+  },
+  "r_08b2fixture0015:3_0": {
+   "first_block": "08b2fixture0015:3",
+   "first_leg": [
+    [
+     -95.3554,
+     29.813
+    ],
+    [
+     -95.356,
+     29.813
+    ]
+   ],
+   "blocks": [
     "08b2fixture0015:2",
     "08b2fixture0015:1",
     "08b2fixture0015:0",
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 2840.0,
+   "length_ft": 2713.0,
    "counts": {
     "trees": 54,
     "poles": 10,
@@ -2608,9 +7247,56 @@
     "flood_worst": "Community"
    }
   },
-  "r_08b2fixture0015:4": {
+  "r_08b2fixture0015:3_1": {
+   "first_block": "08b2fixture0015:3",
+   "first_leg": [
+    [
+     -95.3546,
+     29.813
+    ],
+    [
+     -95.356,
+     29.813
+    ]
+   ],
    "blocks": [
-    "08b2fixture0015:4",
+    "08b2fixture0015:2",
+    "08b2fixture0015:1",
+    "08b2fixture0015:0",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 2967.0,
+   "counts": {
+    "trees": 54,
+    "poles": 10,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 328
+    },
+    "flood_worst": "Community"
+   }
+  },
+  "r_08b2fixture0015:4_0": {
+   "first_block": "08b2fixture0015:4",
+   "first_leg": [
+    [
+     -95.3534,
+     29.813
+    ],
+    [
+     -95.354,
+     29.813
+    ]
+   ],
+   "blocks": [
     "08b2fixture0015:3",
     "08b2fixture0015:2",
     "08b2fixture0015:1",
@@ -2618,11 +7304,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 3474.0,
+   "length_ft": 3347.0,
    "counts": {
     "trees": 74,
     "poles": 13,
@@ -2635,9 +7322,57 @@
     "flood_worst": "Community"
    }
   },
-  "r_08b2fixture0015:5": {
+  "r_08b2fixture0015:4_1": {
+   "first_block": "08b2fixture0015:4",
+   "first_leg": [
+    [
+     -95.3526,
+     29.813
+    ],
+    [
+     -95.354,
+     29.813
+    ]
+   ],
    "blocks": [
-    "08b2fixture0015:5",
+    "08b2fixture0015:3",
+    "08b2fixture0015:2",
+    "08b2fixture0015:1",
+    "08b2fixture0015:0",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 3600.0,
+   "counts": {
+    "trees": 74,
+    "poles": 13,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 328
+    },
+    "flood_worst": "Community"
+   }
+  },
+  "r_08b2fixture0015:5_0": {
+   "first_block": "08b2fixture0015:5",
+   "first_leg": [
+    [
+     -95.3514,
+     29.813
+    ],
+    [
+     -95.352,
+     29.813
+    ]
+   ],
+   "blocks": [
     "08b2fixture0015:4",
     "08b2fixture0015:3",
     "08b2fixture0015:2",
@@ -2646,11 +7381,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 4108.0,
+   "length_ft": 3981.0,
    "counts": {
     "trees": 93,
     "poles": 13,
@@ -2663,9 +7399,58 @@
     "flood_worst": "Community"
    }
   },
-  "r_08b2fixture0015:6": {
+  "r_08b2fixture0015:5_1": {
+   "first_block": "08b2fixture0015:5",
+   "first_leg": [
+    [
+     -95.3506,
+     29.813
+    ],
+    [
+     -95.352,
+     29.813
+    ]
+   ],
    "blocks": [
-    "08b2fixture0015:6",
+    "08b2fixture0015:4",
+    "08b2fixture0015:3",
+    "08b2fixture0015:2",
+    "08b2fixture0015:1",
+    "08b2fixture0015:0",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 4234.0,
+   "counts": {
+    "trees": 93,
+    "poles": 13,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 328
+    },
+    "flood_worst": "Community"
+   }
+  },
+  "r_08b2fixture0015:6_0": {
+   "first_block": "08b2fixture0015:6",
+   "first_leg": [
+    [
+     -95.3494,
+     29.813
+    ],
+    [
+     -95.35,
+     29.813
+    ]
+   ],
+   "blocks": [
     "08b2fixture0015:5",
     "08b2fixture0015:4",
     "08b2fixture0015:3",
@@ -2675,11 +7460,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 4741.0,
+   "length_ft": 4615.0,
    "counts": {
     "trees": 114,
     "poles": 14,
@@ -2692,9 +7478,59 @@
     "flood_worst": "Community"
    }
   },
-  "r_08b2fixture0015:7": {
+  "r_08b2fixture0015:6_1": {
+   "first_block": "08b2fixture0015:6",
+   "first_leg": [
+    [
+     -95.3486,
+     29.813
+    ],
+    [
+     -95.35,
+     29.813
+    ]
+   ],
    "blocks": [
-    "08b2fixture0015:7",
+    "08b2fixture0015:5",
+    "08b2fixture0015:4",
+    "08b2fixture0015:3",
+    "08b2fixture0015:2",
+    "08b2fixture0015:1",
+    "08b2fixture0015:0",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 4868.0,
+   "counts": {
+    "trees": 114,
+    "poles": 14,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 653
+    },
+    "flood_worst": "Community"
+   }
+  },
+  "r_08b2fixture0015:7_0": {
+   "first_block": "08b2fixture0015:7",
+   "first_leg": [
+    [
+     -95.3474,
+     29.813
+    ],
+    [
+     -95.348,
+     29.813
+    ]
+   ],
+   "blocks": [
     "08b2fixture0015:6",
     "08b2fixture0015:5",
     "08b2fixture0015:4",
@@ -2705,11 +7541,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 5375.0,
+   "length_ft": 5248.0,
    "counts": {
     "trees": 138,
     "poles": 14,
@@ -2722,19 +7559,71 @@
     "flood_worst": "Extreme"
    }
   },
-  "r_08b2fixture0016:1": {
+  "r_08b2fixture0015:7_1": {
+   "first_block": "08b2fixture0015:7",
+   "first_leg": [
+    [
+     -95.3466,
+     29.813
+    ],
+    [
+     -95.348,
+     29.813
+    ]
+   ],
    "blocks": [
-    "08b2fixture0016:1",
+    "08b2fixture0015:6",
+    "08b2fixture0015:5",
+    "08b2fixture0015:4",
+    "08b2fixture0015:3",
+    "08b2fixture0015:2",
+    "08b2fixture0015:1",
+    "08b2fixture0015:0",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 5502.0,
+   "counts": {
+    "trees": 138,
+    "poles": 14,
+    "flood_ft": {
+     "Extreme": 586,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 653
+    },
+    "flood_worst": "Extreme"
+   }
+  },
+  "r_08b2fixture0016:1_0": {
+   "first_block": "08b2fixture0016:1",
+   "first_leg": [
+    [
+     -95.3594,
+     29.8145
+    ],
+    [
+     -95.36,
+     29.8145
+    ]
+   ],
+   "blocks": [
     "08b2fixture0016:0",
     "08b2fixture0018:7",
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 2116.0,
+   "length_ft": 1990.0,
    "counts": {
     "trees": 25,
     "poles": 7,
@@ -2747,20 +7636,67 @@
     "flood_worst": null
    }
   },
-  "r_08b2fixture0016:2": {
+  "r_08b2fixture0016:1_1": {
+   "first_block": "08b2fixture0016:1",
+   "first_leg": [
+    [
+     -95.3586,
+     29.8145
+    ],
+    [
+     -95.36,
+     29.8145
+    ]
+   ],
    "blocks": [
-    "08b2fixture0016:2",
+    "08b2fixture0016:0",
+    "08b2fixture0018:7",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 2243.0,
+   "counts": {
+    "trees": 25,
+    "poles": 7,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": null
+   }
+  },
+  "r_08b2fixture0016:2_0": {
+   "first_block": "08b2fixture0016:2",
+   "first_leg": [
+    [
+     -95.3574,
+     29.8145
+    ],
+    [
+     -95.358,
+     29.8145
+    ]
+   ],
+   "blocks": [
     "08b2fixture0016:1",
     "08b2fixture0016:0",
     "08b2fixture0018:7",
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 2750.0,
+   "length_ft": 2624.0,
    "counts": {
     "trees": 37,
     "poles": 7,
@@ -2773,9 +7709,56 @@
     "flood_worst": null
    }
   },
-  "r_08b2fixture0016:3": {
+  "r_08b2fixture0016:2_1": {
+   "first_block": "08b2fixture0016:2",
+   "first_leg": [
+    [
+     -95.3566,
+     29.8145
+    ],
+    [
+     -95.358,
+     29.8145
+    ]
+   ],
    "blocks": [
-    "08b2fixture0016:3",
+    "08b2fixture0016:1",
+    "08b2fixture0016:0",
+    "08b2fixture0018:7",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 2877.0,
+   "counts": {
+    "trees": 37,
+    "poles": 7,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": null
+   }
+  },
+  "r_08b2fixture0016:3_0": {
+   "first_block": "08b2fixture0016:3",
+   "first_leg": [
+    [
+     -95.3554,
+     29.8145
+    ],
+    [
+     -95.356,
+     29.8145
+    ]
+   ],
+   "blocks": [
     "08b2fixture0016:2",
     "08b2fixture0016:1",
     "08b2fixture0016:0",
@@ -2783,11 +7766,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 3384.0,
+   "length_ft": 3257.0,
    "counts": {
     "trees": 51,
     "poles": 7,
@@ -2800,9 +7784,57 @@
     "flood_worst": null
    }
   },
-  "r_08b2fixture0016:4": {
+  "r_08b2fixture0016:3_1": {
+   "first_block": "08b2fixture0016:3",
+   "first_leg": [
+    [
+     -95.3546,
+     29.8145
+    ],
+    [
+     -95.356,
+     29.8145
+    ]
+   ],
    "blocks": [
-    "08b2fixture0016:4",
+    "08b2fixture0016:2",
+    "08b2fixture0016:1",
+    "08b2fixture0016:0",
+    "08b2fixture0018:7",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 3511.0,
+   "counts": {
+    "trees": 51,
+    "poles": 7,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": null
+   }
+  },
+  "r_08b2fixture0016:4_0": {
+   "first_block": "08b2fixture0016:4",
+   "first_leg": [
+    [
+     -95.3534,
+     29.8145
+    ],
+    [
+     -95.354,
+     29.8145
+    ]
+   ],
+   "blocks": [
     "08b2fixture0016:3",
     "08b2fixture0016:2",
     "08b2fixture0016:1",
@@ -2811,11 +7843,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 4018.0,
+   "length_ft": 3891.0,
    "counts": {
     "trees": 69,
     "poles": 7,
@@ -2828,9 +7861,58 @@
     "flood_worst": null
    }
   },
-  "r_08b2fixture0016:5": {
+  "r_08b2fixture0016:4_1": {
+   "first_block": "08b2fixture0016:4",
+   "first_leg": [
+    [
+     -95.3526,
+     29.8145
+    ],
+    [
+     -95.354,
+     29.8145
+    ]
+   ],
    "blocks": [
-    "08b2fixture0016:5",
+    "08b2fixture0016:3",
+    "08b2fixture0016:2",
+    "08b2fixture0016:1",
+    "08b2fixture0016:0",
+    "08b2fixture0018:7",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 4145.0,
+   "counts": {
+    "trees": 69,
+    "poles": 7,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": null
+   }
+  },
+  "r_08b2fixture0016:5_0": {
+   "first_block": "08b2fixture0016:5",
+   "first_leg": [
+    [
+     -95.3514,
+     29.8145
+    ],
+    [
+     -95.352,
+     29.8145
+    ]
+   ],
+   "blocks": [
     "08b2fixture0016:4",
     "08b2fixture0016:3",
     "08b2fixture0016:2",
@@ -2840,11 +7922,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 4652.0,
+   "length_ft": 4525.0,
    "counts": {
     "trees": 91,
     "poles": 13,
@@ -2857,9 +7940,59 @@
     "flood_worst": null
    }
   },
-  "r_08b2fixture0016:6": {
+  "r_08b2fixture0016:5_1": {
+   "first_block": "08b2fixture0016:5",
+   "first_leg": [
+    [
+     -95.3506,
+     29.8145
+    ],
+    [
+     -95.352,
+     29.8145
+    ]
+   ],
    "blocks": [
-    "08b2fixture0016:6",
+    "08b2fixture0016:4",
+    "08b2fixture0016:3",
+    "08b2fixture0016:2",
+    "08b2fixture0016:1",
+    "08b2fixture0016:0",
+    "08b2fixture0018:7",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 4778.0,
+   "counts": {
+    "trees": 91,
+    "poles": 13,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": null
+   }
+  },
+  "r_08b2fixture0016:6_0": {
+   "first_block": "08b2fixture0016:6",
+   "first_leg": [
+    [
+     -95.3494,
+     29.8145
+    ],
+    [
+     -95.35,
+     29.8145
+    ]
+   ],
+   "blocks": [
     "08b2fixture0016:5",
     "08b2fixture0016:4",
     "08b2fixture0016:3",
@@ -2870,11 +8003,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 5285.0,
+   "length_ft": 5159.0,
    "counts": {
     "trees": 114,
     "poles": 20,
@@ -2887,9 +8021,60 @@
     "flood_worst": null
    }
   },
-  "r_08b2fixture0016:7": {
+  "r_08b2fixture0016:6_1": {
+   "first_block": "08b2fixture0016:6",
+   "first_leg": [
+    [
+     -95.3486,
+     29.8145
+    ],
+    [
+     -95.35,
+     29.8145
+    ]
+   ],
    "blocks": [
-    "08b2fixture0016:7",
+    "08b2fixture0016:5",
+    "08b2fixture0016:4",
+    "08b2fixture0016:3",
+    "08b2fixture0016:2",
+    "08b2fixture0016:1",
+    "08b2fixture0016:0",
+    "08b2fixture0018:7",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 5412.0,
+   "counts": {
+    "trees": 114,
+    "poles": 20,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": null
+   }
+  },
+  "r_08b2fixture0016:7_0": {
+   "first_block": "08b2fixture0016:7",
+   "first_leg": [
+    [
+     -95.3474,
+     29.8145
+    ],
+    [
+     -95.348,
+     29.8145
+    ]
+   ],
+   "blocks": [
     "08b2fixture0016:6",
     "08b2fixture0016:5",
     "08b2fixture0016:4",
@@ -2901,11 +8086,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 5919.0,
+   "length_ft": 5793.0,
    "counts": {
     "trees": 140,
     "poles": 20,
@@ -2918,20 +8104,73 @@
     "flood_worst": null
    }
   },
-  "r_08b2fixture0017:1": {
+  "r_08b2fixture0016:7_1": {
+   "first_block": "08b2fixture0016:7",
+   "first_leg": [
+    [
+     -95.3466,
+     29.8145
+    ],
+    [
+     -95.348,
+     29.8145
+    ]
+   ],
    "blocks": [
-    "08b2fixture0017:1",
+    "08b2fixture0016:6",
+    "08b2fixture0016:5",
+    "08b2fixture0016:4",
+    "08b2fixture0016:3",
+    "08b2fixture0016:2",
+    "08b2fixture0016:1",
+    "08b2fixture0016:0",
+    "08b2fixture0018:7",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 6046.0,
+   "counts": {
+    "trees": 140,
+    "poles": 20,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 0,
+     "Community": 0
+    },
+    "flood_worst": null
+   }
+  },
+  "r_08b2fixture0017:1_0": {
+   "first_block": "08b2fixture0017:1",
+   "first_leg": [
+    [
+     -95.3594,
+     29.816
+    ],
+    [
+     -95.36,
+     29.816
+    ]
+   ],
+   "blocks": [
     "08b2fixture0017:0",
     "08b2fixture0018:8",
     "08b2fixture0018:7",
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 2661.0,
+   "length_ft": 2534.0,
    "counts": {
     "trees": 34,
     "poles": 8,
@@ -2944,9 +8183,56 @@
     "flood_worst": "Moderate"
    }
   },
-  "r_08b2fixture0017:2": {
+  "r_08b2fixture0017:1_1": {
+   "first_block": "08b2fixture0017:1",
+   "first_leg": [
+    [
+     -95.3586,
+     29.816
+    ],
+    [
+     -95.36,
+     29.816
+    ]
+   ],
    "blocks": [
-    "08b2fixture0017:2",
+    "08b2fixture0017:0",
+    "08b2fixture0018:8",
+    "08b2fixture0018:7",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 2787.0,
+   "counts": {
+    "trees": 34,
+    "poles": 8,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 724,
+     "Community": 298
+    },
+    "flood_worst": "Moderate"
+   }
+  },
+  "r_08b2fixture0017:2_0": {
+   "first_block": "08b2fixture0017:2",
+   "first_leg": [
+    [
+     -95.3574,
+     29.816
+    ],
+    [
+     -95.358,
+     29.816
+    ]
+   ],
+   "blocks": [
     "08b2fixture0017:1",
     "08b2fixture0017:0",
     "08b2fixture0018:8",
@@ -2954,11 +8240,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 3294.0,
+   "length_ft": 3168.0,
    "counts": {
     "trees": 50,
     "poles": 16,
@@ -2971,9 +8258,57 @@
     "flood_worst": "Moderate"
    }
   },
-  "r_08b2fixture0017:3": {
+  "r_08b2fixture0017:2_1": {
+   "first_block": "08b2fixture0017:2",
+   "first_leg": [
+    [
+     -95.3566,
+     29.816
+    ],
+    [
+     -95.358,
+     29.816
+    ]
+   ],
    "blocks": [
-    "08b2fixture0017:3",
+    "08b2fixture0017:1",
+    "08b2fixture0017:0",
+    "08b2fixture0018:8",
+    "08b2fixture0018:7",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 3421.0,
+   "counts": {
+    "trees": 50,
+    "poles": 16,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 724,
+     "Community": 298
+    },
+    "flood_worst": "Moderate"
+   }
+  },
+  "r_08b2fixture0017:3_0": {
+   "first_block": "08b2fixture0017:3",
+   "first_leg": [
+    [
+     -95.3554,
+     29.816
+    ],
+    [
+     -95.356,
+     29.816
+    ]
+   ],
+   "blocks": [
     "08b2fixture0017:2",
     "08b2fixture0017:1",
     "08b2fixture0017:0",
@@ -2982,11 +8317,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 3928.0,
+   "length_ft": 3802.0,
    "counts": {
     "trees": 70,
     "poles": 16,
@@ -2999,9 +8335,58 @@
     "flood_worst": "Moderate"
    }
   },
-  "r_08b2fixture0017:4": {
+  "r_08b2fixture0017:3_1": {
+   "first_block": "08b2fixture0017:3",
+   "first_leg": [
+    [
+     -95.3546,
+     29.816
+    ],
+    [
+     -95.356,
+     29.816
+    ]
+   ],
    "blocks": [
-    "08b2fixture0017:4",
+    "08b2fixture0017:2",
+    "08b2fixture0017:1",
+    "08b2fixture0017:0",
+    "08b2fixture0018:8",
+    "08b2fixture0018:7",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 4055.0,
+   "counts": {
+    "trees": 70,
+    "poles": 16,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 724,
+     "Community": 298
+    },
+    "flood_worst": "Moderate"
+   }
+  },
+  "r_08b2fixture0017:4_0": {
+   "first_block": "08b2fixture0017:4",
+   "first_leg": [
+    [
+     -95.3534,
+     29.816
+    ],
+    [
+     -95.354,
+     29.816
+    ]
+   ],
+   "blocks": [
     "08b2fixture0017:3",
     "08b2fixture0017:2",
     "08b2fixture0017:1",
@@ -3011,11 +8396,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 4562.0,
+   "length_ft": 4435.0,
    "counts": {
     "trees": 88,
     "poles": 17,
@@ -3028,9 +8414,59 @@
     "flood_worst": "Moderate"
    }
   },
-  "r_08b2fixture0017:5": {
+  "r_08b2fixture0017:4_1": {
+   "first_block": "08b2fixture0017:4",
+   "first_leg": [
+    [
+     -95.3526,
+     29.816
+    ],
+    [
+     -95.354,
+     29.816
+    ]
+   ],
    "blocks": [
-    "08b2fixture0017:5",
+    "08b2fixture0017:3",
+    "08b2fixture0017:2",
+    "08b2fixture0017:1",
+    "08b2fixture0017:0",
+    "08b2fixture0018:8",
+    "08b2fixture0018:7",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 4689.0,
+   "counts": {
+    "trees": 88,
+    "poles": 17,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 724,
+     "Community": 298
+    },
+    "flood_worst": "Moderate"
+   }
+  },
+  "r_08b2fixture0017:5_0": {
+   "first_block": "08b2fixture0017:5",
+   "first_leg": [
+    [
+     -95.3514,
+     29.816
+    ],
+    [
+     -95.352,
+     29.816
+    ]
+   ],
+   "blocks": [
     "08b2fixture0017:4",
     "08b2fixture0017:3",
     "08b2fixture0017:2",
@@ -3041,11 +8477,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 5196.0,
+   "length_ft": 5069.0,
    "counts": {
     "trees": 107,
     "poles": 23,
@@ -3058,9 +8495,60 @@
     "flood_worst": "Moderate"
    }
   },
-  "r_08b2fixture0017:6": {
+  "r_08b2fixture0017:5_1": {
+   "first_block": "08b2fixture0017:5",
+   "first_leg": [
+    [
+     -95.3506,
+     29.816
+    ],
+    [
+     -95.352,
+     29.816
+    ]
+   ],
    "blocks": [
-    "08b2fixture0017:6",
+    "08b2fixture0017:4",
+    "08b2fixture0017:3",
+    "08b2fixture0017:2",
+    "08b2fixture0017:1",
+    "08b2fixture0017:0",
+    "08b2fixture0018:8",
+    "08b2fixture0018:7",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 5323.0,
+   "counts": {
+    "trees": 107,
+    "poles": 23,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 724,
+     "Community": 298
+    },
+    "flood_worst": "Moderate"
+   }
+  },
+  "r_08b2fixture0017:6_0": {
+   "first_block": "08b2fixture0017:6",
+   "first_leg": [
+    [
+     -95.3494,
+     29.816
+    ],
+    [
+     -95.35,
+     29.816
+    ]
+   ],
+   "blocks": [
     "08b2fixture0017:5",
     "08b2fixture0017:4",
     "08b2fixture0017:3",
@@ -3072,11 +8560,12 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 5830.0,
+   "length_ft": 5703.0,
    "counts": {
     "trees": 131,
     "poles": 23,
@@ -3089,9 +8578,61 @@
     "flood_worst": "Moderate"
    }
   },
-  "r_08b2fixture0017:7": {
+  "r_08b2fixture0017:6_1": {
+   "first_block": "08b2fixture0017:6",
+   "first_leg": [
+    [
+     -95.3486,
+     29.816
+    ],
+    [
+     -95.35,
+     29.816
+    ]
+   ],
    "blocks": [
-    "08b2fixture0017:7",
+    "08b2fixture0017:5",
+    "08b2fixture0017:4",
+    "08b2fixture0017:3",
+    "08b2fixture0017:2",
+    "08b2fixture0017:1",
+    "08b2fixture0017:0",
+    "08b2fixture0018:8",
+    "08b2fixture0018:7",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 5956.0,
+   "counts": {
+    "trees": 131,
+    "poles": 23,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 724,
+     "Community": 298
+    },
+    "flood_worst": "Moderate"
+   }
+  },
+  "r_08b2fixture0017:7_0": {
+   "first_block": "08b2fixture0017:7",
+   "first_leg": [
+    [
+     -95.3474,
+     29.816
+    ],
+    [
+     -95.348,
+     29.816
+    ]
+   ],
+   "blocks": [
     "08b2fixture0017:6",
     "08b2fixture0017:5",
     "08b2fixture0017:4",
@@ -3104,11 +8645,55 @@
     "08b2fixture0021:0"
    ],
    "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
    "exit_lonlat": [
     -95.362,
     29.813
    ],
-   "length_ft": 6463.0,
+   "length_ft": 6337.0,
+   "counts": {
+    "trees": 159,
+    "poles": 24,
+    "flood_ft": {
+     "Extreme": 0,
+     "High": 0,
+     "Moderate": 724,
+     "Community": 298
+    },
+    "flood_worst": "Moderate"
+   }
+  },
+  "r_08b2fixture0017:7_1": {
+   "first_block": "08b2fixture0017:7",
+   "first_leg": [
+    [
+     -95.3466,
+     29.816
+    ],
+    [
+     -95.348,
+     29.816
+    ]
+   ],
+   "blocks": [
+    "08b2fixture0017:6",
+    "08b2fixture0017:5",
+    "08b2fixture0017:4",
+    "08b2fixture0017:3",
+    "08b2fixture0017:2",
+    "08b2fixture0017:1",
+    "08b2fixture0017:0",
+    "08b2fixture0018:8",
+    "08b2fixture0018:7",
+    "08b2fixture0021:0"
+   ],
+   "exit": "I-45 South on-ramp at Redbud St",
+   "exit_id": "08b2fixture0021:0",
+   "exit_lonlat": [
+    -95.362,
+    29.813
+   ],
+   "length_ft": 6590.0,
    "counts": {
     "trees": 159,
     "poles": 24,
