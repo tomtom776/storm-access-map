@@ -5,6 +5,8 @@ Output: data/silver/blocks.parquet
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 from .common import BRONZE, CRS_FT, SILVER, connect, log
 
 # Classes that are not part of the drivable network (excluded from blocks and routing)
@@ -25,6 +27,7 @@ FREEWAY_NAMES = {
 }
 ROUTE_REFS = {"45": "I-45", "610": "I-610", "10": "I-10", "59": "I-69/US-59", "69": "I-69/US-59"}
 TARGET_HIGHWAYS = ("I-45", "I-610", "I-10", "I-69/US-59")
+BOULEVARDS_CSV = Path(__file__).resolve().parent / "config" / "boulevards.csv"
 BOULEVARD_DIST_FT = 82.0  # ~25 m between the two carriageways of a divided street
 
 
@@ -145,6 +148,27 @@ def run() -> None:
     WHERE a.class IN ('residential', 'unclassified', 'living_street');
     """)
 
+    # --- 2c. explicit boulevard override list (pipeline/config/boulevards.csv: name, area_id, note).
+    # A residential/unclassified/living_street block with the same street name inside that area
+    # polygon becomes a Boulevard. Ships empty; filled from local knowledge.
+    from .silver_routes import area_sql
+    area_sql(con)
+    con.execute(f"""
+    CREATE TABLE blv_csv AS SELECT * FROM read_csv('{BOULEVARDS_CSV}', header = true,
+        columns = {{'name': 'VARCHAR', 'area_id': 'VARCHAR', 'note': 'VARCHAR'}});
+    CREATE TABLE boulevard_list AS
+    SELECT DISTINCT b.block_id FROM blocks0 b
+    JOIN blv_csv c ON upper(trim(b.name)) = upper(trim(c.name))
+    JOIN areas a ON a.area_id = trim(c.area_id) AND ST_Intersects(b.geometry, a.geometry)
+    WHERE b.road_class IN ('residential', 'unclassified', 'living_street');
+    """)
+    n_rows = con.execute("SELECT count(*) FROM blv_csv").fetchone()[0]
+    bad = con.execute("SELECT list(area_id) FROM blv_csv WHERE trim(area_id) NOT IN (SELECT area_id FROM areas)").fetchone()[0]
+    if bad:
+        log.warning("  boulevards.csv: unknown area_id(s) %s", bad)
+    log.info("  boulevards.csv: %d rows -> %d blocks", n_rows,
+             con.execute("SELECT count(*) FROM boulevard_list").fetchone()[0])
+
     # --- 3. highway association: mainline by name/route ref; frontage roads by name prefix
     con.execute("""
     CREATE TABLE hw AS
@@ -194,9 +218,9 @@ def run() -> None:
              WHEN b.road_class = 'primary' THEN 4
              WHEN b.road_class = 'secondary' THEN 3
              WHEN b.road_class = 'tertiary' THEN 2
-             WHEN b.segment_id IN (SELECT id FROM boulevard_seg) THEN 2
+             WHEN b.segment_id IN (SELECT id FROM boulevard_seg) OR b.block_id IN (SELECT block_id FROM boulevard_list) THEN 2
              ELSE 1 END AS crit_rank,
-           b.segment_id IN (SELECT id FROM boulevard_seg) AS is_boulevard,
+           b.segment_id IN (SELECT id FROM boulevard_seg) OR b.block_id IN (SELECT block_id FROM boulevard_list) AS is_boulevard,
            b.geometry, b.geom_ft
     FROM blocks0 b LEFT JOIN hw h USING (block_id)
     """)

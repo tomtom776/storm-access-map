@@ -33,6 +33,10 @@ Mac, `brew install tippecanoe` works too.
 DuckDB 2.0.0's spatial/httpfs extensions come from the `duckdb-extension-*` PyPI packages
 (DECISIONS D1) because extensions.duckdb.org was unreachable from the build container.
 
+**Boulevards**: `pipeline/config/boulevards.csv` (`name,area_id,note`) lists streets to treat as
+boulevards (crit_rank 2, label "Boulevard") inside a given area, e.g. `Avenue of Oaks Street,cc-567,esplanade`.
+It ships empty; fill it from local knowledge and re-run with `--skip-bronze` (DECISIONS D33).
+
 ## Open the app locally
 
 ```bash

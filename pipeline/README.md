@@ -37,6 +37,14 @@ named streets around the pilot).
 
 Every choice and parameter is logged in `DECISIONS.md` (D4–D32).
 
+## Boulevard override list
+
+`pipeline/config/boulevards.csv` (columns `name, area_id, note`): each row makes the residential
+blocks of that street name that touch that area polygon (`area_id` as in `areas.geojson`, e.g.
+`cc-567` = Lindale Park) crit_rank 2 / "Boulevard". This is in addition to the automatic
+divided-roadway rule. It ships with only the header; fill it from local knowledge, then
+`bash pipeline/run.sh --skip-bronze`.
+
 ## Outputs
 
 `data/bronze/*` (raw, gitignored), `data/silver/*` (scored GeoParquet, gitignored), and:
