@@ -165,7 +165,8 @@ def _run(area: str, tmp: Path) -> None:
     flood = json.loads((BRONZE / "flood_maapnext.json").read_text())
     osm_meta = BRONZE / "osm_poles.meta.json"
     osm_date = json.loads(osm_meta.read_text()).get("timestamp_osm_base") if osm_meta.exists() else None
-    mapillary = (BRONZE / "mapillary_poles.parquet").exists()
+    mpm = SILVER / "mapillary_meta.json"
+    mapillary = json.loads(mpm.read_text()) if mpm.exists() else None
     coh = json.loads((BRONZE / "coh_layers.json").read_text()) if (BRONZE / "coh_layers.json").exists() else {}
     cc_date = (coh.get("civic_clubs") or {}).get("last_edit_date")
     sn_date = (coh.get("super_neighborhoods") or {}).get("last_edit_date")
@@ -188,7 +189,8 @@ def _run(area: str, tmp: Path) -> None:
         "distances": {"gas": "straight-line feet from the address", "grocery": "straight-line feet from the address",
                       "onramp": "network feet along the route out: from the home's snapped point on its street to the "
                                 "point where the route reaches the on-ramp/feeder (exit_lonlat)"},
-        "note": "Layers come from different years (canopy imagery 2019, Overture 2026, MAAPNext current service).",
+        "note": ("Layers come from different years (canopy imagery 2019, Overture 2026, MAAPNext current service"
+                 + (", Mapillary poles mostly last seen 2012-2015" if mapillary else "") + ")."),
         "sources": [
             {"name": "Roads, addresses, buildings, places, poles", "provider": "Overture Maps Foundation",
              "url": "https://overturemaps.org", "date": OVERTURE_RELEASE[:10],
@@ -206,9 +208,13 @@ def _run(area: str, tmp: Path) -> None:
              "url": "https://overpass-api.de", "date": osm_date[:10] if osm_date else None,
              "license": "ODbL", "note": "used" if osm_date else "Overpass unreachable at build (date null); OSM poles came via Overture"},
             {"name": "Utility poles (street-level imagery)", "provider": "Mapillary",
-             "url": "https://www.mapillary.com", "date": None,
+             "url": "https://www.mapillary.com", "date": mapillary["last_seen_max"] if mapillary else None,
              "license": "CC BY-SA 4.0",
-             "note": "used; dates per feature (first_seen/last_seen)" if mapillary else "not pulled yet (optional; needs MAPILLARY_TOKEN)"},
+             "note": (f"{mapillary['count_in_bbox']:,} detections in the scoring extent, seen in street photos from "
+                      f"{mapillary['first_seen_min'][:4]} to {mapillary['last_seen_max'][:4]}; most last seen in "
+                      f"{' and '.join(str(y) for y, _ in sorted(mapillary['top_last_seen_years'][:2]))}, so some may have moved or gone. "
+                      "Does not separate power from phone/cable poles; some detections may be wrong.")
+                     if mapillary else "not pulled yet (optional; needs MAPILLARY_TOKEN)"},
             {"name": "Civic clubs and super neighborhoods", "provider": "City of Houston",
              "url": "https://services.arcgis.com/NummVBqZSIJKUeVR/arcgis/rest/services",
              "date": cc_date, "license": "City of Houston open data",

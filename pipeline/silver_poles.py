@@ -10,7 +10,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .common import BRONZE, CORNER_DIST_FT, CRS_FT, SILVER, connect, log
+import json
+
+from .common import BBOX, BRONZE, CORNER_DIST_FT, CRS_FT, ROOT, SILVER, connect, log
+
+# Citywide Mapillary pull committed to the repo (PR #1); used when no other Mapillary file is given.
+CITYWIDE_MAPILLARY = ROOT / "datasets" / "houston_utility_poles_15m.parquet"
 
 DEDUP_FT = 10.0  # poles from different sources closer than this are the same pole
 
@@ -28,12 +33,21 @@ def run(mapillary: Path | None = None) -> None:
         parts.append(f"""SELECT 'overture' AS source, id AS source_id,
             CASE WHEN source_dataset = 'OpenStreetMap' THEN split_part(record_id, '@', 1) END AS osm_key,
             2 AS prio, ST_GeomFromWKB(ST_AsWKB(geometry)) AS geometry FROM read_parquet('{ov}')""")
-    mp = mapillary or (BRONZE / "mapillary_poles.parquet")
+    mp_meta = SILVER / "mapillary_meta.json"
+    mp_meta.unlink(missing_ok=True)
+    mp = mapillary or next((p for p in (BRONZE / "mapillary_poles.parquet", CITYWIDE_MAPILLARY) if p.exists()), None)
     if mp and Path(mp).exists():
-        log.info("using Mapillary poles from %s", mp)
-        parts.append(f"SELECT 'mapillary' AS source, id::VARCHAR AS source_id, NULL AS osm_key, 3 AS prio, ST_GeomFromWKB(ST_AsWKB(geometry)) AS geometry FROM read_parquet('{mp}')")
+        # Clip to the scoring bbox so pole percentiles compare like with like across the whole extent.
+        w, s_, e, n = BBOX
+        clip = f"FROM read_parquet('{mp}') WHERE ST_X(geometry) BETWEEN {w} AND {e} AND ST_Y(geometry) BETWEEN {s_} AND {n}"
+        parts.append(f"SELECT 'mapillary' AS source, id::VARCHAR AS source_id, NULL AS osm_key, 3 AS prio, ST_GeomFromWKB(ST_AsWKB(geometry)) AS geometry {clip}")
+        cnt, first, last = con.execute(f"SELECT count(*), min(first_seen)::DATE::VARCHAR, max(last_seen)::DATE::VARCHAR {clip}").fetchone()
+        years = con.execute(f"SELECT year(last_seen) y, count(*) {clip} GROUP BY 1 ORDER BY 2 DESC LIMIT 3").fetchall()
+        mp_meta.write_text(json.dumps({"file": Path(mp).name, "count_in_bbox": cnt, "first_seen_min": first,
+                                       "last_seen_max": last, "top_last_seen_years": [[int(y), int(c)] for y, c in years]}))
+        log.info("using Mapillary poles from %s: %d in bbox, last seen up to %s", mp, cnt, last)
     else:
-        log.info("no Mapillary poles file (%s); run pipeline/pull_mapillary_poles.py with MAPILLARY_TOKEN to add them", mp)
+        log.info("no Mapillary poles file; run pipeline/pull_houston_utility_poles.py (MAPILLARY_TOKEN) to add them")
     # Sources tag lon/lat differently (EPSG:4326 vs OGC:CRS84); strip the tag so they union.
     con.execute(f"CREATE TABLE raw AS {' UNION ALL '.join(parts)}")
     con.execute(f"""

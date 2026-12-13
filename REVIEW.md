@@ -415,3 +415,12 @@ There is no blocker, major or minor finding.
 
 ### Verdict: **PASS**
 The pipeline reproduces from a fresh clone with fresh downloads in 4.6 min, exit 0, with identical data outputs (tiles and routes byte-identical). All six round-5 fixes are verified, and the regression sweep is clean. Two nits only.
+
+## Round 7 — Poles from PR #1 (orchestrator check, not an independent review) — 2026-12-13
+Small data change, checked by the orchestrator rather than a separate reviewer agent.
+- Merged PR #1 (citywide Mapillary utility poles). Pipeline now reads `datasets/houston_utility_poles_15m.parquet`, clipped to the scoring bbox (D84). Fixed a CRS-tag mismatch that made the Mapillary path fail (EPSG:4326 vs OGC:CRS84).
+- `bash pipeline/run.sh --skip-bronze`: exit 0. 29,539 Mapillary detections in bbox → 29,480 after dedupe with 481 Overture poles; 75% of blocks have pole exposure (was 3%).
+- Routes: 851/851 identical block sequences and first legs to the previous build (poles never change routes). Route-end check PASS; flood checks 0 excess.
+- Route poles: median 23, max 51 (was 0). 101 Avenue of Oaks: 14. Levels 42.4% low / 50.4% moderate / 7.3% high.
+- App, poles step for 101 Avenue of Oaks: card "14 power poles within reach", dots drawn, 0 console errors. meta.json lists Mapillary's last-seen range and caveats; the "different years" note now includes the poles.
+- Open: the card says "power poles" but Mapillary does not separate power from phone/cable poles (wording change queued for the UX plan).

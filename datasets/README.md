@@ -21,10 +21,7 @@ Pole data from [Mapillary](https://www.mapillary.com/); keep that attribution wh
 
 ## Use in the storm access pipeline
 
-The citywide file is much larger than the pipeline needs, so cut it to the pilot area first:
-
-```bash
-mkdir -p data/bronze
-uv run python -c "import geopandas as gpd; g = gpd.read_parquet('datasets/houston_utility_poles_15m.parquet'); g[g.super_neighborhood == 'NEAR NORTHSIDE'].to_parquet('data/bronze/mapillary_poles.parquet')"
-bash pipeline/run.sh   # needs tippecanoe, see the main README
-```
+The pipeline reads this file directly: `bash pipeline/run.sh` uses it when no
+`data/bronze/mapillary_poles.parquet` or `--mapillary PATH` is given, and clips it to the pipeline's
+scoring box (`BBOX` in `pipeline/common.py`). Clip to the whole box, not one super neighborhood:
+pole percentiles are ranked across the box, so blocks outside a smaller clip would look pole-free.
