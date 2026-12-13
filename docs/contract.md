@@ -1,6 +1,6 @@
 # Gold data contract (pipeline → web)
 
-The pipeline writes these files to `web/data/` (public) and `web/private/` (never public).
+The pipeline writes these files to `web/data/` (public) and `web/private/` (gitignored).
 The web app reads only these. Either side may extend fields; neither may rename them without
 updating this file.
 
@@ -40,9 +40,9 @@ Points: `pole_id`, `source` (`osm` | `overture` | `mapillary`), `corner` (bool).
 ## `web/data/meta.json`
 `{ "built_at": "...", "scoring_extent": "...", "sources": [ { "name", "provider", "url", "date", "license", "note" } ] }`
 
-## `web/private/flood.pmtiles` (NEVER public; gitignored; not copied to the Pages site)
+## `web/data/flood.pmtiles` (public since 2026-12-13, see "Redesign changes")
 Layer `flood`: smoothed MAAPNext polygons, field `zone` (`Extreme`, `High`, `Moderate`, `Community`), `weight`.
-The app shows it only when opened with `?flood=1` AND the file loads (local review only).
+With `PUBLISH_FLOOD_POLYGONS = False` in `pipeline/common.py` it goes to `web/private/flood.pmtiles` instead (old rule).
 
 ---
 ## Additions for docs/ux-addendum.md (story flow, finale, PDF)
@@ -97,3 +97,46 @@ a divided roadway (two opposite one-way carriageways). Same rank as tertiary, di
 - No `last_leg` field: the route never drives any part of the exit block, so nothing needs trimming.
 - `roads.pmtiles` `on_route` = 1 only for driven blocks: the first block when its leg has length, plus
   the whole blocks before the exit. The exit block is 0 unless another route drives it.
+
+---
+
+## Redesign changes (2026-12-13, docs/redesign-plan.md)
+
+New and changed pipeline outputs. Routes are unchanged (851/851 identical, same `routes.json` bytes).
+
+- **Flood polygons are public** (Thomas's call while HCFCD terms are pending; reverses the earlier
+  "never public" rule). `web/data/flood.pmtiles`, layer `flood`, fields `zone`, `weight`, z10-16
+  (2.3 MB). The gold flag `PUBLISH_FLOOD_POLYGONS` in `pipeline/common.py` (True) controls it; set it
+  False and re-run gold to move the file back to `web/private/` (the copy in the other folder is
+  deleted). Bronze rasters/polygons stay gitignored.
+- **`web/data/flood_pieces.pmtiles`** (separate file, not in roads.pmtiles, so roads stays one layer
+  and the flood pieces can be loaded only for the flood step). Layer `flood_pieces`, z10-16, one
+  (Multi)LineString per block × exclusive zone (the street length inside that zone, pieces ≥ 0.5 ft).
+  Fields: `block_id` (joins `blocks`), `zone` (`Extreme`/`High`/`Moderate`/`Community`), `on_route`
+  (0/1, same meaning as on `blocks`: the block is driven by some route). 14,201 pieces, 3.2 MB.
+- **`web/data/canopy.pmtiles`**: raster PMTiles, PNG 256 px tiles, z12-16 over the build bbox
+  (342 tiles, 5.8 MB). Pixel = canopy height (Meta/WRI CHM v2, 1 m, 2019) averaged to the tile
+  resolution; colour `#4F7A3A` (79,122,58); alpha 0 below 3 m, then 70 at 3 m rising linearly to
+  210 at ≥ 25 m (quantized in steps of 10). Use as a MapLibre `raster` source (`tileSize` 256,
+  maxzoom 16). License CC BY 4.0 (in the PMTiles metadata and meta.json).
+- **`web/data/route_trees.geojson`**: Points (crown tops) that are counted on at least one route.
+  Properties `tree_id` (string), `height_m` (float, 1 decimal), `route_ids` (sorted list of route ids
+  in `routes.json`). 493 crowns, 0.24 MB. For a route, the trees with its id sum to its tree count.
+- **`addresses.json` `nearest`**: `gas` is now a **list of the 3 nearest** gas stations, and
+  `grocery` a **list of the 2 nearest full-size supermarkets**, nearest first. Each item:
+  `{name, brand, lon, lat, dist_ft}`. `onramp` is unchanged (one object). Every home has 3 gas and
+  2 supermarkets (farthest nearest supermarket 6,081 ft).
+- **`places.geojson`**: properties `place_id`, `name`, `kind` (`gas` | `grocery`), `brand`, `address`.
+  `grocery` = full-size supermarkets only, matched on Overture brand or name against
+  `pipeline/config/grocery_brands.csv` (`pattern,label`; regex on lower-case text); `name` is the
+  label (e.g. `H-E-B`), same-brand duplicates within 650 ft merged. Places are pulled for the build
+  bbox + ~5 km. 414 gas, 40 supermarkets (12 brands).
+- **`buildings.pmtiles`** gains `height_m` (float): Overture `height`, else `num_floors` × 3.5,
+  else 6. `height` stays.
+- **`onramps.geojson`** is still written (the app does not draw it).
+- **Naming**: "criticality" is now called **road hierarchy** in docs and in the labels the pipeline
+  emits. Field names `crit_rank` and `crit_label` are unchanged.
+- **Byte-stable reruns**: `addresses.json` (sorted by street, number, id), `places.geojson`,
+  `route_trees.geojson` are written with sorted keys and features; all files except
+  `meta.json` (`built_at`) are identical between reruns.
+

@@ -1,0 +1,13 @@
+pattern,label
+^(h-e-b|heb)\b,H-E-B
+^kroger\b,Kroger
+^walmart( supercenter| neighborhood market)?$,Walmart
+^fiesta mart\b,Fiesta Mart
+^aldi$,Aldi
+^food town\b,Food Town
+^sellers (bros|grocery)\b,Sellers Bros
+^sprouts\b,Sprouts
+^whole foods\b,Whole Foods Market
+^randalls\b,Randalls
+^trader joe'?s\b,Trader Joe's
+^target$,Target

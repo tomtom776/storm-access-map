@@ -26,6 +26,14 @@ DEFAULT_AREA = "Lindale Park"
 # I-45, IH-610, US-59/I-69 and I-10 ramps and frontage roads around it.
 BBOX = (-95.405, 29.772, -95.325, 29.845)
 
+# Places (gas, supermarkets) are pulled from a wider box (~5 km more on each side) because
+# full-size supermarkets are farther apart than corner stores.
+PLACES_BBOX = (BBOX[0] - 0.05, BBOX[1] - 0.045, BBOX[2] + 0.05, BBOX[3] + 0.045)
+
+# Thomas's call (2026-12-13): MAAPNext flood zone polygons are published on the site while HCFCD
+# terms are pending. False moves flood.pmtiles back to web/private/ (never public).
+PUBLISH_FLOOD_POLYGONS = True
+
 # Local projected CRS in feet: NAD83 / Texas South Central (ftUS)
 CRS_FT = "EPSG:2278"
 
@@ -84,10 +92,10 @@ def bbox_wkt(b=BBOX) -> str:
     return f"POLYGON(({w} {s},{e} {s},{e} {n},{w} {n},{w} {s}))"
 
 
-def write_json(path: Path, obj, indent=None) -> None:
+def write_json(path: Path, obj, indent=None, sort_keys=False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w") as f:
-        json.dump(obj, f, indent=indent, separators=(",", ":") if indent is None else None)
+        json.dump(obj, f, indent=indent, separators=(",", ":") if indent is None else None, sort_keys=sort_keys)
 
 
 def ensure_dirs() -> None:

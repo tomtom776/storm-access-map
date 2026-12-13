@@ -19,6 +19,7 @@ import heapq
 import json
 
 import pandas as pd
+from pathlib import Path
 
 from .common import BRONZE, CRS_FT, POLE_REACH_FT, SILVER, connect, log
 
@@ -31,10 +32,11 @@ FRONTAGE_MPH = 40
 SNAP_MAX_FT = 600.0
 SNAP_NAME_FT = 197.0  # ~60 m: prefer the address street within this distance
 GAS = ("gas_station", "truck_gas_station", "fueling_station")
-GROCERY_EXTRA = ("supermarket",)  # plus any category ending in 'grocery_store'
 PLACE_MIN_CONF = 0.6
-# Overture's grocery_store category is noisy; drop obvious non-grocers by name
-GROCERY_NAME_EXCLUDE = r"(?i)\b(tea|coffee|roast\w*|prayer|church|llc|inc|enterprises|services|wholesale|factory|company|corp\.?)\b"
+GROCERY_MIN_CONF = 0.5
+PLACE_DEDUP_FT = 650.0  # ~200 m: one supermarket per brand per spot (Overture lists some twice)
+N_GAS, N_GROCERY = 3, 2
+GROCERY_BRANDS_CSV = Path(__file__).resolve().parent / "config" / "grocery_brands.csv"
 
 
 def _speed(r) -> float:
@@ -261,12 +263,13 @@ def run(area: str) -> None:
     CREATE TABLE p AS SELECT pole_id, {tr('geometry')} AS g FROM '{SILVER / "poles.parquet"}';
     CREATE TABLE fx AS SELECT zone, {tr('geometry')} AS g FROM '{SILVER / "flood_exclusive.parquet"}';
     CREATE TABLE rest AS SELECT route_id, block_id FROM route_blocks WHERE NOT partial AND driven;
-    CREATE TABLE r_trees AS
-      SELECT route_id, count(DISTINCT tree_id) AS trees FROM (
+    CREATE TABLE route_tree_pairs AS
+      SELECT DISTINCT * FROM (
         SELECT r.route_id, k.tree_id FROM rest r JOIN '{SILVER / "block_trees.parquet"}' k USING (block_id)
         UNION
         SELECT l.route_id, t.tree_id FROM legs l JOIN t ON ST_DWithin(l.g, t.g, 100.0) WHERE ST_Distance(l.g, t.g) <= t.h_ft
-      ) GROUP BY 1;
+      );
+    CREATE TABLE r_trees AS SELECT route_id, count(DISTINCT tree_id) AS trees FROM route_tree_pairs GROUP BY 1;
     CREATE TABLE r_poles AS
       SELECT route_id, count(DISTINCT pole_id) AS poles FROM (
         SELECT r.route_id, k.pole_id FROM rest r JOIN '{SILVER / "block_poles.parquet"}' k USING (block_id)
@@ -292,35 +295,55 @@ def run(area: str) -> None:
     over = sum(sum(ff.get(r.route_id, {}).values()) > r.length_ft + 1e-6 for r in rt.itertuples())
     log.info("  route flood check: routes with zone feet > length: %d", over)
 
-    # ---- nearest gas / grocery (straight line, SQL)
+    # ---- places (SQL). gas: Overture gas categories. grocery: FULL-SIZE supermarkets only, by brand
+    # or name pattern from pipeline/config/grocery_brands.csv (pattern,label), any store category
+    # except gas/pharmacy-like ones. Same-label duplicates within PLACE_DEDUP_FT collapse to one.
     con.execute(f"""
+    CREATE TABLE brands AS SELECT * FROM read_csv('{GROCERY_BRANDS_CSV}', header = true, quote = '"',
+        columns = {{'pattern': 'VARCHAR', 'label': 'VARCHAR'}});
+    CREATE TABLE p0 AS
+    SELECT p.*, {tr('geometry')} AS g,
+           CASE WHEN category IN {GAS} OR basic_category IN ('gas_station','fueling_station') THEN 'gas' END AS gas_kind,
+           (SELECT min(b.label) FROM brands b
+             WHERE regexp_matches(lower(coalesce(p.brand, '')), b.pattern)
+                OR regexp_matches(lower(coalesce(p.name, '')), b.pattern)) AS grocery_label
+    FROM '{BRONZE / "overture_places.parquet"}' p
+    WHERE coalesce(operating_status, 'open') NOT IN ('closed', 'permanently_closed', 'temporarily_closed')
+      AND name IS NOT NULL;
+    CREATE TABLE places0 AS
+    SELECT id AS place_id, name, coalesce(address, '') AS address, 'gas' AS kind, coalesce(brand, '') AS brand,
+           category, confidence, geometry, g
+    FROM p0 WHERE gas_kind = 'gas' AND coalesce(confidence, 0) >= {PLACE_MIN_CONF}
+    UNION ALL
+    SELECT id, grocery_label, coalesce(address, ''), 'grocery', grocery_label, category, confidence, geometry, g
+    FROM p0 WHERE grocery_label IS NOT NULL AND gas_kind IS NULL AND coalesce(confidence, 0) >= {GROCERY_MIN_CONF};
     CREATE TABLE places AS
-    SELECT id AS place_id, name, coalesce(address, '') AS address,
-           CASE WHEN category IN {GAS} OR basic_category IN ('gas_station','fueling_station') THEN 'gas'
-                ELSE 'grocery' END AS kind,
-           category, geometry, {tr('geometry')} AS g
-    FROM '{BRONZE / "overture_places.parquet"}'
-    WHERE coalesce(confidence, 0) >= {PLACE_MIN_CONF}
-      AND coalesce(operating_status, 'open') NOT IN ('closed', 'permanently_closed', 'temporarily_closed')
-      AND name IS NOT NULL
-      AND (category IN {GAS} OR basic_category IN ('gas_station','fueling_station')
-           OR ((category IN {GROCERY_EXTRA + ('__',)} OR category LIKE '%grocery_store')
-               AND NOT regexp_matches(name, '{GROCERY_NAME_EXCLUDE}')));
+    SELECT a.* FROM places0 a
+    WHERE NOT EXISTS (SELECT 1 FROM places0 b WHERE b.kind = a.kind AND b.brand = a.brand AND a.kind = 'grocery'
+                      AND ST_DWithin(a.g, b.g, {PLACE_DEDUP_FT})
+                      AND (b.confidence > a.confidence OR (b.confidence = a.confidence AND b.place_id < a.place_id)));
     CREATE TABLE hg AS SELECT id, ST_Transform(ST_Point(lon, lat), 'EPSG:4326', '{CRS_FT}', always_xy := true) AS g FROM homes_df;
     CREATE TABLE nearest AS
-    SELECT hg.id, p.kind, arg_min(p.place_id, ST_Distance(hg.g, p.g)) AS place_id, min(ST_Distance(hg.g, p.g)) AS dist_ft
-    FROM hg, places p GROUP BY ALL;
+    SELECT * FROM (
+      SELECT hg.id, p.kind, p.place_id, ST_Distance(hg.g, p.g) AS dist_ft,
+             row_number() OVER (PARTITION BY hg.id, p.kind ORDER BY ST_Distance(hg.g, p.g), p.place_id) AS k
+      FROM hg, places p)
+    WHERE (kind = 'gas' AND k <= {N_GAS}) OR (kind = 'grocery' AND k <= {N_GROCERY});
     """)
-    nearest = con.execute("""SELECT n.id, n.kind, n.dist_ft, p.name, ST_X(p.geometry) lon, ST_Y(p.geometry) lat
-                             FROM nearest n JOIN places p USING (place_id)""").df()
+    nearest = con.execute("""SELECT n.id, n.kind, n.k, n.dist_ft, p.name, p.brand, ST_X(p.geometry) lon, ST_Y(p.geometry) lat
+                             FROM nearest n JOIN places p USING (place_id) ORDER BY n.id, n.kind, n.k""").df()
     near = {}
     for r in nearest.itertuples():
-        near.setdefault(r.id, {})[r.kind] = {"name": r.name, "lon": round(r.lon, 6), "lat": round(r.lat, 6),
-                                             "dist_ft": round(r.dist_ft)}
-    homes["nearest"] = homes.id.map(lambda i: json.dumps(near.get(i, {})))
+        near.setdefault(r.id, {}).setdefault(r.kind, []).append(
+            {"name": r.name, "brand": r.brand, "lon": round(r.lon, 6), "lat": round(r.lat, 6), "dist_ft": round(r.dist_ft)})
+    homes["nearest"] = homes.id.map(lambda i: json.dumps(near.get(i, {}), sort_keys=True))
+    no_grocery = sum("grocery" not in near.get(i, {}) for i in homes.id)
+    log.info("  homes without a supermarket: %d; nearest supermarket ft: max %s", no_grocery,
+             round(nearest[nearest.kind == "grocery"].query("k == 1").dist_ft.max()))
 
     homes.to_parquet(SILVER / "homes.parquet")
     rt.to_parquet(SILVER / "routes.parquet")
     rb.to_parquet(SILVER / "route_blocks.parquet")
-    con.execute(f"COPY (SELECT place_id, name, address, kind, category, geometry FROM places) TO '{SILVER / 'places.parquet'}' (FORMAT parquet)")
+    con.execute(f"COPY (SELECT * FROM route_tree_pairs ORDER BY tree_id, route_id) TO '{SILVER / 'route_trees.parquet'}' (FORMAT parquet)")
+    con.execute(f"COPY (SELECT place_id, name, address, kind, brand, category, geometry FROM places ORDER BY place_id) TO '{SILVER / 'places.parquet'}' (FORMAT parquet)")
     log.info("places: %s", con.execute("SELECT kind, count(*) FROM places GROUP BY 1").fetchall())

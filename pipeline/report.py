@@ -1,4 +1,4 @@
-"""Self-check: row counts, score ranges, homes/routes, route-end sanity, criticality by street."""
+"""Self-check: row counts, score ranges, homes/routes, route-end sanity, road hierarchy by street."""
 from __future__ import annotations
 
 import json
@@ -43,7 +43,7 @@ def run(area: str) -> None:
     _p("Score ranges over the scoring extent", rows, ["factor", "min", "median", "max", "share>0"])
     _p("Levels", con.execute(f"SELECT total_level, count(*), round(100*count(*)/sum(count(*)) over (),1) FROM '{s}' GROUP BY 1 ORDER BY 1").fetchall(),
        ["level", "blocks", "%"])
-    _p("Criticality", con.execute(f"SELECT crit_rank, crit_label, count(*), round(sum(length_ft)/5280,1) FROM '{s}' GROUP BY ALL ORDER BY 1").fetchall(),
+    _p("Road hierarchy (crit_rank)", con.execute(f"SELECT crit_rank, crit_label, count(*), round(sum(length_ft)/5280,1) FROM '{s}' GROUP BY ALL ORDER BY 1").fetchall(),
        ["rank", "label", "blocks", "miles"])
 
     h = SILVER / "homes.parquet"
@@ -113,10 +113,26 @@ def run(area: str) -> None:
     print("  [R3] boulevard blocks by street: %s" % con.execute(
         f"SELECT list(name || ' ' || n) FROM (SELECT name, count(*) n FROM '{s}' WHERE crit_label='Boulevard' GROUP BY 1 ORDER BY 2 DESC)").fetchone()[0])
 
-    # Thomas's check by eye: criticality of named streets inside the pilot area
+    # ---- redesign checks
+    ad = json.loads((WEB_DATA / "addresses.json").read_text())["addresses"]
+    print("\n## Redesign checks")
+    print("  homes with 3 gas stations: %d / %d; with >= 1 supermarket: %d; with 2: %d" % (
+        sum(len(a["nearest"].get("gas", [])) == 3 for a in ad), len(ad),
+        sum(len(a["nearest"].get("grocery", [])) >= 1 for a in ad), sum(len(a["nearest"].get("grocery", [])) == 2 for a in ad)))
+    pl = json.loads((WEB_DATA / "places.geojson").read_text())["features"]
+    print("  places: %s; supermarket brands: %s" % (
+        {k: sum(f["properties"]["kind"] == k for f in pl) for k in ("gas", "grocery")},
+        sorted({f["properties"]["brand"] for f in pl if f["properties"]["kind"] == "grocery"})))
+    rtg = json.loads((WEB_DATA / "route_trees.geojson").read_text())["features"]
+    print("  route_trees.geojson: %d crowns; sum over routes of counts = %d (routes.json sum %d)" % (
+        len(rtg), sum(len(f["properties"]["route_ids"]) for f in rtg), sum(r["counts"]["trees"] for r in rj.values())))
+    print("  flood.pmtiles in web/data: %s; in web/private: %s" % (
+        (WEB_DATA / "flood.pmtiles").exists(), (WEB_PRIVATE / "flood.pmtiles").exists()))
+
+    # Thomas's check by eye: road hierarchy of named streets inside the pilot area
     con.execute(f"""CREATE TABLE pilot AS SELECT ST_Union_Agg(geometry::GEOMETRY) g FROM '{BRONZE / "coh_civic_clubs.parquet"}'
                     WHERE lower(CivicName) LIKE '%{area.lower()}%'""")
-    _p(f"Named streets in/around {area} by criticality (blocks within ~1,500 ft of the club polygon)", con.execute(f"""
+    _p(f"Named streets in/around {area} by road hierarchy (blocks within ~1,500 ft of the club polygon)", con.execute(f"""
       SELECT crit_rank, crit_label, name, string_agg(DISTINCT road_class, ',') AS classes, count(*) AS blocks,
              round(sum(length_ft)) AS feet, round(avg(total_pct), 1) AS avg_total_pct
       FROM '{s}' b, pilot

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import argparse
 
-from .common import BBOX, BRONZE, OVERTURE_RELEASE, OVERTURE_S3, connect, ensure_dirs, log, need, setup_logging
+from .common import BBOX, PLACES_BBOX, BRONZE, OVERTURE_RELEASE, OVERTURE_S3, connect, ensure_dirs, log, need, setup_logging
 
 
 def _bbox_filter(b=BBOX) -> str:
@@ -46,9 +46,11 @@ QUERIES = {
                confidence, operating_status, addresses[1].freeform AS address,
                addresses[1].locality AS locality, brand.names.primary AS brand, geometry
         FROM read_parquet('{OVERTURE_S3}/theme=places/type=place/*', hive_partitioning=1)
-        WHERE {_bbox_filter()}
+        WHERE {_bbox_filter(PLACES_BBOX)}
           AND (taxonomy.primary IN ('gas_station', 'truck_gas_station', 'fueling_station', 'supermarket',
-                                   'grocery_store', 'food_and_beverage_store')
+                                   'grocery_store', 'food_and_beverage_store', 'discount_store',
+                                   'department_store', 'superstore', 'hypermarket', 'specialty_foods_store',
+                                   'shopping', 'warehouse_club', 'wholesale_store')
                OR taxonomy.primary LIKE '%grocery_store'
                OR basic_category IN ('gas_station', 'fueling_station'))
     """,

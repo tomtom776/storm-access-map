@@ -1,4 +1,4 @@
-"""Silver step 1: blocks (Overture road segments split at every connector), criticality,
+"""Silver step 1: blocks (Overture road segments split at every connector), road hierarchy (criticality),
 freeway-access flags and direction, all in DuckDB spatial SQL.
 
 Output: data/silver/blocks.parquet
@@ -214,7 +214,7 @@ def run() -> None:
     JOIN hw h ON h.block_id = b.block_id AND h.highway IS NOT NULL
     """)
 
-    # --- 4. final blocks table with criticality + route-target flag
+    # --- 4. final blocks table with road hierarchy + route-target flag
     tgt = ",".join(f"'{h}'" for h in TARGET_HIGHWAYS)
     con.execute(f"""
     CREATE TABLE blocks AS

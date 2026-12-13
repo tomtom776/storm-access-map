@@ -46,9 +46,10 @@ uv run python web/serve.py        # then open http://localhost:8000/
 
 See `web/README.md` for URL options and the GitHub Pages build.
 
-## Flood data privacy rule
+## Flood polygons (public since 2026-12-13)
 
-HCFCD MAAPNext flood polygons must **never be public** (not committed, not on Pages) until HCFCD
-answers on terms. They live only in `data/bronze/` and `web/private/flood.pmtiles` (both gitignored).
-The app shows them only with `?flood=1` when the private file loads (local review). Public files carry
-only derived numbers (per-block flood exposure, per-route flood feet by zone).
+Thomas decided to publish the smoothed HCFCD MAAPNext flood polygons while HCFCD's terms are pending
+(this reverses the earlier "never public" rule; DECISIONS D85). They are written to
+`web/data/flood.pmtiles` when `PUBLISH_FLOOD_POLYGONS = True` in `pipeline/common.py`; set it to
+False and re-run (`bash pipeline/run.sh --skip-bronze`) to move them back to the gitignored
+`web/private/`. The raw bronze downloads in `data/bronze/` stay out of git either way.

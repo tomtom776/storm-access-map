@@ -1,4 +1,5 @@
-"""Gold: web/data/* per docs/contract.md, and web/private/flood.pmtiles (never public)."""
+"""Gold: web/data/* per docs/contract.md. flood.pmtiles goes to web/data/ when PUBLISH_FLOOD_POLYGONS
+(Thomas's call, 2026-12-13), else to web/private/ (gitignored, never public)."""
 from __future__ import annotations
 
 import datetime as dt
@@ -12,7 +13,7 @@ import geopandas as gpd
 import pandas as pd
 
 from .common import (BBOX, BRONZE, CANOPY_MIN_HEIGHT_M, CORNER_BUMP, CORNER_DIST_FT, LEVEL_CUTS,
-                     OVERTURE_RELEASE, POLE_REACH_FT, ROOT, SILVER, WEB_DATA, WEB_PRIVATE, WEIGHTS,
+                     OVERTURE_RELEASE, POLE_REACH_FT, PUBLISH_FLOOD_POLYGONS, ROOT, SILVER, WEB_DATA, WEB_PRIVATE, WEIGHTS,
                      connect, log, write_json)
 
 MAX_BYTES = 100 * 1024 * 1024
@@ -34,7 +35,7 @@ def _geojsonseq(gdf: gpd.GeoDataFrame, path: Path) -> None:
     gdf.to_file(path, driver="GeoJSONSeq")
 
 
-def _fc(gdf: gpd.GeoDataFrame, path: Path, precision: int = 6) -> None:
+def _fc(gdf: gpd.GeoDataFrame, path: Path, precision: int = 6, sort_keys: bool = False) -> None:
     path.write_text(gdf.to_json(drop_id=True, to_wgs84=True))
     # round coordinates to keep files small
     js = json.loads(path.read_text())
@@ -43,7 +44,7 @@ def _fc(gdf: gpd.GeoDataFrame, path: Path, precision: int = 6) -> None:
         return [rnd(x) for x in c] if isinstance(c[0], list) else [round(c[0], precision), round(c[1], precision)]
     for f in js["features"]:
         f["geometry"]["coordinates"] = rnd(f["geometry"]["coordinates"])
-    write_json(path, js)
+    write_json(path, js, sort_keys=sort_keys)
 
 
 def _label(number, street) -> str:
@@ -82,18 +83,34 @@ def _run(area: str, tmp: Path) -> None:
     _tippecanoe(tmp / "blocks.geojsons", WEB_DATA / "roads.pmtiles", "blocks", 10, 16)
 
     # ---------------- buildings.pmtiles
-    bld = gpd.read_parquet(BRONZE / "overture_buildings.parquet", columns=["id", "height", "geometry"])
+    bld = gpd.read_parquet(BRONZE / "overture_buildings.parquet", columns=["id", "height", "num_floors", "geometry"])
     bld = bld.rename(columns={"id": "building_id"}).sort_values("building_id")
     bld["height"] = bld["height"].round(1)
+    # height_m for 3D extrusion: Overture height, else floors x 3.5 m, else 6 m
+    bld["height_m"] = bld["height"].fillna(bld["num_floors"] * 3.5).fillna(6.0).round(1)
+    bld = bld.drop(columns=["num_floors"])
     _geojsonseq(bld, tmp / "buildings.geojsons")
     _tippecanoe(tmp / "buildings.geojsons", WEB_DATA / "buildings.pmtiles", "buildings", 13, 16,
                 ["--drop-smallest-as-needed"])
 
-    # ---------------- private flood.pmtiles
+    # ---------------- flood.pmtiles: public (web/data) or private (web/private) per the gold flag
     fl = gpd.read_parquet(BRONZE / "flood_maapnext.parquet", columns=["zone", "weight", "geometry"])
     _geojsonseq(fl, tmp / "flood.geojsons")
-    _tippecanoe(tmp / "flood.geojsons", WEB_PRIVATE / "flood.pmtiles", "flood", 10, 16,
+    flood_dir, other_dir = (WEB_DATA, WEB_PRIVATE) if PUBLISH_FLOOD_POLYGONS else (WEB_PRIVATE, WEB_DATA)
+    _tippecanoe(tmp / "flood.geojsons", flood_dir / "flood.pmtiles", "flood", 10, 16,
                 ["--simplification=2", "--detect-shared-borders"])
+    (other_dir / "flood.pmtiles").unlink(missing_ok=True)  # never leave a copy in the other place
+
+    # ---------------- flood_pieces.pmtiles: street pieces inside each (mutually exclusive) zone
+    fp = gpd.read_parquet(SILVER / "flood_pieces.parquet")
+    fp["on_route"] = fp.block_id.isin(set(rb[rb.driven].block_id)).astype(int)
+    fp = fp.sort_values(["block_id", "zone"])[["block_id", "zone", "on_route", "geometry"]]
+    _geojsonseq(fp, tmp / "flood_pieces.geojsons")
+    _tippecanoe(tmp / "flood_pieces.geojsons", WEB_DATA / "flood_pieces.pmtiles", "flood_pieces", 10, 16)
+
+    # ---------------- canopy.pmtiles (raster)
+    from . import gold_canopy
+    gold_canopy.run()
 
     # ---------------- routes.json (one route per home start point; counts along the route)
     routes = pd.read_parquet(SILVER / "routes.parquet")
@@ -118,7 +135,7 @@ def _run(area: str, tmp: Path) -> None:
     homes = pd.read_parquet(SILVER / "homes.parquet")
     rmap = routes.set_index("route_id")
     addrs = []
-    for h in homes.sort_values(["street", "number"]).itertuples():
+    for h in homes.sort_values(["street", "number", "id"]).itertuples():
         near = json.loads(h.nearest)
         if isinstance(h.route_id, str):
             rr = rmap.loc[h.route_id]
@@ -127,7 +144,17 @@ def _run(area: str, tmp: Path) -> None:
         addrs.append({"id": h.id, "label": _label(h.number, h.street), "lon": round(h.lon, 6),
                       "lat": round(h.lat, 6), "area_id": h.area_id,
                       "route_id": h.route_id if isinstance(h.route_id, str) else None, "nearest": near})
-    write_json(WEB_DATA / "addresses.json", {"addresses": addrs})
+    write_json(WEB_DATA / "addresses.json", {"addresses": addrs}, sort_keys=True)
+
+    # ---------------- route_trees.geojson: counted crowns that reach at least one route
+    rtp = pd.read_parquet(SILVER / "route_trees.parquet")
+    per_tree = rtp.sort_values(["tree_id", "route_id"]).groupby("tree_id").route_id.apply(list)
+    tr_ = gpd.read_parquet(SILVER / "trees.parquet")
+    tr_ = tr_[tr_.tree_id.isin(per_tree.index)].sort_values("tree_id").copy()
+    tr_["height_m"] = tr_["height_m"].round(1)
+    tr_["route_ids"] = tr_.tree_id.map(per_tree)
+    tr_["tree_id"] = tr_["tree_id"].astype(int)
+    _fc(tr_[["tree_id", "height_m", "route_ids", "geometry"]], WEB_DATA / "route_trees.geojson", 6, sort_keys=True)
 
     # ---------------- areas.geojson / all_areas.geojson
     from .silver_routes import area_sql
@@ -153,8 +180,8 @@ def _run(area: str, tmp: Path) -> None:
     # ---------------- poles / places / onramps
     po = gpd.read_parquet(SILVER / "poles.parquet")[["pole_id", "source", "corner", "geometry"]]
     _fc(po, WEB_DATA / "poles.geojson", 6)
-    pl = gpd.read_parquet(SILVER / "places.parquet")[["place_id", "name", "kind", "address", "geometry"]]
-    _fc(pl, WEB_DATA / "places.geojson", 6)
+    pl = gpd.read_parquet(SILVER / "places.parquet")[["place_id", "name", "kind", "brand", "address", "geometry"]]
+    _fc(pl.sort_values("place_id"), WEB_DATA / "places.geojson", 6, sort_keys=True)
     ex = routes.drop_duplicates("exit_block")[["exit_block", "exit_name", "highway", "lon", "lat"]]
     ex = gpd.GeoDataFrame({"exit_id": ex.exit_block, "name": ex.exit_name, "highway": ex.highway},
                           geometry=gpd.points_from_xy(ex.lon, ex.lat), crs=4326)
@@ -186,6 +213,8 @@ def _run(area: str, tmp: Path) -> None:
             "corner_bump": CORNER_BUMP, "corner_dist_ft": CORNER_DIST_FT,
             "flood_weights": {"Extreme": 3, "High": 2, "Moderate": 1, "Community": 1},
         },
+        "places": {"gas": "the 3 nearest Overture gas stations per home (list, nearest first)",
+                   "grocery": "the 2 nearest full-size supermarkets per home (list), brands from pipeline/config/grocery_brands.csv"},
         "distances": {"gas": "straight-line feet from the address", "grocery": "straight-line feet from the address",
                       "onramp": "network feet along the route out: from the home's snapped point on its street to the "
                                 "point where the route reaches the on-ramp/feeder (exit_lonlat)"},
@@ -200,10 +229,11 @@ def _run(area: str, tmp: Path) -> None:
              "url": canopy["source"], "date": canopy["acq_dates"][0] if canopy["acq_dates"] else None,
              "license": "CC BY 4.0",
              "note": f"1 m canopy height; imagery year {', '.join(canopy_years)} (acquired {', '.join(canopy['acq_dates'])}); "
-                     f"tiles {', '.join(canopy['tiles'])}"},
+                     f"tiles {', '.join(canopy['tiles'])}; drawn as canopy.pmtiles (green, >= 3 m)"},
             {"name": "Flood hazard zones", "provider": "Harris County Flood Control District (MAAPNext)",
              "url": flood["service"], "date": flood["pulled_at"][:10], "license": "terms pending (HCFCD)",
-             "note": "Polygons are not published; only derived per-block / per-route numbers are public."},
+             "note": ("Zone polygons published on this site by Thomas's decision (2026-12-13) while HCFCD terms are pending."
+                      if PUBLISH_FLOOD_POLYGONS else "Polygons are not published; only derived per-block / per-route numbers are public.")},
             {"name": "Power poles", "provider": "OpenStreetMap contributors (via Overpass)",
              "url": "https://overpass-api.de", "date": osm_date[:10] if osm_date else None,
              "license": "ODbL", "note": "used" if osm_date else "Overpass unreachable at build (date null); OSM poles came via Overture"},

@@ -45,9 +45,10 @@ def run() -> None:
       FROM fz2 a LEFT JOIN fz2 b ON b.ord < a.ord AND ST_Intersects(a.g, b.g)
       GROUP BY a.ord, a.zone, a.weight, a.prio;
     DELETE FROM fx WHERE ST_IsEmpty(g);
-    CREATE TABLE pieces AS
-      SELECT b.block_id, fx.zone, fx.weight, ST_Length(ST_Intersection(b.g, fx.g)) AS feet
+    CREATE TABLE pieces_g AS
+      SELECT b.block_id, fx.zone, fx.weight, ST_Intersection(b.g, fx.g) AS g
       FROM b JOIN fx ON ST_Intersects(b.g, fx.g);
+    CREATE TABLE pieces AS SELECT block_id, zone, weight, ST_Length(g) AS feet FROM pieces_g;
     CREATE TABLE block_flood_zone AS
       SELECT p.block_id, p.zone, sum(p.feet) AS feet
       FROM pieces p JOIN b USING (block_id) GROUP BY 1, 2 HAVING sum(p.feet) >= 0.01;
@@ -106,6 +107,12 @@ def run() -> None:
     ALTER TABLE scored ADD COLUMN total_level VARCHAR;
     UPDATE scored SET total_level = CASE WHEN total_pct < {lo} THEN 'low' WHEN total_pct < {hi} THEN 'moderate' ELSE 'high' END;
     """)
+    # street pieces by exclusive flood zone (lines only; for the map's flood step)
+    con.execute(f"""
+    COPY (
+      SELECT block_id, zone, ST_Transform(ST_LineMerge(ST_Union_Agg(ST_CollectionExtract(g, 2))), '{CRS_FT}', 'EPSG:4326', always_xy := true) AS geometry
+      FROM pieces_g WHERE ST_Length(g) >= 0.5 GROUP BY block_id, zone ORDER BY block_id, zone
+    ) TO '{SILVER / 'flood_pieces.parquet'}' (FORMAT parquet)""")
     for name in ("block_flood_zone", "block_poles", "block_trees"):
         con.execute(f"COPY {name} TO '{SILVER / (name + '.parquet')}' (FORMAT parquet)")
     con.execute(f"COPY (SELECT * FROM scored ORDER BY block_id) TO '{SILVER / 'blocks_scored.parquet'}' (FORMAT parquet)")

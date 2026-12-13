@@ -31,7 +31,7 @@ def main(argv=None) -> None:
         steps += [("bronze: Overture", lambda: bronze_overture.run(a.refresh)),
                   ("bronze: COH, OSM, canopy, MAAPNext", lambda: bronze_sources.run(a.refresh))]
     steps += [
-        ("silver: blocks + criticality", silver_blocks.run),
+        ("silver: blocks + road hierarchy", silver_blocks.run),
         ("silver: canopy reach + crowns", silver_trees.run),
         ("silver: poles", lambda: silver_poles.run(a.mapillary)),
         ("silver: exposure + percentiles", silver_exposure.run),
