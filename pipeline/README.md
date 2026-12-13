@@ -36,7 +36,7 @@ hierarchy of named streets around the pilot, redesign checks).
 | gold | `gold_canopy.py` | canopy height raster → PNG tiles z12-16 → `web/data/canopy.pmtiles` (`pmtiles` writer) |
 | check | `report.py` | self-check printout |
 
-Every choice and parameter is logged in `DECISIONS.md` (D4–D35, D85–D92).
+Every choice and parameter is logged in `DECISIONS.md` (D4–D35, D85–D92, D107–D110).
 
 ## Boulevard override list
 
@@ -62,12 +62,18 @@ divided-roadway rule. It ships with only the header; fill it from local knowledg
 | `web/data/flood_pieces.pmtiles` | layer `flood_pieces`: street length per block × exclusive flood zone (`block_id`, `zone`, `on_route`) |
 | `web/data/canopy.pmtiles` | PNG raster z12-16, green with alpha by canopy height (≥ 3 m), CC BY 4.0 |
 | `web/data/route_trees.geojson` | crowns counted on some route: `tree_id`, `height_m`, `route_ids` |
+| `web/data/route_poles.geojson` | poles counted on some route: `pole_id`, `source`, `corner`, `route_ids` |
 
 ## Supermarket brand list
 
 `pipeline/config/grocery_brands.csv` (`pattern,label`): a place is a full-size supermarket when the
 regex `pattern` matches its lower-case Overture brand or name; `label` becomes its name. Edit it and
 re-run `bash pipeline/run.sh --skip-bronze`.
+
+Gas stations: `pipeline/config/gas_exclude.csv` (`pattern,reason`, regex on the lower-case name)
+drops non-stations; `pipeline/config/gas_brands.csv` (`pattern,label`) gives the display name; one
+station is kept per 40 m spot. `pipeline/config/places_exclude.csv` (`place_id,reason`) drops
+places Overture puts in the wrong spot.
 
 ## Mapillary poles (optional)
 

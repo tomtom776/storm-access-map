@@ -126,6 +126,21 @@ def run(area: str) -> None:
     rtg = json.loads((WEB_DATA / "route_trees.geojson").read_text())["features"]
     print("  route_trees.geojson: %d crowns; sum over routes of counts = %d (routes.json sum %d)" % (
         len(rtg), sum(len(f["properties"]["route_ids"]) for f in rtg), sum(r["counts"]["trees"] for r in rj.values())))
+    rpg = json.loads((WEB_DATA / "route_poles.geojson").read_text())["features"]
+    per_route: dict = {}
+    for f in rpg:
+        for r_ in f["properties"]["route_ids"]:
+            per_route[r_] = per_route.get(r_, 0) + 1
+    print("  route_poles.geojson: %d poles; routes whose pole features != counts.poles: %d" % (
+        len(rpg), sum(per_route.get(k, 0) != r["counts"]["poles"] for k, r in rj.items())))
+    print("  route_trees tree_id all strings: %s" % all(isinstance(f["properties"]["tree_id"], str) for f in rtg))
+    gas_sets = [{(g["lon"], g["lat"]) for g in a["nearest"].get("gas", [])} for a in ad]
+    print("  homes whose 3 gas stations are 3 distinct points: %d / %d" % (sum(len(x) == 3 for x in gas_sets), len(ad)))
+    import math
+    gpts = [f["geometry"]["coordinates"] for f in pl if f["properties"]["kind"] == "gas"]
+    close = sum(1 for i in range(len(gpts)) for j in range(i + 1, len(gpts))
+                if math.hypot((gpts[i][0] - gpts[j][0]) * 96400, (gpts[i][1] - gpts[j][1]) * 111000) < 40)
+    print("  gas pairs within 40 m: %d" % close)
     print("  flood.pmtiles in web/data: %s; in web/private: %s" % (
         (WEB_DATA / "flood.pmtiles").exists(), (WEB_PRIVATE / "flood.pmtiles").exists()))
 

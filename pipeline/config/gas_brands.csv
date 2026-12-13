@@ -1,0 +1,18 @@
+pattern,label
+\bshell\b,Shell
+\bvalero\b,Valero
+\bchevron\b,Chevron
+\bexxon\b,Exxon
+\bmobil\b,Mobil
+\btexaco\b,Texaco
+\bconoco\b,Conoco
+\bphillips 66\b,Phillips 66
+^76\b,76
+\bcitgo\b,Citgo
+\bsunoco\b,Sunoco
+^gulf( station| oil)?$,Gulf
+\bmurphy (usa|express)\b,Murphy USA
+\bcircle k\b,Circle K
+^pilot travel,Pilot
+^kroger gas,Kroger Fuel
+^timewise\b,Timewise

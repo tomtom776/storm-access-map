@@ -35,8 +35,13 @@ GAS = ("gas_station", "truck_gas_station", "fueling_station")
 PLACE_MIN_CONF = 0.6
 GROCERY_MIN_CONF = 0.5
 PLACE_DEDUP_FT = 650.0  # ~200 m: one supermarket per brand per spot (Overture lists some twice)
+GAS_DEDUP_FT = 131.0    # 40 m: one gas station per spot, any name (Overture lists the store and the brand)
 N_GAS, N_GROCERY = 3, 2
-GROCERY_BRANDS_CSV = Path(__file__).resolve().parent / "config" / "grocery_brands.csv"
+CONFIG = Path(__file__).resolve().parent / "config"
+GROCERY_BRANDS_CSV = CONFIG / "grocery_brands.csv"
+GAS_BRANDS_CSV = CONFIG / "gas_brands.csv"
+GAS_EXCLUDE_CSV = CONFIG / "gas_exclude.csv"
+PLACES_EXCLUDE_CSV = CONFIG / "places_exclude.csv"
 
 
 def _speed(r) -> float:
@@ -270,12 +275,13 @@ def run(area: str) -> None:
         SELECT l.route_id, t.tree_id FROM legs l JOIN t ON ST_DWithin(l.g, t.g, 100.0) WHERE ST_Distance(l.g, t.g) <= t.h_ft
       );
     CREATE TABLE r_trees AS SELECT route_id, count(DISTINCT tree_id) AS trees FROM route_tree_pairs GROUP BY 1;
-    CREATE TABLE r_poles AS
-      SELECT route_id, count(DISTINCT pole_id) AS poles FROM (
+    CREATE TABLE route_pole_pairs AS
+      SELECT DISTINCT * FROM (
         SELECT r.route_id, k.pole_id FROM rest r JOIN '{SILVER / "block_poles.parquet"}' k USING (block_id)
         UNION
         SELECT l.route_id, p.pole_id FROM legs l JOIN p ON ST_DWithin(l.g, p.g, {POLE_REACH_FT})
-      ) GROUP BY 1;
+      );
+    CREATE TABLE r_poles AS SELECT route_id, count(DISTINCT pole_id) AS poles FROM route_pole_pairs GROUP BY 1;
     CREATE TABLE r_flood AS
       SELECT route_id, zone, sum(feet) AS feet FROM (
         SELECT r.route_id, f.zone, f.feet FROM rest r JOIN '{SILVER / "block_flood_zone.parquet"}' f USING (block_id)
@@ -295,33 +301,66 @@ def run(area: str) -> None:
     over = sum(sum(ff.get(r.route_id, {}).values()) > r.length_ft + 1e-6 for r in rt.itertuples())
     log.info("  route flood check: routes with zone feet > length: %d", over)
 
-    # ---- places (SQL). gas: Overture gas categories. grocery: FULL-SIZE supermarkets only, by brand
-    # or name pattern from pipeline/config/grocery_brands.csv (pattern,label), any store category
-    # except gas/pharmacy-like ones. Same-label duplicates within PLACE_DEDUP_FT collapse to one.
+    # ---- places (SQL). gas: Overture gas categories minus non-stations (config/gas_exclude.csv, name
+    # regex), name = brand label from config/gas_brands.csv (name first, then Overture brand), one per
+    # 40 m spot (branded first, then confidence). grocery: FULL-SIZE supermarkets only, by brand or
+    # name pattern from config/grocery_brands.csv; same label within PLACE_DEDUP_FT or at the same
+    # address collapse to one. config/places_exclude.csv drops listed place_ids (wrong locations).
     con.execute(f"""
     CREATE TABLE brands AS SELECT * FROM read_csv('{GROCERY_BRANDS_CSV}', header = true, quote = '"',
         columns = {{'pattern': 'VARCHAR', 'label': 'VARCHAR'}});
+    CREATE TABLE gbrands AS SELECT row_number() OVER () AS ord, * FROM read_csv('{GAS_BRANDS_CSV}', header = true,
+        quote = '"', columns = {{'pattern': 'VARCHAR', 'label': 'VARCHAR'}});
+    CREATE TABLE gexcl AS SELECT * FROM read_csv('{GAS_EXCLUDE_CSV}', header = true, quote = '"',
+        columns = {{'pattern': 'VARCHAR', 'reason': 'VARCHAR'}});
+    CREATE TABLE pexcl AS SELECT * FROM read_csv('{PLACES_EXCLUDE_CSV}', header = true, quote = '"',
+        columns = {{'place_id': 'VARCHAR', 'reason': 'VARCHAR'}});
     CREATE TABLE p0 AS
     SELECT p.*, {tr('geometry')} AS g,
            CASE WHEN category IN {GAS} OR basic_category IN ('gas_station','fueling_station') THEN 'gas' END AS gas_kind,
            (SELECT min(b.label) FROM brands b
              WHERE regexp_matches(lower(coalesce(p.brand, '')), b.pattern)
-                OR regexp_matches(lower(coalesce(p.name, '')), b.pattern)) AS grocery_label
+                OR regexp_matches(lower(coalesce(p.name, '')), b.pattern)) AS grocery_label,
+           coalesce((SELECT arg_min(b.label, b.ord) FROM gbrands b WHERE regexp_matches(lower(p.name), b.pattern)),
+                    (SELECT arg_min(b.label, b.ord) FROM gbrands b
+                      WHERE regexp_matches(lower(coalesce(p.brand, '')), b.pattern))) AS gas_label,
+           (SELECT min(x.reason) FROM gexcl x WHERE regexp_matches(lower(p.name), x.pattern)) AS gas_excluded
     FROM '{BRONZE / "overture_places.parquet"}' p
     WHERE coalesce(operating_status, 'open') NOT IN ('closed', 'permanently_closed', 'temporarily_closed')
-      AND name IS NOT NULL;
-    CREATE TABLE places0 AS
-    SELECT id AS place_id, name, coalesce(address, '') AS address, 'gas' AS kind, coalesce(brand, '') AS brand,
-           category, confidence, geometry, g
-    FROM p0 WHERE gas_kind = 'gas' AND coalesce(confidence, 0) >= {PLACE_MIN_CONF}
-    UNION ALL
-    SELECT id, grocery_label, coalesce(address, ''), 'grocery', grocery_label, category, confidence, geometry, g
+      AND name IS NOT NULL AND id NOT IN (SELECT place_id FROM pexcl);
+    CREATE TABLE gas0 AS
+    SELECT id AS place_id, coalesce(gas_label, name) AS name, coalesce(address, '') AS address, 'gas' AS kind,
+           coalesce(gas_label, brand, '') AS brand, category, confidence, geometry, g,
+           (gas_label IS NOT NULL)::INT AS known
+    FROM p0 WHERE gas_kind = 'gas' AND coalesce(confidence, 0) >= {PLACE_MIN_CONF} AND gas_excluded IS NULL;
+    CREATE TABLE groc0 AS
+    SELECT id AS place_id, grocery_label AS name, coalesce(address, '') AS address, 'grocery' AS kind,
+           grocery_label AS brand, category, confidence, geometry, g, 1 AS known
     FROM p0 WHERE grocery_label IS NOT NULL AND gas_kind IS NULL AND coalesce(confidence, 0) >= {GROCERY_MIN_CONF};
     CREATE TABLE places AS
-    SELECT a.* FROM places0 a
-    WHERE NOT EXISTS (SELECT 1 FROM places0 b WHERE b.kind = a.kind AND b.brand = a.brand AND a.kind = 'grocery'
-                      AND ST_DWithin(a.g, b.g, {PLACE_DEDUP_FT})
+    SELECT place_id, name, address, kind, brand, category, confidence, geometry, g FROM gas0 a
+    WHERE NOT EXISTS (SELECT 1 FROM gas0 b WHERE ST_DWithin(a.g, b.g, {GAS_DEDUP_FT}) AND b.place_id <> a.place_id
+                      AND (b.known, b.confidence, a.place_id) > (a.known, a.confidence, b.place_id))
+    UNION ALL
+    SELECT place_id, name, address, kind, brand, category, confidence, geometry, g FROM groc0 a
+    WHERE NOT EXISTS (SELECT 1 FROM groc0 b WHERE b.brand = a.brand AND b.place_id <> a.place_id
+                      AND (ST_DWithin(a.g, b.g, {PLACE_DEDUP_FT})
+                           OR (a.address <> '' AND lower(b.address) = lower(a.address)))
                       AND (b.confidence > a.confidence OR (b.confidence = a.confidence AND b.place_id < a.place_id)));
+    """)
+    for reason, n in con.execute("""SELECT gas_excluded, count(*) FROM p0 WHERE gas_kind = 'gas'
+                                     AND coalesce(confidence, 0) >= ? AND gas_excluded IS NOT NULL
+                                     GROUP BY 1 ORDER BY 1""", [PLACE_MIN_CONF]).fetchall():
+        log.info("  gas dropped (%s): %d", reason, n)
+    log.info("  gas merged within %.0f ft: %d -> %d; places_exclude.csv rows: %d", GAS_DEDUP_FT,
+             con.execute("SELECT count(*) FROM gas0").fetchone()[0],
+             con.execute("SELECT count(*) FROM places WHERE kind = 'gas'").fetchone()[0],
+             con.execute("SELECT count(*) FROM pexcl").fetchone()[0])
+    min_gap = con.execute(f"""SELECT min(ST_Distance(a.g, b.g)) FROM places a JOIN places b
+                              ON a.kind = 'gas' AND b.kind = 'gas' AND a.place_id < b.place_id
+                              AND ST_DWithin(a.g, b.g, 1000)""").fetchone()[0]
+    log.info("  closest two gas stations after merge: %.0f ft", min_gap)
+    con.execute(f"""
     CREATE TABLE hg AS SELECT id, ST_Transform(ST_Point(lon, lat), 'EPSG:4326', '{CRS_FT}', always_xy := true) AS g FROM homes_df;
     CREATE TABLE nearest AS
     SELECT * FROM (
@@ -345,5 +384,6 @@ def run(area: str) -> None:
     rt.to_parquet(SILVER / "routes.parquet")
     rb.to_parquet(SILVER / "route_blocks.parquet")
     con.execute(f"COPY (SELECT * FROM route_tree_pairs ORDER BY tree_id, route_id) TO '{SILVER / 'route_trees.parquet'}' (FORMAT parquet)")
+    con.execute(f"COPY (SELECT * FROM route_pole_pairs ORDER BY pole_id, route_id) TO '{SILVER / 'route_poles.parquet'}' (FORMAT parquet)")
     con.execute(f"COPY (SELECT place_id, name, address, kind, brand, category, geometry FROM places ORDER BY place_id) TO '{SILVER / 'places.parquet'}' (FORMAT parquet)")
     log.info("places: %s", con.execute("SELECT kind, count(*) FROM places GROUP BY 1").fetchall())

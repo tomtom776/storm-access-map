@@ -1,5 +1,5 @@
 """Gold: web/data/* per docs/contract.md. flood.pmtiles goes to web/data/ when PUBLISH_FLOOD_POLYGONS
-(Thomas's call, 2026-12-13), else to web/private/ (gitignored, never public)."""
+(project decision 2026-12-13 while HCFCD terms are pending), else to web/private/ (gitignored)."""
 from __future__ import annotations
 
 import datetime as dt
@@ -17,6 +17,7 @@ from .common import (BBOX, BRONZE, CANOPY_MIN_HEIGHT_M, CORNER_BUMP, CORNER_DIST
                      connect, log, write_json)
 
 MAX_BYTES = 100 * 1024 * 1024
+MIN_BUILDING_M = 3.0  # floor for buildings height_m (Overture sometimes says 0)
 ZONES = ["Extreme", "High", "Moderate", "Community"]
 
 
@@ -87,7 +88,10 @@ def _run(area: str, tmp: Path) -> None:
     bld = bld.rename(columns={"id": "building_id"}).sort_values("building_id")
     bld["height"] = bld["height"].round(1)
     # height_m for 3D extrusion: Overture height, else floors x 3.5 m, else 6 m
-    bld["height_m"] = bld["height"].fillna(bld["num_floors"] * 3.5).fillna(6.0).round(1)
+    # (non-positive values count as missing; never below MIN_BUILDING_M)
+    h = bld["height"].where(bld["height"] > 0)
+    fl = (bld["num_floors"] * 3.5).where(bld["num_floors"] > 0)
+    bld["height_m"] = h.fillna(fl).fillna(6.0).clip(lower=MIN_BUILDING_M).round(1)
     bld = bld.drop(columns=["num_floors"])
     _geojsonseq(bld, tmp / "buildings.geojsons")
     _tippecanoe(tmp / "buildings.geojsons", WEB_DATA / "buildings.pmtiles", "buildings", 13, 16,
@@ -153,8 +157,16 @@ def _run(area: str, tmp: Path) -> None:
     tr_ = tr_[tr_.tree_id.isin(per_tree.index)].sort_values("tree_id").copy()
     tr_["height_m"] = tr_["height_m"].round(1)
     tr_["route_ids"] = tr_.tree_id.map(per_tree)
-    tr_["tree_id"] = tr_["tree_id"].astype(int)
+    tr_["tree_id"] = tr_["tree_id"].astype(int).astype(str)  # string, per contract
     _fc(tr_[["tree_id", "height_m", "route_ids", "geometry"]], WEB_DATA / "route_trees.geojson", 6, sort_keys=True)
+
+    # ---------------- route_poles.geojson: the poles counted on at least one route (counts.poles)
+    rpp = pd.read_parquet(SILVER / "route_poles.parquet")
+    per_pole = rpp.sort_values(["pole_id", "route_id"]).groupby("pole_id").route_id.apply(list)
+    rpo = gpd.read_parquet(SILVER / "poles.parquet")[["pole_id", "source", "corner", "geometry"]]
+    rpo = rpo[rpo.pole_id.isin(per_pole.index)].sort_values("pole_id").copy()
+    rpo["route_ids"] = rpo.pole_id.map(per_pole)
+    _fc(rpo, WEB_DATA / "route_poles.geojson", 6, sort_keys=True)
 
     # ---------------- areas.geojson / all_areas.geojson
     from .silver_routes import area_sql
@@ -232,11 +244,12 @@ def _run(area: str, tmp: Path) -> None:
                      f"tiles {', '.join(canopy['tiles'])}; drawn as canopy.pmtiles (green, >= 3 m)"},
             {"name": "Flood hazard zones", "provider": "Harris County Flood Control District (MAAPNext)",
              "url": flood["service"], "date": flood["pulled_at"][:10], "license": "terms pending (HCFCD)",
-             "note": ("Zone polygons published on this site by Thomas's decision (2026-12-13) while HCFCD terms are pending."
+             "note": ("Zone polygons published on this site by project decision (2026-12-13) while HCFCD terms are pending."
                       if PUBLISH_FLOOD_POLYGONS else "Polygons are not published; only derived per-block / per-route numbers are public.")},
-            {"name": "Power poles", "provider": "OpenStreetMap contributors (via Overpass)",
-             "url": "https://overpass-api.de", "date": osm_date[:10] if osm_date else None,
-             "license": "ODbL", "note": "used" if osm_date else "Overpass unreachable at build (date null); OSM poles came via Overture"},
+            # OSM/Overpass row only when Overpass poles were actually used (DECISIONS D18)
+            *([{"name": "Utility poles (OpenStreetMap)", "provider": "OpenStreetMap contributors (via Overpass)",
+                "url": "https://overpass-api.de", "date": osm_date[:10], "license": "ODbL", "note": "used"}]
+              if osm_date else []),
             {"name": "Utility poles (street-level imagery)", "provider": "Mapillary",
              "url": "https://www.mapillary.com", "date": mapillary["last_seen_max"] if mapillary else None,
              "license": "CC BY-SA 4.0",

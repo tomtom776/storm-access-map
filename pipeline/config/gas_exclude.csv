@@ -1,0 +1,7 @@
+pattern,reason
+charg(e|ing)\b,EV charger (no fuel)
+\bbank\b,street-intersection or bank name
+washateria,laundromat
+petroleum|\boil\b|\binc\b|distribut|partners|\bservices\b,fuel company office or depot
+\bterminal\b|chemicals|\blng\b|biodiesel|clean energy|mxenergy|aramco,terminal / industrial / CNG
+firestone|cat scale|bitcoin|^atm$,not a fuel station
