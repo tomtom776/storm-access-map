@@ -723,3 +723,10 @@ No blocker or major is open:
 - N3 remains partly open as a minor: the label is clear on desktop and in the PDF, but on the phone the house overlaps it, and street lines still split it in the flood step. N6–N8 are new minors.
 
 Recommended before release: fix the house footprint in declutter (N3/N7), stop the "To | I-…" split, give the edge arrow its own symbol (N8), and either re-pick the floodway as oxblood or get the owner's OK on aubergine (N6).
+
+## Round 11 — Round-10 minors (orchestrator check, not an independent review) — 2026-12-13
+Polish after the Round 10 PASS, checked by the orchestrator from the producer's evidence (scratchpad/r11/).
+- N3/N7 labels: 11 phone finales (`n3_phone_montage.png`) and desktop finales show no overlap of house, "To I-…", pumps or place labels; "To I-…" sits in a paper box with non-breaking spaces. Some pump names are hidden where there is no room (by design, D122).
+- N8: off-map supermarket gets its own green double-chevron pointer at the map edge, labeled "2nd Fiesta Mart, 1.7 mi" for 413 Gale, with a legend row; PDF still one page.
+- N6 left open by design: no true oxblood passes the route-line and CVD bars; floodway stays #732B5B (aubergine). Alternative #8B5458 (dusty rosewood) passes all bars but is lighter; one-line change if the owner prefers (D124).
+- Verdict: release.
