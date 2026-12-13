@@ -1,8 +1,8 @@
-# Storm access map (Houston GIS capstone)
+# Houston Post-Storm Route Planner (GIS capstone)
 
 For each residential block in a pilot neighborhood (**Lindale Park** civic club, north of downtown
-Houston), the map shows how **critical** the street is for getting out to a freeway after a storm
-and how **exposed** it is to storm hazards: falling trees, flooding and power poles. Each home gets
+Houston), the map shows each street's place in the **road hierarchy** for getting out to a freeway after a storm
+and how **exposed** it is to storm hazards: falling trees, flooding and utility poles. Each home gets
 one route out to the nearest freeway on-ramp or feeder (I-45, I-610, I-10, I-69/US-59), with counts
 of the hazards along it. Hazards are possible, not certain: nothing is ever marked closed and hazards
 never change the route.
@@ -10,7 +10,7 @@ never change the route.
 - `docs/` — brief, UX addendum, gold data contract (`docs/contract.md`)
 - `pipeline/` — Python + Bash data pipeline, bronze → silver → gold (see `pipeline/README.md`)
 - `web/` — MapLibre GL JS app (see `web/README.md`)
-- `STATUS.md` — where things stand and what needs Thomas
+- `STATUS.md` — where things stand and what needs the project owner
 - `DECISIONS.md` — every open choice resolved with a default; `REVIEW.md` — review rounds
 
 ## Run the pipeline (one command)
@@ -48,7 +48,7 @@ See `web/README.md` for URL options and the GitHub Pages build.
 
 ## Flood polygons (public since 2026-12-13)
 
-Thomas decided to publish the smoothed HCFCD MAAPNext flood polygons while HCFCD's terms are pending
+By project decision, the smoothed HCFCD MAAPNext flood polygons are published while HCFCD's terms are pending
 (this reverses the earlier "never public" rule; DECISIONS D85). They are written to
 `web/data/flood.pmtiles` when `PUBLISH_FLOOD_POLYGONS = True` in `pipeline/common.py`; set it to
 False and re-run (`bash pipeline/run.sh --skip-bronze`) to move them back to the gitignored
