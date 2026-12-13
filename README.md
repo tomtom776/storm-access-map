@@ -23,7 +23,7 @@ bash pipeline/run.sh --mapillary data/bronze/mapillary_poles.parquet   # add Map
 ```
 
 Python tooling is **uv** only (`pyproject.toml`, `uv.lock`). Downloads are cached in `data/bronze/`
-(gitignored); scored data in `data/silver/` (gitignored); web outputs in `web/data/`. The run ends
+(gitignored); scored data in `data/silver/` (gitignored); gold web outputs in `web/data/` (gitignored on `main`; published only on the `gh-pages` branch, restore steps in `.gitignore`). The run ends
 with a self-check printout. Mapillary poles: `MAPILLARY_TOKEN=... uv run python -m pipeline.pull_mapillary_poles`
 (token from the environment only; never commit it).
 
