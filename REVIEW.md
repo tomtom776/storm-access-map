@@ -424,3 +424,122 @@ Small data change, checked by the orchestrator rather than a separate reviewer a
 - Route poles: median 23, max 51 (was 0). 101 Avenue of Oaks: 14. Levels 42.4% low / 50.4% moderate / 7.3% high.
 - App, poles step for 101 Avenue of Oaks: card "14 power poles within reach", dots drawn, 0 console errors. meta.json lists Mapillary's last-seen range and caveats; the "different years" note now includes the poles.
 - Open: the card says "power poles" but Mapillary does not separate power from phone/cable poles (wording change queued for the UX plan).
+
+## Round 8 — Redesign batch — 2026-12-13
+Independent review of commits 08e2ffd, a179e96 (pipeline + gold) and 226bf50 (web) against `docs/redesign-plan.md` (incl. "Thomas's choices"), `docs/ux-addendum.md` (tone) and `docs/contract.md` "Redesign changes". Public MAAPNext flood polygons are Thomas's decision and are not a finding. Evidence is in `/tmp/claude-0/s/261542117081/scratchpad/review_r8/` (named below without the folder).
+
+### What was checked
+- **Pipeline.** `bash pipeline/run.sh --skip-bronze` was run twice; afterwards `git checkout -- web/data`. I compared `routes.json` with commit 295e2e6. I decoded and checked flood_pieces, canopy tiles, route_trees, places/addresses `nearest` and buildings `height_m`, and grepped for the naming.
+- **App.** `uv run python web/serve.py 8765` ran in the background and was stopped at the end. With Playwright I ran a desktop (1366×860) and an iPhone 13 walk for 101 Avenue of Oaks, two random homes (seeded draw: 516 Fairbanks St, 413 Gale St) and 718 North Loop East. Each walk went landing → search → every story step → free map. For 101 Avenue of Oaks it also covered all 5 modes, scale-aware legends at z13/z15.5, the PDF, Start over and the info panel. I also tested:
+  - browse → click a home;
+  - the real Export button, with print stubbed;
+  - reduced motion;
+  - phone framing (48 checks, map key closed and open);
+  - a blocked OpenFreeMap host and a blocked sprite only;
+  - card counts against the data for 10 homes;
+  - 3 PDFs.
+- **Visual.** I read the palette (CSS variables, getComputedStyle), `document.fonts`, the map text fonts and all hex colors in css/js/style/icons, and ran `web/tools/check_colors.py`. I looked at the screenshots by eye.
+- **Publishing.** I ran `bash web/build_site.sh`, built the preview into a scratch folder, served it with `python3 -m http.server` and loaded it once. I scanned the git history for secrets.
+
+### Results (passing)
+- **Pipeline: PASS.** Both runs exit 0. The rerun is byte-stable: md5 differs only for `meta.json` (`built_at`). `routes.json` is byte-identical to 295e2e6. The route-end check passes.
+- **flood_pieces: PASS.**
+  - 14,201 pieces; every `block_id` is in `blocks_scored`.
+  - No piece and no per-block sum is longer than its block (max ratio 1.0000).
+  - No duplicate block×zone; the shortest piece is 0.50 ft.
+  - Lengths match `block_flood_zone` within 0.27 ft. The only extra rows there are 24 pieces under 0.5 ft, dropped by rule.
+  - The tiles have `block_id`, `zone`, `on_route` at z10–16.
+- **canopy.pmtiles: PASS.**
+  - 342 PNG tiles, z12–16, bounds = BBOX, CC BY 4.0 attribution.
+  - Decoded 4 tiles (z12/14/16): every non-transparent pixel is (79,122,58), alpha ∈ {0, 70…210 step 10}.
+  - 0 pixels below 3 m with alpha, and 0 pixels at or above 3 m transparent (checked against an independent read of the EPSG:3857 CHM).
+- **route_trees: PASS.** 493 unique crowns. For each of the 851 routes, the features listing it equal `counts.trees` (0 mismatches; sum 11,748 = 11,748).
+- **Places: PASS on structure.**
+  - Every home has 3 gas and 2 supermarkets, sorted. Straight-line `dist_ft` is within 30 ft of an independent haversine and is truly the nearest.
+  - The 40 supermarkets are all real big-format brands (Aldi, Fiesta Mart, Food Town, H-E-B, Kroger, Randalls, Sellers Bros, Sprouts, Target, Trader Joe's, Walmart, Whole Foods Market). None is a corner store.
+  - Lindale homes use only Fiesta Mart (4114 Fulton St; 1020 Quitman St) and Walmart (4412 North Fwy). The farthest nearest supermarket is 6,081 ft.
+  - See finding 1 for gas.
+- **buildings `height_m`: PASS.** The field is present at z13–16 (0–42.6 m). 92.3% come from Overture height, 34 from floors, 4,020 default to 6 m.
+- **Naming: PASS** in the pipeline log ("road hierarchy") and in the web UI. `grep -ri criticality web/` finds only a code comment in `tools/make_fixtures.py`.
+- **Landing copy: PASS (exact).** "HOUSTON POST-STORM ROUTE PLANNER" / "What's between you and your route out after a storm?" / "Enter a home address to find your route out of a neighborhood and what hazards to be aware of." / "Or browse the map and select a home" (`desk_00_landing.png`).
+- **Browse: PASS.** It opens the free map at Lindale Park (z15.3) with "Click a home to plan its route out." and clickable home dots. Clicking 320 Kelley St starts that home's story at "Starting point", pitch 60 (`desk_browse_1_zoomed.png`, `desk_browse_2_clicked.png`). There is no neighborhood picker.
+- **Story order: PASS.** Starting point (exact copy, title = address) → Your route out → Flood → Utility poles → Trees → Total exposure → Fuel and food → Explore. There is no buildings card.
+- **Camera: PASS.** Pitch 60 at the start (bearing home → route end), a fly-along that ends at pitch 40, pitch 10 at the hazard steps, then flat. With reduced motion every step is pitch 0 / bearing 0 (`desk_reduced_*.png`).
+- **Flood: PASS.** Street pieces are colored by zone over soft zone fills (`desk_aoaks_2_flood.png`).
+- **Poles: PASS** on wording ("utility poles") and the CenterPoint line.
+- **Trees: PASS.** Canopy raster plus counted-tree dots (`desk_aoaks_4_trees.png`).
+- **Finale: PASS.** 3 pumps (coffee square) and 2 baskets (green circle), with distinct icons. The on-ramp symbol is replaced by the route-end arrow "To I-610".
+- **Route look: PASS.** House icon. The route is a 3 px coffee line with an amber glow below the street colors, and the exposure color stays visible.
+- **Legends: PASS.** Poles at z13 show "Zoom in to see all utility poles"; at z15.5 they show "Other utility pole" and "Home: click…".
+- **Free map: PASS.**
+  - The segmented control has Total exposure checked by default and Road hierarchy last.
+  - The Start over and Export bubbles work: Start over goes back to the landing with the home cleared, and Export fires print once with a map snapshot.
+  - There is no replay link.
+- **Info panel: PASS.** It credits HCFCD MAAPNext "terms pending", Mapillary (CC BY-SA 4.0) and Meta/WRI (CC BY 4.0). It keeps "exposure, not a prediction", the different-years note and the road hierarchy explanation.
+- **PDF: PASS on format.** It is 1 Letter page (612×792) for all 3 homes, with Fraunces and Work Sans embedded and no sources panel. It contains the palette, exposure streets, flood areas, canopy tint, house, 3 gas + 2 supermarkets, directions, legend and safety footer.
+- **Card numbers: PASS** against routes.json/addresses.json for all 4 homes:
+  - 101 AoO: 1,000 ft, 14 poles, 1 tree, "about 520 ft" High; Shell/Valero/Chevron 0.5 mi; Fiesta 1.0 mi; Walmart 1.3 mi.
+  - Gale: 0.6 mi, 35 poles, 27 trees, 890 ft High, "3 blocks … high exposure" (verified against blocks_scored).
+  - Fairbanks: 23 / 23 / 1,880 ft Moderate.
+- **Console: 0 errors** in every normal run (8 walks, browse, reduced motion, PDFs, preview). The only errors are the expected `ERR_FAILED` when OpenFreeMap is deliberately blocked.
+- **Palette and fonts: PASS.** CSS vars --paper #F4ECDD, --coffee #3B2A20, --ochre #D9A62E, --pencil #8A8175. Body bg rgb(244,236,221), text rgb(59,42,32). Fonts loaded: "Fraunces 600", "Work Sans 400" and "Work Sans 600". All map text uses Work Sans Regular/SemiBold. There are no purple or orange hexes left; #E8B04A is the specified glow.
+- **Look by eye: mostly calm and coherent.** The 3D start is attractive and labels read well. The weak spots are the clutter where gas, route end and home meet, and the PDF (findings 1, 2, 10).
+- **Colorblind check:** within-ramp separation is fine (exposure ≥ 15.9, flood ≥ 10.7). See finding 5 for across-ramp separation and contrast.
+- **Publishing: PASS.**
+  - `site/` is 37.5 MB (< 1 GB); the largest file is buildings.pmtiles at 9.3 MB; 0 fixtures and 0 `private/`.
+  - The preview builder works (78.4 MB, 0 `.pmtiles`, `TILE_PROBE_EXT = '.tiles.json'`). Served with `http.server`, the trees step renders canopy, flood, buildings and roads with 0 errors and 0 4xx (`preview_trees.png`).
+  - Git history (35 commits): no secrets or tokens. The only parquet files are `datasets/` public data.
+- **Basemap blocked: PASS.** The app is ready in 0.5 s on a paper background with a toast, and all our layers draw (`desk_blocked_basemap_flood.png`). With only the sprite blocked, the map is fine (`desk_blocked_sprite.png`).
+- **Phone framing: PASS (tight at the route step).**
+  - In 42/48 checks the home and exit are well above the card top.
+  - In the other 6 (route summary step), the home point is 8–18 px above the card and the route's lowest point is 3–12 px above it, so it is visible but tight.
+  - Map key open/closed does not hide the home.
+- **Privacy:** 0 requests to `private/` or `fixtures/`. The only external host is `tiles.openfreemap.org`. See finding 7.
+
+### Failures
+1. **major: the "3 nearest gas stations" are often 2 stations.** Exxon and "STAR STOP # 68" are the same station at 102 Cavalcade St (identical point). This affects **314 of 851 homes (37%)**, including random home 413 Gale. Its card reads "Gas: Exxon 0.4 mi west / Gas: STAR STOP # 68 0.4 mi west". On the map the two pumps are stacked, one label is dropped and they cover the "To I-45" route end (`crop_gale_finale.png`, `desk_gale_6_finale.png`, `pdf_gale-1.png`).
+   - The gas pool has 138 pairs within 40 m (e.g. Exxon/Honey Farms, Chevron/Exxon at 5505 Lockwood).
+   - It also has non-stations: "Airline and Gulf Bank", "Electric Charging Station", "Charge Up 35".
+   - Supermarkets are deduped within 650 ft (D89), but gas is not. Plan §4 is not met for those homes.
+2. **major: the PDF field map does not show the home and route legibly.**
+   - **413 Gale St:** the "Your home" label is clipped at the top edge of the map image (`pdfzoom_gale_top2-1.png`). The route line is hidden under the 35 pole dots, and the gas pumps overlap the "To I-45" arrow.
+   - **101 Avenue of Oaks:** the house icon and the route-end arrow cover the whole 1,000 ft route, and "Your home" overlaps the Shell pump (`pdfzoom-1.png`).
+   - The plan (§5) asks for the route as a glow under the hazard coloring, pole dots along the route and a highlighted house. The framing (`fitBounds` on the places box, padding 50 px) leaves no room for the home label and does not keep the route readable.
+3. **major: STATUS.md was not updated, and its privacy text is now false.** The plan ("Thomas's choices": "README/STATUS privacy text rewritten"; Files list) requires the rewrite. STATUS.md still says:
+   - "The polygons are never committed or published";
+   - "add ?flood=1 to see the private MAAPNext polygons";
+   - "The Pages build is 19 MB, with no flood polygons";
+   - "criticality/exposure toggle";
+   - a story with a buildings step and an on-ramp finale.
+   This handoff document now contradicts what is published.
+4. **minor: highlighted pole dots do not match the card count.** In 10 of 10 homes checked there are more dots than the card says: 14 vs 18 (101 AoO), 23 vs 25, 35 vs 36, 31 vs 35… The card says "14 utility poles within reach" and the legend calls every highlighted dot "within reach of your route". D100 accepts this, but the reason is weak: the pipeline already ships `route_trees.geojson` for the same purpose, and trees match exactly.
+5. **minor: the color check skips what the plan asks.**
+   - The plan wants flood colors that "differ from the exposure ramp", but `check_colors.py` never compares the two. The pairs are dE00 6.8 (100-yr #C0503D vs high #A6432D) and 8.0 (500-yr #E8C35A vs moderate #D9A62E), below the producers' own rejection level (tritan 6.5 was rejected).
+   - The glow #E8B04A vs moderate #D9A62E is dE00 4.1 (3.3 tritan), so under moderate streets the glow merges with them.
+   - Contrast on paper is low for the 500-yr zone (1.44:1), ochre (1.89:1) and sage (1.93:1), but "contrast on paper" is claimed as checked.
+6. **minor: legend rows for things that are not drawn (718 North Loop East).** The poles and trees story legends and the PDF legend list "Utility pole within reach of your route" and "Tree counted along your route", but there is no route (`fieldmap_nloop718.pdf`). Round 6 had a clean 718 PDF legend, so this is a small regression.
+7. **minor: the public info panel and meta.json name the owner.** The text is "Zone polygons published on this site by Thomas's decision (2026-12-13)…" (`desk_11_info.png`). The same list also has a "Power poles — OpenStreetMap (via Overpass) … (date null)" row, which contradicts the "utility poles" wording and leaks a raw null.
+8. **minor: README.md is not renamed.** Its title is still "Storm access map (Houston GIS capstone)"; plan §1 puts the name in the README.
+9. **minor: no canopy in the 3D scene.** The plan ("tilted view with extruded buildings and canopy"; §6 "canopy as soft green drape") is not met: canopy appears only in the trees step and Trees mode, never in the pitched start or route views (`desk_aoaks_0_start.png`, `desk_aoaks_1_route.png`). D98 does not record this.
+10. **minor: label and icon collisions.**
+   - "To I-610"/"To I-45" text is crossed by hazard lines (`phone_aoaks_key_open_flood.png`).
+   - The 718 house sits on the Shell pump: that "home" is the Shell station's own address, 40 ft away (`desk_nloop718_6_finale.png`).
+   - Stacked pumps (finding 1).
+11. **nit:**
+   - `build_artifact_preview.py` treats any argument as the output folder and `rmtree`s it if it exists (`--help` created `./--help` in the repo; I deleted it).
+   - `route_trees` `tree_id` is an int, but the contract says string.
+   - 1 building has `height_m` 0 (Overture height 0 is kept).
+   - Unused supermarket rows look wrong: Walmart at 1001 Avenida de las Americas (the convention center), and two Food Towns with the same address 2.5 km apart.
+   - The flood card repeats its count in the first sentence.
+   - On phones the route summary view is small (route about 90 px tall).
+
+### Plan items not met
+- §4 gas: 3 distinct nearest stations (finding 1).
+- §5 PDF: route glow and pole dots legible, house highlighted (finding 2).
+- "Thomas's choices": STATUS privacy text rewritten (finding 3).
+- §1 name in README (finding 8).
+- "Thomas's choices" / §6 canopy in the 3D view (finding 9).
+- Flood colors checked against the exposure ramp (finding 5).
+
+### Verdict: **FAIL**
+3 major findings (1–3). Everything else in the batch matches the plan, with 0 console errors, byte-stable gold and unchanged routes. The fixes needed are small: dedupe gas stations (and filter out non-stations), reframe the PDF so the house label and the route are clear, and rewrite STATUS.md (and the README title).
