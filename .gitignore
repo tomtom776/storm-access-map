@@ -1,14 +1,16 @@
 .venv/
 __pycache__/
 data/
+web/data/
 web/private/
 site/
 node_modules/
 .env
 *.log
 
-# web/data holds the published gold files (the line above would otherwise ignore it)
-!web/data/
+# Gold outputs (web/data) are built by the pipeline and published only on the gh-pages branch,
+# not kept on main (medallion rule: code on main, gold on the site, bronze/silver local only).
+# Restore them without rerunning the pipeline: mkdir -p web/data && git archive origin/gh-pages data | tar -x --strip-components=1 -C web/data
 
 # regenerate with pipeline/pull_houston_utility_poles.py
 datasets/houston_utility_poles_raw.parquet
