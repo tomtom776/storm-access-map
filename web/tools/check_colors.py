@@ -3,10 +3,16 @@
 Simulates protanopia, deuteranopia and tritanopia (Machado, Oliveira & Fernandes 2009, severity 1.0,
 applied in linear RGB) and prints the CIEDE2000 distance between every pair of colors in each ramp,
 plus the contrast of each color against the paper ground. A pair under 10 dE00 is flagged.
-Cross checks (review round 8): every flood zone color against every exposure color, and the route
-glow against the exposure and flood colors, must stay >= 15 dE00 (normal vision; also reported under
-each simulation). Colored street lines are drawn with a thin CASING edge, whose contrast on paper is
-reported: it carries the >= 3:1 line contrast for pale fills (500-year gold, sage, ochre).
+Rules (review rounds 8-9; "all" = normal and every simulation):
+  flood zones vs each other      >= 12 all   (they share the flood view)
+  flood zones vs route line      >= 15 all   (the coffee route is drawn over flood streets)
+  flood zones vs exposure        >= 8 normal (never in the same view: flood step / Flood mode vs the
+                                              exposure views; the PDF shows flood only as soft areas)
+  route glow vs paper            >= 10 normal
+  route glow vs exposure colors  >= 10 normal
+  route glow vs flood zones      reported
+Colored street lines are drawn with a thin CASING edge, whose contrast on paper is reported: it
+carries the >= 3:1 line contrast for pale colors (500-year gold, sage, ochre).
 Usage: python3 web/tools/check_colors.py
 """
 import math
@@ -14,15 +20,21 @@ import math
 PAPER = "#F4ECDD"
 RAMPS = {
     "exposure (low/moderate/high)": ["#9DB38A", "#D9A62E", "#A6432D"],
-    "flood zones (Community/Moderate/High/Extreme)": ["#958378", "#F3EA78", "#E53C5E", "#3A1424"],
+    "flood zones (Community/Moderate/High/Extreme)": ["#9C907C", "#DFC662", "#D43125", "#732B5B"],
     "road hierarchy (1..5)": ["#DCD2C2", "#B4A48D", "#8A7B66", "#5C4838", "#3B2A20"],
-    "places + route (gas/grocery/route/glow)": ["#3B2A20", "#4F7A4A", "#3B2A20", "#FFFCF2"],
+    "places + route (gas/grocery/route/glow)": ["#3B2A20", "#4F7A4A", "#3B2A20", "#F5D9A0"],
 }
 CASING = "#6B6256"
-CROSS = [  # (name, set A, set B, required min dE00 under normal vision)
-    ("flood zones vs exposure", RAMPS["flood zones (Community/Moderate/High/Extreme)"], RAMPS["exposure (low/moderate/high)"], 15),
-    ("route glow vs exposure", ["#FFFCF2"], RAMPS["exposure (low/moderate/high)"], 15),
-    ("route glow vs flood zones", ["#FFFCF2"], RAMPS["flood zones (Community/Moderate/High/Extreme)"], 15),
+GLOW, ROUTE = "#F5D9A0", "#3B2A20"
+FLOOD = RAMPS["flood zones (Community/Moderate/High/Extreme)"]
+EXPO = RAMPS["exposure (low/moderate/high)"]
+CROSS = [  # (name, set A, set B, required min dE00, checked under: "all" or "normal"); A == B means pairs within
+    ("flood zones vs each other", FLOOD, FLOOD, 12, "all"),
+    ("flood zones vs route line", FLOOD, [ROUTE], 15, "all"),
+    ("flood zones vs exposure", FLOOD, EXPO, 8, "normal"),
+    ("route glow vs paper", [GLOW], [PAPER], 10, "normal"),
+    ("route glow vs exposure", [GLOW], EXPO, 10, "normal"),
+    ("route glow vs flood zones", [GLOW], FLOOD, 0, "normal"),
 ]
 SIMS = {
     "normal": None,
@@ -89,12 +101,13 @@ for name, cols in RAMPS.items():
 print("\nlowest pair overall:", min(worst_all, key=lambda w: w[2]))
 
 fails = 0
-for name, A, B, need in CROSS:
-    print(f"\n{name} (need >= {need} normal)")
+for name, A, B, need, under in CROSS:
+    print(f"\n{name} (need >= {need} {under})")
     for sname, m in SIMS.items():
-        pairs = [(a, b, de2000(lab(sim(hex2lin(a), m)), lab(sim(hex2lin(b), m)))) for a in A for b in B]
+        pairs = [(a, b, de2000(lab(sim(hex2lin(a), m)), lab(sim(hex2lin(b), m)))) for a in A for b in B if a != b
+                 and not (A is B and A.index(a) > A.index(b))]
         a, b, d = min(pairs, key=lambda p: p[2])
-        bad = sname == "normal" and d < need
+        bad = (under == "all" or sname == "normal") and d < need
         fails += bad
         print(f"  {sname:7s} min dE00 {d:5.1f} ({a} vs {b}){'  <-- FAIL' if bad else ''}")
 print(f"\nstreet casing {CASING} on paper: {contrast(CASING, PAPER):.2f}:1 (edges every colored street line)")

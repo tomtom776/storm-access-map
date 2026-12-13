@@ -50,16 +50,21 @@ scripts and range requests there.
 **Look** ("Drafting table"): paper `#F4ECDD`, coffee `#3B2A20`, ochre `#D9A62E`, pencil `#8A8175`;
 Fraunces 600 headings and Work Sans text, self-hosted. The basemap is our own style
 (`basemap/style.json`) on OpenFreeMap vector tiles, recolored, with Work Sans map labels from
-self-hosted glyph PBFs (`fonts/glyphs/`). Exposure ramp sage / ochre / brick; flood zones deep
-plum-oxblood (floodway) / crimson (100-year) / pale gold (500-year) / taupe (community), each at least
-15 dE00 from every exposure color. Colored street lines have a thin dark edge for contrast on paper.
+self-hosted glyph PBFs (`fonts/glyphs/`). Exposure ramp sage / ochre / brick; flood zones aubergine
+`#732B5B` (floodway) / vermilion brick-red `#D43125` (100-year) / mustard-gold `#DFC662` (500-year) /
+taupe-tan `#9C907C` (community): at least 12 dE00 apart from each other and 15 from the route line under
+every simulated color-vision deficiency. Flood and exposure colors are never shown in the same view
+(separate steps, modes and legends; the PDF shows flood only as soft areas under exposure streets), so
+flood vs exposure only needs 8 dE00 (normal vision). Colored street lines have a thin dark edge for contrast on paper.
 Colors, cross pairs and contrast are checked with `tools/check_colors.py` (also under simulated
 color-vision deficiencies).
 
 **Route drawing** (`routes.json`, contract round 3): a short connector from the home to the snapped
 point, then `first_leg`, then the driven whole blocks `blocks[0 .. n-2]`; the last element of `blocks`
 is the exit block (the destination, not driven). The route is a 3 px coffee line over a soft glow
-drawn *below* the street colors as a light cream halo, so hazard colors stay visible; the end gets an arrow and "To I-610".
+drawn *below* the street colors as a soft pale-honey halo `#F5D9A0` (at least 10 dE00 from the paper
+and from the ochre "moderate" streets), so hazard colors stay visible; the end gets an arrow and "To I-610",
+placed on the side with the fewest streets and places under it.
 
 Wording follows `docs/ux-addendum.md`: exposure, "watch for", possible not certain. No road is
 ever drawn as closed or impassable.

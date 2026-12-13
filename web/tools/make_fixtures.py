@@ -322,7 +322,7 @@ def build():
              "license": "CC BY 4.0", "note": "Fixture: tree exposure values are synthetic."},
             {"name": "MAAPNext flood hazard zones", "provider": "Harris County Flood Control District",
              "url": "https://www.maapnext.org/", "date": "fixture", "license": "Terms pending",
-             "note": "Fixture: zone areas are invented bands. Published by Thomas's decision (2026-12-13), terms pending."},
+             "note": "Fixture: zone areas are invented bands. Published as a project decision while HCFCD terms are pending (2026-12-13)."},
             {"name": "Power poles", "provider": "OpenStreetMap contributors; Overture Maps",
              "url": "https://www.openstreetmap.org/copyright", "date": "fixture", "license": "ODbL",
              "note": "Potential hazard only (watch for). Fixture: positions are synthetic."},

@@ -19,7 +19,7 @@ const isPhone = () => window.innerWidth <= 640;
 const PAPER = '#F4ECDD';
 const COFFEE = '#3B2A20';
 const PENCIL = '#8A8175';
-const GLOW = '#FFFCF2';      // light cream halo: clearly apart from the ochre "moderate" streets (D107)
+const GLOW = '#F5D9A0';      // pale honey halo: apart from paper and from the ochre "moderate" streets (D119)
 const CASING = '#6B6256';    // thin dark edge on colored streets: >= 3:1 on paper even for pale colors
 const GROCERY = '#4F7A4A';
 const QUIET = '#CFC2AB';      // streets when no hazard is shown
@@ -38,10 +38,10 @@ const EXPO = [
   { level: 'high', label: 'High', color: '#A6432D' },
 ];
 const FLOOD_ZONES = [
-  { zone: 'Extreme', color: '#3A1424', label: 'Floodway (extreme risk)' },
-  { zone: 'High', color: '#E53C5E', label: '100-year zone (high risk)' },
-  { zone: 'Moderate', color: '#F3EA78', label: '500-year zone (moderate risk)' },
-  { zone: 'Community', color: '#958378', label: 'Community flooding' },
+  { zone: 'Extreme', color: '#732B5B', label: 'Floodway (extreme risk)' },
+  { zone: 'High', color: '#D43125', label: '100-year zone (high risk)' },
+  { zone: 'Moderate', color: '#DFC662', label: '500-year zone (moderate risk)' },
+  { zone: 'Community', color: '#9C907C', label: 'Community flooding' },
 ];
 const TREE_RAMP = [0, '#E3E6CF', 50, '#A9BE8C', 80, '#5E7D4A', 100, '#2F4A2A'];
 const CANOPY = 'rgba(79,122,58,.45)';
@@ -305,9 +305,9 @@ function addLayers(map) {
     map.addSource('flood', { type: 'vector', url: tileUrl('flood'), attribution: 'Flood zones: HCFCD MAAPNext (terms pending)' });
     const fc = ['match', ['get', 'zone']];
     for (const z of FLOOD_ZONES) fc.push(z.zone, z.color);
-    fc.push('#F3EA78');
+    fc.push('#DFC662');
     map.addLayer({ id: 'flood-fill', type: 'fill', source: 'flood', 'source-layer': 'flood', layout: hidden,
-      paint: { 'fill-color': fc, 'fill-opacity': ['match', ['get', 'zone'], 'Moderate', 0.5, 'Extreme', 0.22, 0.28], 'fill-antialias': false } }, before);
+      paint: { 'fill-color': fc, 'fill-opacity': ['match', ['get', 'zone'], 'Moderate', 0.38, 'Extreme', 0.22, 0.28], 'fill-antialias': false } }, before);
   }
 
   map.addSource('areas', { type: 'geojson', data: state.areas });
@@ -317,8 +317,8 @@ function addLayers(map) {
   map.addSource('roads', { type: 'vector', url: tileUrl('roads'),
     attribution: 'Scores: Houston Post-Storm Route Planner (Overture Maps, City of Houston, Meta/WRI, HCFCD, Mapillary, OSM)' });
   map.addSource('leg', { type: 'geojson', data: emptyFC() });
-  // Route glow: a light cream halo BELOW the street colors (D97, D111), so hazard colors stay readable on top of it.
-  const glow = { 'line-color': GLOW, 'line-width': zw(12, 24, 42), 'line-blur': zw(2, 4, 7), 'line-opacity': 0.95 };
+  // Route glow: a soft pale-honey halo BELOW the street colors (D97, D119), so hazard colors stay readable on top of it.
+  const glow = { 'line-color': GLOW, 'line-width': zw(12, 24, 42), 'line-blur': zw(2, 4, 7), 'line-opacity': 0.9 };
   map.addLayer({ id: 'route-glow', type: 'line', source: 'roads', 'source-layer': 'blocks', filter: NONE, layout: rl, paint: glow }, before);
   map.addLayer({ id: 'leg-glow', type: 'line', source: 'leg', layout: rl, paint: glow }, before);
 
@@ -378,7 +378,7 @@ function addLayers(map) {
   // Points drawn in the canvas (so they also appear in the PDF): home, route end, gas, groceries.
   map.addSource('pts', { type: 'geojson', data: emptyFC() });
   const kind = (k) => ['==', ['get', 'kind'], k];
-  map.addLayer({ id: 'pts-icon', type: 'symbol', source: 'pts', filter: ['all', ['!', kind('home')], ['!', kind('exit')]],
+  map.addLayer({ id: 'pts-icon', type: 'symbol', source: 'pts', filter: ['all', ['!', kind('home')], ['!', kind('exit')], ['!', kind('edge')]],
     layout: { 'icon-image': ['match', ['get', 'kind'], 'grocery', 'rp-basket', 'rp-pump'], 'icon-size': 0.8,
       'icon-pitch-alignment': 'viewport', 'icon-allow-overlap': true, 'symbol-sort-key': ['get', 'prio'],
       'text-field': ['get', 'label'], 'text-font': FONT_BOLD, 'text-size': 12.5, 'text-max-width': isPhone() ? 9 : 12,
@@ -386,12 +386,15 @@ function addLayers(map) {
       'text-radial-offset': 1.15, 'text-justify': 'auto', 'text-optional': true, 'text-padding': 3 },
     paint: { 'text-color': COFFEE, 'text-halo-color': PAPER, 'text-halo-width': 3 } });
   // Route end above the pumps (drawn on top, placed first); a wide paper halo keeps hazard lines off its text.
-  map.addLayer({ id: 'exit-icon', type: 'symbol', source: 'pts', filter: kind('exit'),
+  // The anchor is chosen in declutter() (the side with the fewest streets, places and labels under it, D121);
+  // the text always shows and is placed before the places, whose labels give way to it.
+  map.addLayer({ id: 'exit-icon', type: 'symbol', source: 'pts', filter: ['any', kind('exit'), kind('edge')],
     layout: { 'icon-image': 'rp-arrow', 'icon-size': 0.95, 'icon-rotate': ['coalesce', ['get', 'rot'], 0], 'icon-rotation-alignment': 'map',
       'icon-pitch-alignment': 'viewport', 'icon-allow-overlap': true,
-      'text-field': ['get', 'label'], 'text-font': FONT_BOLD, 'text-size': 12.5,
-      'text-variable-anchor': ['left', 'right', 'top', 'bottom'], 'text-radial-offset': 1.2, 'text-justify': 'auto', 'text-optional': true, 'text-padding': 4 },
-    paint: { 'text-color': COFFEE, 'text-halo-color': PAPER, 'text-halo-width': 3.5 } });
+      'text-field': ['get', 'label'], 'text-font': FONT_BOLD, 'text-size': 12.5, 'text-allow-overlap': true,
+      'text-anchor': ['coalesce', ['get', 'anchor'], 'left'], 'text-offset': ['coalesce', ['get', 'off'], ['literal', [1.2, 0]]],
+      'text-justify': 'auto', 'text-padding': 4 },
+    paint: { 'text-color': COFFEE, 'text-halo-color': PAPER, 'text-halo-width': 5 } });
   map.addLayer({ id: 'home-icon', type: 'symbol', source: 'pts', filter: kind('home'),
     layout: { 'icon-image': 'rp-house', 'icon-size': 1, 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-anchor': 'bottom', 'icon-offset': [0, 4],
       'text-field': ['coalesce', ['get', 'hlabel'], 'Your home'], 'text-font': FONT_BOLD, 'text-max-width': 12, 'text-size': 14, 'text-allow-overlap': true,
@@ -502,7 +505,16 @@ function setPoints(kinds) {
       ...hp });
   }
   if (a && r && kinds.includes('exit') && Array.isArray(r.exit_lonlat) && !zeroRoute(r)) add('exit', r.exit_lonlat, { label: exitTo(r.exit), prio: 1, rot: exitBearing(r) });
-  places.forEach(([kind, g], i) => { if (!nextDoor.includes(places[i])) add(kind, [g.lon, g.lat], { label: g.name, prio: 2 + i }); });
+  const far = new Set(state.printFar || []); // print only: supermarkets too far out to frame get an edge arrow (D120)
+  places.forEach(([kind, g], i) => {
+    if (nextDoor.includes(places[i])) return;
+    if (far.has(g)) {
+      const e = edgePoint([a.lon, a.lat], [g.lon, g.lat]);
+      if (e) add('edge', e.c, { label: `${g.name} ${dist(g.dist_ft ?? metres([a.lon, a.lat], [g.lon, g.lat]) * 3.281)}`, prio: 1.5, rot: e.rot });
+      return;
+    }
+    add(kind, [g.lon, g.lat], { label: g.name, prio: 2 + i });
+  });
   // Same brand at (nearly) the same spot: draw one.
   const out = feats.filter((f, i) => !feats.slice(0, i).some((g) => g.properties.kind === f.properties.kind && metres(g.geometry.coordinates, f.geometry.coordinates) < 25));
   state.ptsArgs = kinds;
@@ -510,13 +522,57 @@ function setPoints(kinds) {
   state.map.getSource('pts').setData({ type: 'FeatureCollection', features: out });
   state.ptsKinds = new Set(out.map((f) => f.properties.kind));
 }
+/** Where the line from the home toward an off-map place leaves the view (inset), and its bearing. */
+function edgePoint(home, place) {
+  const map = state.map, cv = map.getCanvas();
+  const W = cv.clientWidth, H = cv.clientHeight, ix = 60, iy = 48;
+  const h = map.project(home), p = map.project(place);
+  const dx = p.x - h.x, dy = p.y - h.y;
+  let t = 1;
+  if (dx > 0) t = Math.min(t, (W - ix - h.x) / dx); else if (dx < 0) t = Math.min(t, (ix - h.x) / dx);
+  if (dy > 0) t = Math.min(t, (H - iy - h.y) / dy); else if (dy < 0) t = Math.min(t, (iy - h.y) / dy);
+  if (!(t > 0)) return null;
+  const ll = map.unproject([h.x + dx * t, h.y + dy * t]);
+  return { c: [ll.lng, ll.lat], rot: (bearing(home, place) - map.getBearing() + 360) % 360 };
+}
+/** Route-end (and edge-arrow) text: of eight sides of the arrow, take the one whose text box covers the
+ *  fewest drawn streets and placed icons/labels and stays on the map; the box then becomes an obstacle,
+ *  so places are pushed off it (D121). */
+function placeEndLabel(f, at, r, placed) {
+  const map = state.map, cv = map.getCanvas();
+  const W = cv.clientWidth, H = cv.clientHeight;
+  const fs = state.exporting || (state.iconScale || 1) < 1 ? 15 : 12.5;
+  const tw = String(f.properties.label || '').length * fs * 0.6 + 8, th = fs * 1.3 + 6;
+  const g = (r + 5) / fs, d = g * 0.75;
+  const cands = [['left', [g, 0]], ['right', [-g, 0]], ['top', [0, g]], ['bottom', [0, -g]],
+    ['top-left', [d, d]], ['bottom-left', [d, -d]], ['top-right', [-d, d]], ['bottom-right', [-d, -d]]];
+  const lineLayers = ['roads', 'route-line', 'leg-line', 'flood-pieces'].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
+  let best = null;
+  cands.forEach(([an, off], i) => {
+    const ax = at.x + off[0] * fs, ay = at.y + off[1] * fs;
+    const x0 = an.endsWith('left') ? ax : an.endsWith('right') ? ax - tw : ax - tw / 2;
+    const y0 = an.startsWith('top') ? ay : an.startsWith('bottom') ? ay - th : ay - th / 2;
+    const box = [x0 - 3, y0 - 3, x0 + tw + 3, y0 + th + 3];
+    const outside = Math.max(0, -box[0]) + Math.max(0, box[2] - W) + Math.max(0, -box[1]) + Math.max(0, box[3] - H);
+    const hits = placed.filter((o) => (o.box
+      ? !(o.box[2] < box[0] || o.box[0] > box[2] || o.box[3] < box[1] || o.box[1] > box[3])
+      : o.x + o.r > box[0] && o.x - o.r < box[2] && o.y + o.r > box[1] && o.y - o.r < box[3])).length;
+    let streets = 0;
+    try { streets = new Set(map.queryRenderedFeatures([[box[0], box[1]], [box[2], box[3]]], { layers: lineLayers }).map((q) => q.properties?.block_id ?? q.layer.id)).size; } catch { /* layers not ready */ }
+    const score = outside * 5 + hits * 40 + streets * 6 + i * 0.5;
+    if (!best || score < best.score) best = { score, an, off, box };
+  });
+  f.properties.anchor = best.an;
+  f.properties.off = best.off;
+  placed.push({ box: best.box });
+}
 /** Icons never sit on each other: in screen space, at the current view, an icon that would overlap one
  *  already placed (home first, then the route end, then places by priority) is displaced just enough,
  *  with its label. Re-run after every camera move. */
 function declutter(feats) {
   const map = state.map;
   const k = state.iconScale || 1;
-  const size = { home: 20, exit: 13, gas: 13, grocery: 13 };
+  const size = { home: 20, exit: 13, edge: 13, gas: 13, grocery: 13 };
   const placed = [];
   const order = [...feats].sort((a, b) => (a.properties.prio ?? 9) - (b.properties.prio ?? 9));
   for (const f of order) {
@@ -542,6 +598,7 @@ function declutter(feats) {
       f.geometry = { type: 'Point', coordinates: [ll.lng, ll.lat] };
     }
     placed.push({ x: best.x, y: best.y, r });
+    if (kind === 'exit' || kind === 'edge') placeEndLabel(f, best, r, placed);
     if (kind === 'home') {
       // Keep places off the "Your home" label too (approximate text box from its anchor and offset).
       const fs = state.exporting || state.iconScale < 1 ? 16 : 14;
@@ -646,16 +703,27 @@ function routeBbox() {
   if (r && Array.isArray(r.exit_lonlat)) pts.push(r.exit_lonlat);
   return bboxOf(pts);
 }
-/** Home + route + places. print: only the nearest supermarket sets the frame (the second one is often
- *  1-2 miles out and would shrink the route; it stays in the directions list and on the map if in view). */
+/** Home + route + places. print: the nearest supermarket always sets the frame; another one joins it only
+ *  if it is within ~1 mile of that frame, otherwise it gets an arrow at the map edge pointing to it with
+ *  its distance (state.printFar), so every supermarket listed is also drawn (D120). */
 function nearestBbox({ print = false } = {}) {
   const a = state.selected;
   if (!a) return pilotBbox();
   const pts = [[a.lon, a.lat]];
   const r = curRoute();
   if (r && Array.isArray(r.exit_lonlat)) pts.push(r.exit_lonlat);
-  for (const g of [...asList(a.nearest?.gas).slice(0, 3), ...asList(a.nearest?.grocery).slice(0, print ? 1 : 2)]) pts.push([g.lon, g.lat]);
-  return unionBbox(bboxOf(pts), routeBbox());
+  const groc = asList(a.nearest?.grocery);
+  for (const g of [...asList(a.nearest?.gas).slice(0, 3), ...groc.slice(0, print ? 1 : 2)]) pts.push([g.lon, g.lat]);
+  let box = unionBbox(bboxOf(pts), routeBbox());
+  if (print) {
+    state.printFar = [];
+    for (const g of groc.slice(1)) {
+      const near = [Math.max(box[0], Math.min(g.lon, box[2])), Math.max(box[1], Math.min(g.lat, box[3]))];
+      if (metres(near, [g.lon, g.lat]) <= 1609) box = unionBbox(box, [g.lon, g.lat, g.lon, g.lat]);
+      else state.printFar.push(g);
+    }
+  }
+  return box;
 }
 function pilotBbox() { const p = pilotArea(); return p ? areaBbox(p) : null; }
 /** Starting point: a 60 degree view from the home toward the route end. */
@@ -1095,7 +1163,7 @@ function nearestLines() {
   else if (r) out.push({ icon: 'arrow', title: `${exitTo(r.exit)}: ${exitPlain(r.exit)}`, text: `${dist(r.length_ft)} along your route out, ${bearingWord(home, r.exit_lonlat || home)} of home` });
   const n = a.nearest || {};
   for (const g of asList(n.gas).slice(0, 3)) out.push({ icon: 'pump', title: `Gas: ${g.name}`, text: `${dist(g.dist_ft)} ${bearingWord(home, [g.lon, g.lat])} (${howOf('gas')})` });
-  for (const g of asList(n.grocery)) out.push({ icon: 'basket', title: `Supermarket: ${g.name}`, text: `${dist(g.dist_ft)} ${bearingWord(home, [g.lon, g.lat])} (${howOf('grocery')})` });
+  for (const g of asList(n.grocery)) out.push({ icon: 'basket', title: `Supermarket: ${g.name}`, text: `${dist(g.dist_ft)} ${bearingWord(home, [g.lon, g.lat])} (${howOf('grocery')})${(state.printFar || []).includes(g) ? '; off this map, the arrow at its edge points to it' : ''}` });
   return out;
 }
 
@@ -1187,9 +1255,8 @@ function fmtDateText(v) {
       return plausible(dt) ? dt.toLocaleDateString('en-US', { ...DATE_FMT, timeZone: 'UTC' }) : m;
     });
 }
-/** Public text: no person's name for the flood publishing call; no raw "null" dates; no retired sources. */
-const publicText = (t) => String(t ?? '').replace(/(published[^.]*?)\s*by Thomas['’]s decision/gi, '$1 as a project decision while HCFCD terms are pending')
-  .replace(/Thomas['’]s (decision|call)/gi, 'a project decision while HCFCD terms are pending');
+/** Public text: no raw "null" dates; no retired sources (meta.json wording comes from the pipeline). */
+const publicText = (t) => String(t ?? '');
 const nullish = (v) => v == null || v === '' || /^null$/i.test(String(v).trim());
 function fillInfo() {
   const m = state.meta;
@@ -1241,8 +1308,8 @@ function prepareExport() {
     map.fitBounds([[w - 0.0004, s - 0.0004], [e + 0.0004, n + 0.0004]], { padding: { top: 84, bottom: 64, left: 175, right: 175 }, maxZoom: 16.5, duration: 0 });
   }
   state.iconScale = 0.65;
-  setPoints(['exit', 'nearest']);
   state.exporting = true; // no re-placement on the restoring camera jump
+  setPoints(['exit', 'nearest']);
   const restore = () => {
     document.body.classList.remove('exporting');
     map.setPixelRatio(prevRatio);
@@ -1257,6 +1324,7 @@ function prepareExport() {
     map.setPaintProperty('poles-route', 'circle-stroke-width', 1.2);
     state.iconScale = 1;
     state.exporting = false;
+    state.printFar = null;
     if (map.getLayer('canopy')) map.setPaintProperty('canopy', 'raster-opacity', 0.6);
     setRoadPaint(prev.paint);
     if (state.phase === 'free') { setVis('homes', true); setPoints(state.selected ? ['exit', 'nearest'] : []); }
@@ -1276,11 +1344,12 @@ function prepareExport() {
     $('print-directions').insertAdjacentHTML('beforeend', `<li><strong>Watch for along your route out</strong>: ${esc(watchItems(c).join('; '))}.${c.flood_worst ? ` ${esc(FLOOD_ADVICE[c.flood_worst])}` : ''}</li>`);
   }
   $('print-legend').innerHTML = `<ul>${legendRows({ forPrint: true })}</ul>`;
-  return new Promise((res) => map.once('idle', () => {
+  // Place the labels again once the print view's tiles are drawn (route-end text avoids drawn streets).
+  return new Promise((res) => map.once('idle', () => { setPoints(['exit', 'nearest']); map.once('idle', () => {
     try { $('print-map').src = map.getCanvas().toDataURL('image/png'); } catch (e) { console.warn('[print] snapshot failed', e); }
     restore();
     res();
-  }));
+  }); }));
 }
 async function exportPDF() {
   await prepareExport();
