@@ -374,3 +374,44 @@ Verified with the reviewer's scripts (r5rev.js, r5extra.js, r5edge.js, r5kel.js;
 - **(d) Fixed.** The exit label has its own layer, placed on the side away from the route near the exit. On phones it reads "Way out: I-610 feeder" (one line).
 - **(e) Fixed.** 718 North Loop East: "On the I-610 feeder" / "Your home is right on North Loop East Frontage Road, the I-610 feeder, so you are already at freeway access." No route is drawn, and there is no 0 ft / 0 blocks / "drawn in orange", no route legend or checkbox, and no watch-for line in the PDF. The finale says "your home is right on it".
 - **(f) Done.** D56, D69 and D75 are marked superseded; D83 records the round-5 changes.
+
+## Round 6 — Final check (fresh clone + round 5 fixes) — 2026-12-13
+
+Reviewer: independent agent (did not see the producers' reasoning). Spec order: `docs/ux-addendum.md` > `docs/brief.md`; data contract `docs/contract.md`. Outputs: `/tmp/claude-0/s/261542117081/scratchpad/review_final/` (scripts in `scratchpad/rf/`: copies of r5rev/r5extra/r5edge/r5kel with output redirected, plus `cmp.py`, `blocks.py`, `b6.js`, `kel2.js`, `mk2.js`, `fresh.js`).
+
+### Part A — Reproducibility from a fresh clone
+- `git clone` of HEAD `5730396`: the clone had **no `data/` and no `web/private/`** (only the committed `web/data/`). `uv sync --locked` succeeded from `uv.lock` (0.7 s). tippecanoe v2.82.0 on PATH.
+- Ran `bash pipeline/run.sh` exactly as README.md says, with an empty `data/`, so every source was freshly downloaded: Overture 2026-11-18.0 (segments 16,369, connectors 22,071, addresses 52,621, poles 489, buildings 52,894, places 171), COH civic clubs 470 / super neighborhoods 88, canopy (2 z10 tiles, 2019-11-06), MAAPNext level 9 (1,368 tiles → 4,481 flood polygons). Overpass failed with a connection reset (known environment limit); the run warned and continued on Overture poles.
+- **Exit code 0. Runtime 274 s (4 min 34 s)**: bronze 220 s (MAAPNext ~2 min), silver + gold + tiles ~50 s. The self-check ran (R3 check: 0 routes whose last block != exit_id).
+- **Output comparison, clone `web/data/` vs the committed `web/data/`:**
+  - Byte-identical: `roads.pmtiles`, `buildings.pmtiles`, `routes.json`, `areas.geojson`, `all_areas.geojson`, `poles.geojson`, `onramps.geojson`.
+  - `roads.pmtiles` (z14 decode): 15,644 blocks in both; levels low 8,301 / moderate 6,645 / high 698; crit ranks 1: 11,145, 2: 968, 3: 2,689, 4: 2, 5: 840; `total_pct` p10/p50/p90/max 10.81 / 37.98 / 62.77 / 89.03, the same in both.
+  - routes 851 = 851 (one per home); length median 2,180 ft, max 3,750 ft, sum 1,831,857 ft in both. Sampled routes (e.g. r003a2c21d8 2,513 ft, 8 blocks, 17 trees, Moderate 1,913 ft) are identical.
+  - addresses 851 = 851, areas 41 = 41, all_areas 557 = 557, poles 481 = 481, places 138 = 138, onramps 5 = 5.
+  - Byte differences only in `addresses.json` (the key order inside `nearest`: `gas`/`grocery` swapped), `places.geojson` (feature order) and `meta.json` (`built_at` only). Compared after sorting, addresses and places are identical. Upstream data had not changed, so no data differences to explain.
+- Clone app: `uv run python web/serve.py 8081` (README allows a port argument). In Playwright: landing → typed "302 woodard" → 1 suggestion → story. Real data (no fixture banner), roads card "0.3 mi to North Loop East Frontage Road (I-610 feeder)", 0 console errors, 0 private/fixture requests (`FRESH_01_landing.png`, `FRESH_02_story.png`, `FRESH_03_roads.png`; looked at by eye: route, home and exit are correct). Then I stopped the server and **deleted the clone's `data/` and `web/private/` and the clone itself**; no MAAPNext file remains outside the original repo's gitignored `data/`.
+
+### Part B — Round 5 fixes (original repo, `uv run python web/serve.py` on 8000; stopped afterwards)
+- **(a) Tab order: PASS.** Focus starts on the intro card. Desktop: Tab walks intro → roads → buildings → flood → poles → trees → total → finale → end → "Explore the map", and the active step follows each Tab. Phone: the same, with each "Map key" summary after its card. Shift+Tab goes back (`tab.log`).
+- **(b) Phone "Your home" and ring clear of the card: PASS.** I checked 12 homes (A, C, 107 Kelley, 612 Canadian plus 8 drawn at random) on iPhone 13 at intro, roads, flood, trees and total, with "Map key" closed and open: **96/96 checks** found the ring bottom and the estimated "Your home" label box above `card.top` and on screen, and the exit on screen (`b6_phone.log`). r5extra MK: home at y 225 with the card top at 289 for roads and flood, with the key open. E3 (612 Canadian roads) label clear (`E3_roads.png`). r5rev: 0 hidden points in all 36 steps (A, C, MA, MC); r5edge: 0 hidden points for E1–E4.
+- **(c) Total-step sentence and counts: PASS.** 107 Kelley via `?addr=` and `?addr=…&step=total`, on desktop and phone: "1 block of your way out has high exposure" (`kel2.log`, `E1_total.png`). On desktop the sentence appears once the total step's tiles are idle, not at load, which is by design. From the landing it is right at start and at the step (`kel.log`). Area story counts are the same on desktop and phone: "91 street blocks of 93 touch a flood zone", "1 block of 93 … high", "33 street blocks with many tall trees" (`extra.log` N/MN).
+- **(d) Phone exit label: PASS.** It is one line, "Way out: I-610 feeder", placed beside or above the exit point and off the route (`MA_04_roads.png`, `MC_06_flood.png`, `MK_flood_key_open.png`).
+- **(e) 718 North Loop East: PASS.** "On the I-610 feeder" / "Your home is right on North Loop East Frontage Road, the I-610 feeder, so you are already at freeway access." The flood card reads "No street to drive before the freeway … check conditions on the feeder first". The finale and PDF say "your home is right on it". There is no "0 ft", "0 blocks" or "drawn in orange", and no watch-for line or route legend in the PDF (`E2_*.png`, `E2.pdf`).
+- **(f) DECISIONS: PASS.** D56 ("route drawing superseded by D77"), D69 ("phone story padding superseded by D79/D83; PDF padding by D80"), D70 and D75 ("size superseded by D80") are marked. D83 records round 5.
+
+### Regression
+- **PDF:** all 14 exports are 1 Letter page (612×792): A, C, MA, MC, E1–E4, `?flood=1`, N, MN, S, MS, X (`pdfinfo`). Looked at `C_pdf-1.png`: map, directions, legend and footer are clean.
+- **Privacy:** 0 `private/` or `fixtures/` requests in every run without `?flood=1`; 39 with it. `web/data/*.pmtiles` contain only the `blocks` layer (roads); there is no flood layer.
+- **Console:** 0 errors in every state (A, C, MA, MC, E1–E4, N, MN, S, K, F, MK, MS, fresh clone). The only error is the expected aborted basemap fetch in the deliberately blocked-basemap run (X).
+- **`bash web/build_site.sh`:** `site/` is 19,421,709 bytes (< 1 GB). The largest file is `buildings.pmtiles` at 9.2 MB (< 100 MB). It has `.nojekyll`, and no flood file, `private/` or `fixtures/`.
+- **Git history** (21 commits, `rev-list --all --objects`, `log --all -p`): no `web/private`, `data/`, `site/`, `.env`, parquet or tif objects. The largest blobs are the pmtiles (≤ 9.2 MB). The only secret-like string is the `MLY|...` placeholder.
+- **`git status`:** clean before this append.
+
+### Findings
+1. **nit (reproducibility):** a fresh run rewrites three committed files with no data change. `addresses.json` changes the key order of `nearest` (gas/grocery), `places.geojson` changes feature order, and `meta.json` changes `built_at`. A rerun leaves `git status` dirty with diffs that look like changes. Sorting keys and features (e.g. `sort_keys`, sort by `place_id`) would make reruns byte-stable apart from `built_at`.
+2. **nit (phone):** opening "Map key" on a phone puts the key below the fold of the card, which is capped at 46 vh and scrolls inside. The user sees only the first row (cut off) until they scroll the card (`MK2_flood_key_open.png` vs `MK2_flood_key_scrolled.png`). Scrolling the opened key into view inside the card would help. This does not affect the home/route framing.
+
+There is no blocker, major or minor finding.
+
+### Verdict: **PASS**
+The pipeline reproduces from a fresh clone with fresh downloads in 4.6 min, exit 0, with identical data outputs (tiles and routes byte-identical). All six round-5 fixes are verified, and the regression sweep is clean. Two nits only.
