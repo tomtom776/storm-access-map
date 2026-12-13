@@ -1,11 +1,11 @@
 """Build a private preview copy of the site for hosts that cannot serve .pmtiles files.
 
 Some static hosts (e.g. a Claude artifact) only serve a fixed list of file types. This script
-copies site/ to an output folder, re-packs each public PMTiles archive as a JSON file of base64
-vector tiles (<name>.tiles.json), and patches the copied app.js so the existing 'pmtiles://'
-protocol reads those JSON files instead. The real app, web/ and the Pages build are untouched.
-Never include web/private (flood polygons): this reads only site/, which build_site.sh already
-strips of private and fixture data.
+copies site/ to an output folder, re-packs each PMTiles archive as a JSON file of base64 tiles
+(<name>.tiles.json: vector MVT, or PNG for the raster canopy), and patches the copied app.js so the
+'pmtiles://' protocol reads those JSON files instead (and TILE_PROBE_EXT probes them). The real app,
+web/ and the Pages build are untouched. Never includes web/private: this reads only site/, which
+build_site.sh already strips of private and fixture data.
 
 Usage: bash web/build_site.sh && uv run --with pmtiles python web/tools/build_artifact_preview.py OUT_DIR
 """
@@ -13,6 +13,7 @@ import base64, gzip, json, shutil, sys
 from pathlib import Path
 
 from pmtiles.reader import MmapSource, Reader, all_tiles
+from pmtiles.tile import TileType
 
 SITE = Path(__file__).resolve().parents[2] / "site"
 out = Path(sys.argv[1]).resolve()
@@ -30,8 +31,9 @@ for pm in sorted((out / "data").glob("*.pmtiles")):
             if data[:2] == b"\x1f\x8b":
                 data = gzip.decompress(data)
             tiles[f"{z}/{x}/{y}"] = base64.b64encode(data).decode()
+    raster = h["tile_type"] in (TileType.PNG, TileType.JPEG, TileType.WEBP)
     tilejson = {
-        "tilejson": "3.0.0",
+        "tilejson": "3.0.0", "format": {TileType.PNG: "png", TileType.JPEG: "jpg", TileType.WEBP: "webp"}.get(h["tile_type"], "pbf"),
         "minzoom": h["min_zoom"], "maxzoom": h["max_zoom"],
         "bounds": [h["min_lon_e7"] / 1e7, h["min_lat_e7"] / 1e7, h["max_lon_e7"] / 1e7, h["max_lat_e7"] / 1e7],
         "vector_layers": meta.get("vector_layers", []),
@@ -39,7 +41,7 @@ for pm in sorted((out / "data").glob("*.pmtiles")):
     dst = pm.with_name(pm.stem + ".tiles.json")
     dst.write_text(json.dumps({"tilejson": tilejson, "tiles": tiles}, separators=(",", ":")))
     pm.unlink()
-    print(f"{pm.name}: {len(tiles)} tiles -> {dst.name} {dst.stat().st_size/1e6:.1f} MB")
+    print(f"{pm.name}: {len(tiles)} {'raster' if raster else 'vector'} tiles -> {dst.name} {dst.stat().st_size/1e6:.1f} MB")
 
 app = (out / "app.js").read_text()
 old_proto = "  const protocol = new pmtiles.Protocol();\n  maplibregl.addProtocol('pmtiles', protocol.tile);\n"
@@ -51,13 +53,13 @@ new_proto = """  // Preview build: tiles come from <name>.tiles.json (base64 MVT
     const set = await loadSet(m[1]);
     if (!m[2]) return { data: { ...set.tilejson, tiles: [`pmtiles://${m[1]}/{z}/{x}/{y}`] } };
     const b64 = set.tiles[`${m[2]}/${m[3]}/${m[4]}`];
-    if (!b64) return { data: new ArrayBuffer(0) };
+    if (!b64) return { data: new Uint8Array(0).buffer };  // empty: no tile here (vector and raster)
     return { data: Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer };
   });
 """
-old_exists = "exists(b + 'buildings.pmtiles'),"
-assert old_proto in app and old_exists in app, "app.js changed; update this preview patch"
-app = app.replace(old_proto, new_proto).replace(old_exists, "exists(b + 'buildings.tiles.json'),")
+old_ext = "const TILE_PROBE_EXT = '.pmtiles';"
+assert old_proto in app and old_ext in app, "app.js changed; update this preview patch"
+app = app.replace(old_proto, new_proto).replace(old_ext, "const TILE_PROBE_EXT = '.tiles.json';")
 (out / "app.js").write_text(app)
 total = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
 print(f"preview at {out}: {total/1e6:.1f} MB")

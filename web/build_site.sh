@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Assemble the static GitHub Pages site in site/ from web/.
-# Excludes: web/private/ (MAAPNext flood polygons, never public), web/fixtures/, web/tools/,
-# serve.py and this script. Prints the total size. Does not push anything.
+# Includes the app, vendor/, basemap/ (map style), fonts/ (woff2 + map glyphs), icons/ and data/.
+# Flood polygons (data/flood.pmtiles) are public since 2026-12-13 (Thomas's decision).
+# Excludes: web/private/, web/fixtures/, web/tools/, serve.py and this script.
+# Prints the total size. Does not push anything.
 # Usage: bash web/build_site.sh [--allow-fixtures]
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -17,7 +19,7 @@ fi
 rm -rf "$SITE"
 mkdir -p "$SITE"
 cp "$WEB/index.html" "$WEB/app.js" "$WEB/style.css" "$SITE/"
-cp -r "$WEB/vendor" "$SITE/vendor"
+for d in vendor basemap fonts icons; do cp -r "$WEB/$d" "$SITE/$d"; done
 if [[ -f "$WEB/data/meta.json" ]]; then
   cp -r "$WEB/data" "$SITE/data"
 else
@@ -26,9 +28,9 @@ else
 fi
 touch "$SITE/.nojekyll"   # serve files as-is (no Jekyll processing)
 
-# Safety: nothing private may end up in the site.
-if find "$SITE" -path '*private*' -o -name 'flood.pmtiles' | grep -q .; then
-  echo "ERROR: private flood data found in site/; aborting" >&2
+# Safety: nothing from web/private/ may end up in the site.
+if find "$SITE" -path '*private*' | grep -q .; then
+  echo "ERROR: private data found in site/; aborting" >&2
   rm -rf "$SITE"
   exit 1
 fi

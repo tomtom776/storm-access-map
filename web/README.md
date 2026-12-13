@@ -1,7 +1,7 @@
-# Storm access map: web app
+# Houston Post-Storm Route Planner: web app
 
 A plain static MapLibre GL JS site (no build step): `index.html`, `app.js`, `style.css`,
-plus vendored libraries in `vendor/`. It reads the pipeline's gold files in `data/`
+plus vendored libraries in `vendor/`, the basemap style in `basemap/`, fonts in `fonts/` and map icons in `icons/`. It reads the pipeline's gold files in `data/`
 (see `docs/contract.md`), or small invented fixtures in `fixtures/` until those exist.
 
 ## Open it locally (one command)
@@ -21,50 +21,52 @@ scripts and range requests there.
 
 | URL | What it does |
 |---|---|
-| `/` | Landing page: big address search, plus a link to a map of all Houston neighborhoods |
-| `?fixtures=1` | Use `fixtures/` even if `data/` exists. Without it, the app uses `data/` and falls back to `fixtures/` automatically when `data/meta.json` is missing (a yellow "Fixture data" note is shown) |
+| `/` | Landing page: "What's between you and your route out after a storm?", address search, and "Or browse the map and select a home" |
+| `?fixtures=1` | Use `fixtures/` even if `data/` exists. Without it, the app uses `data/` and falls back to `fixtures/` automatically when `data/meta.json` is missing (a "Fixture data" note is shown) |
 | `?addr=<address id>` | Skip the landing page and start the story for that home |
-| `?area=<area_id>` | Start the story for a scored neighborhood (no home) |
-| `?view=free` / `?view=browse` | Open straight into the free map / the all-neighborhoods map |
-| `?mode=exposure` | Free map colored by exposure instead of criticality |
-| `?step=flood` | With `addr`/`area`: jump to a story step (`roads`, `buildings`, `flood`, `poles`, `trees`, `total`, `finale`, `end`) |
-| `?flood=1` | Show the private MAAPNext flood polygons (see below) |
+| `?view=free` | Open straight into the free map (Lindale Park, clickable homes) |
+| `?mode=flood` | Free map mode: `exposure` (default), `flood`, `trees`, `poles`, `hierarchy` |
+| `?step=flood` | With `addr`: jump to a story step (`start`, `route`, `flood`, `poles`, `trees`, `total`, `finale`, `end`) |
 
-## What it shows
+## What it shows (docs/redesign-plan.md)
 
-1. **Landing**: address search (type-ahead over `addresses.json`, entirely offline, no geocoder)
-   and a small "browse a map of Houston neighborhoods" link (`all_areas.geojson`; scored areas in
-   teal, click one to start its story).
-2. **Story** (scroll; the wheel scrolls the story, the map can still be dragged with a mouse):
-   your home in its neighborhood, then one layer per step: roads by criticality with your route
-   out, buildings, flood zones, power poles, trees (each with a count card along the route out from
-   `routes.json` `counts`), then roads by total exposure, then the finale: nearest gas, grocery and
-   freeway on-ramp. The bottom-center **Skip** button jumps to the free map at any time; at the end it
-   moves up and becomes **Export your field map as PDF**.
-3. **Free map**: search, neighborhood picker, Criticality / Exposure toggle with legend, layer
-   checkboxes, and a click popup on any street with the per-factor values (trees, flood, poles)
-   and percentiles. Top-right (i) opens data sources and dates from `meta.json`.
-4. **PDF**: `window.print()` with a print stylesheet: the map snapshot (house, exposure-colored roads,
-   route, gas/grocery/freeway points) plus short directions, legend and safety footer, all on one
-   Letter page. Choose "Save as PDF" in the print dialog.
+1. **Landing**: address search (type-ahead over `addresses.json`, offline, no geocoder) and
+   "Or browse the map and select a home" (free map at Lindale Park; click a home dot to plan its route out).
+2. **Story** (scroll or swipe; the wheel scrolls the story): Starting point (60-degree 3D view from the
+   home toward the route end) → your route out (fly-along, then the distance and what to watch for) →
+   flood (street pieces colored by flood zone over soft zone areas) → utility poles (poles within reach
+   of the route highlighted) → trees (canopy raster plus the counted trees as dots) → total exposure →
+   fuel and food (3 nearest gas stations, 2 nearest supermarkets) → explore. Hazard steps use a near-flat
+   camera; `prefers-reduced-motion` gives a flat 2D map with no camera flights. **Skip** jumps to the free map.
+3. **Free map**: segmented control Total exposure · Flood · Trees · Utility poles · Road hierarchy, a
+   scale-aware legend (an item is listed only when its layer is drawn at the current zoom), clickable
+   homes, address search, and a popup on any street with flood, trees and poles and their percentiles.
+   Bottom-center bubbles: **Start over** and **Export your field map as PDF**. Top-right (i): how to read
+   the map, data sources and dates, credits.
+4. **PDF**: `window.print()` with a print stylesheet: one Letter page, flat map snapshot (exposure-colored
+   streets, flood zone areas, canopy tint, poles within reach of the route, house, route, route end, gas and
+   supermarkets) plus directions, legend and safety footer.
 
-**Route drawing** (`routes.json`, contract round 3): a short connector from the home marker to the
-snapped point, then `first_leg`, then the driven whole blocks `blocks[0 .. n-2]`; the last element of
-`blocks` is the exit block (the destination, not driven), and the exit is marked at `exit_lonlat`.
-Block counts on the cards count the driven blocks plus the partial first block. The route looks the
-same in every step: a dark casing (`#1f2933`) around a teal core (`#0e7c86`); only in the flood step
-the core is orange (`#e66101`) so it stands apart from the blue flood coloring.
+**Look** ("Drafting table"): paper `#F4ECDD`, coffee `#3B2A20`, ochre `#D9A62E`, pencil `#8A8175`;
+Fraunces 600 headings and Work Sans text, self-hosted. The basemap is our own style
+(`basemap/style.json`) on OpenFreeMap vector tiles, recolored, with Work Sans map labels from
+self-hosted glyph PBFs (`fonts/glyphs/`). Exposure ramp sage / ochre / brick; flood zones oxblood
+(floodway) / red-brick (100-year) / gold (500-year) / pale brown (community). Colors are checked for
+color-vision deficiencies with `tools/check_colors.py`.
+
+**Route drawing** (`routes.json`, contract round 3): a short connector from the home to the snapped
+point, then `first_leg`, then the driven whole blocks `blocks[0 .. n-2]`; the last element of `blocks`
+is the exit block (the destination, not driven). The route is a 3 px coffee line over a soft amber glow
+drawn *below* the street colors, so hazard colors stay visible; the end gets an arrow and "To I-610".
 
 Wording follows `docs/ux-addendum.md`: exposure, "watch for", possible not certain. No road is
 ever drawn as closed or impassable.
 
-## The private flood flag
+## Flood polygons are public
 
-MAAPNext flood polygons are **not public**. The pipeline writes them to `web/private/flood.pmtiles`
-(gitignored). The app only requests that file when the URL has `?flood=1`, and silently skips the
-layer if the file is absent. `build_site.sh` never copies `web/private/` (and aborts if a flood file
-sneaks into `site/`). Without the flag the flood step still shows the route's flood lengths and
-advice from `routes.json` (derived numbers) and colors streets by their block flood exposure.
+Since 2026-12-13 (Thomas's decision, HCFCD terms pending) the pipeline writes `data/flood.pmtiles`
+and `data/flood_pieces.pmtiles`, and the app always shows them in the flood step and mode. The old
+`?flood=1` flag is gone. `build_site.sh` still never copies `web/private/`.
 
 ## Publish to GitHub Pages
 
@@ -118,14 +120,20 @@ GitHub Pages serves HTTP Range requests, so PMTiles work there as-is.
 |---|---|
 | `index.html`, `app.js`, `style.css` | The app (ES module, no build) |
 | `vendor/` | MapLibre GL JS 6.22.0 and PMTiles 4.5.0 from npm; versions and sha256 in `vendor/VERSIONS.txt` |
+| `basemap/style.json` | Our basemap style: OpenFreeMap Positron layers recolored to the palette, Work Sans labels |
+| `fonts/` | Fraunces 600 and Work Sans 400/600 woff2 (@fontsource, OFL) and SDF glyph PBFs for map labels; `fonts/VERSIONS.txt` |
+| `icons/` | House, gas pump, supermarket basket and route-end arrow (SVG) |
 | `tools/vendor.sh` | Re-vendors the libraries: `bash web/tools/vendor.sh [maplibre-version] [pmtiles-version]` (uses `npm pack`) |
-| `fixtures/` | Invented test data following `docs/contract.md` (incl. the "Additions") |
-| `tools/make_fixtures.py` | Rebuilds the fixtures (`uv run python web/tools/make_fixtures.py`; needs `tippecanoe`); `--flood` also writes a fake `web/private/flood.pmtiles` if none exists |
+| `tools/fonts.sh` | Re-vendors the fonts and rebuilds the glyphs (`npm pack`, fonttools via uv, `build_pbf_glyphs` from crates.io) |
+| `tools/make_basemap.py` | Rebuilds `basemap/style.json` from the OpenFreeMap Positron style (`uv run python web/tools/make_basemap.py`) |
+| `tools/check_colors.py` | Color-vision check of the ramps (CVD simulation + CIEDE2000): `uv run python web/tools/check_colors.py` |
+| `fixtures/` | Invented test data following `docs/contract.md` (incl. "Redesign changes") |
+| `tools/make_fixtures.py` | Rebuilds the fixtures (`uv run --with pillow --with pmtiles python web/tools/make_fixtures.py`; needs `tippecanoe`) |
+| `tools/build_artifact_preview.py` | Preview copy for hosts without `.pmtiles` support (tiles as base64 JSON, vector and raster) |
 | `serve.py` | Local static server with Range support |
 | `build_site.sh` | Assembles `site/` for Pages |
 | `data/` | Pipeline output (not written by the web app) |
-| `private/` | Private flood tiles (never published) |
+| `private/` | Private pipeline files (never published) |
 
-Tooling notes: tippecanoe v2.82 (built from source, `/usr/local/bin`) is only needed to rebuild
-fixtures. The basemap is OpenFreeMap Positron (`tiles.openfreemap.org`, no key); if it cannot be
-reached within 8 s the app falls back to a plain background and our layers still render.
+Tooling notes: tippecanoe v2.82 is only needed to rebuild fixtures. If OpenFreeMap tiles cannot be
+reached within 8 s the app falls back to a plain paper background; our layers and labels still render.

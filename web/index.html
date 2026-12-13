@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Storm access map · Houston</title>
-  <meta name="description" content="Your way out to a freeway after a storm in Houston, and what to watch for along it: trees, flood zones and power poles.">
+  <title>Houston Post-Storm Route Planner</title>
+  <meta name="description" content="Find your route out of a Houston neighborhood after a storm, and the hazards to be aware of along it: flood zones, utility poles and trees.">
+  <link rel="preload" href="fonts/work-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
   <link rel="stylesheet" href="style.css">
   <script src="vendor/pmtiles.js"></script>
@@ -13,7 +15,8 @@
 <body class="phase-loading">
   <!-- Print-only header (PDF field map) -->
   <header id="print-head" class="print-only">
-    <h1>Your storm field map</h1>
+    <p class="eyebrow">Houston Post-Storm Route Planner</p>
+    <h1>Your field map</h1>
     <p id="print-sub"></p>
   </header>
 
@@ -22,178 +25,168 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="7.6" r="1.3" fill="currentColor"/><path d="M12 10.8v6.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
   </button>
 
-  <!-- Bottom-center: skip the story; at the end, export PDF -->
-  <button id="action-btn" class="action-btn" type="button" aria-label="Skip the story" title="Skip the story">
-    <svg class="ico-skip" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M4 6v12l7-6zM11 6v12l7-6zM18 6h2v12h-2z"/></svg>
-    <svg class="ico-pdf" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM8.5 11h7v1.6h-7zm0 3h7v1.6h-7zm0 3h5v1.6h-5z"/></svg>
-    <span class="action-label">Skip</span>
-  </button>
+  <!-- Bottom-center bubbles: Skip (story); Start over + Export (free map) -->
+  <div id="bubbles" class="bubbles">
+    <button id="skip-btn" class="bubble" type="button" aria-label="Skip the story">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M4 6v12l7-6zM11 6v12l7-6zM18 6h2v12h-2z"/></svg>
+      <span>Skip</span>
+    </button>
+    <button id="restart-btn" class="bubble" type="button">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.6h4.6"/></svg>
+      <span>Start over</span>
+    </button>
+    <button id="export-btn" class="bubble bubble-accent" type="button">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM8.5 11h7v1.6h-7zm0 3h7v1.6h-7zm0 3h5v1.6h-5z"/></svg>
+      <span>Export your field map as PDF</span>
+    </button>
+  </div>
 
   <div id="map" role="region" aria-label="Map"></div>
   <img id="print-map" class="print-only" alt="Field map snapshot">
 
   <!-- Print-only directions and legend -->
   <section id="print-notes" class="print-only">
-    <h2>Getting out and getting supplies</h2>
+    <h2>Your route out and supplies nearby</h2>
     <ol id="print-directions"></ol>
     <div id="print-legend"></div>
-    <p class="print-foot">Road colors show exposure to trees, flood zones and power poles: possible, not certain. No road is shown as closed. If water covers the road: Turn Around, Don&rsquo;t Drown. Stay well back from downed lines.</p>
+    <p class="print-foot">Street colors show exposure to flood zones, trees and utility poles: possible, not certain. This map never marks a road closed. If water covers the road: Turn Around, Don&rsquo;t Drown. Downed lines may be live: stay well back and report them to CenterPoint.</p>
   </section>
 
   <!-- 1. Landing -->
   <section id="landing" class="landing" aria-label="Start">
     <div class="landing-inner">
-      <p class="eyebrow">Houston storm access map</p>
-      <h1>What&rsquo;s between your home and the freeway after a storm?</h1>
-      <p class="lede">Type your address to see your way out, and what to watch for along it.</p>
+      <p class="eyebrow">Houston Post-Storm Route Planner</p>
+      <h1>What&rsquo;s between you and your route out after a storm?</h1>
+      <p class="lede">Enter a home address to find your route out of a neighborhood and what hazards to be aware of.</p>
       <div class="combo big">
-        <label for="search" class="sr-only">Your address</label>
+        <label for="search" class="sr-only">Home address</label>
         <svg class="search-ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <input id="search" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false"
-               aria-controls="search-list" placeholder="Your address, e.g. 1200 Pecan St" autocomplete="off" spellcheck="false">
+               aria-controls="search-list" placeholder="Home address" autocomplete="off" spellcheck="false">
         <ul id="search-list" class="search-list" role="listbox" aria-label="Matching addresses" hidden></ul>
       </div>
-      <button id="browse-btn" class="browse-btn" type="button">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z M9 4v13.5 M15 6.5V20"/></svg>
-        <span>Or browse a map of Houston neighborhoods</span>
-      </button>
+      <button id="browse-btn" class="browse-btn" type="button">Or browse the map and select a home</button>
       <p id="fixture-banner" class="banner" hidden><strong>Fixture data.</strong> Streets, homes and scores are invented for testing the app.</p>
     </div>
   </section>
 
-  <!-- 1b. All-neighborhoods picker -->
-  <section id="browse-card" class="browse-card" aria-label="Pick a neighborhood" hidden>
-    <button id="browse-back" class="link-btn" type="button">&larr; Back to search</button>
-    <h2>Pick a neighborhood</h2>
-    <p class="muted">Teal areas have scored streets. Tap one to start its story.</p>
-    <p id="browse-built" class="browse-built"></p>
-    <p id="browse-hover" class="browse-hover" aria-live="polite"></p>
-  </section>
-
-  <!-- 2-5. Scroll story -->
+  <!-- 2. Scroll story -->
   <main id="story" class="story" aria-label="Story" hidden>
     <div class="story-spacer" aria-hidden="true"></div>
-    <section class="step" data-step="intro"><div class="card" tabindex="0" role="group" aria-label="Story: Your place">
-      <p class="kicker">Your place</p>
-      <h2 id="s-intro-title">Your home</h2>
-      <p id="s-intro-text"></p>
-      <p><button id="s-intro-search" type="button" class="link-btn search-link" data-action="search" hidden>Search an address to see its route out</button></p>
+    <section class="step" data-step="start"><div class="card" tabindex="0" role="group" aria-label="Story: Starting point">
+      <p class="kicker">Starting point</p>
+      <h2 id="s-start-title">Your home</h2>
+      <p>Here is your starting point in the neighborhood. Scroll or swipe to view potential hazards along your way out of the neighborhood after a storm. Become familiar with your route before the next one hits.</p>
       <p class="scroll-hint" aria-hidden="true">Scroll &darr;</p>
     </div></section>
-    <section class="step" data-step="roads"><div class="card" tabindex="0" role="group" aria-label="Story: Roads">
-      <p class="kicker">1 · Roads</p>
-      <h2 id="s-roads-title">Your way out</h2>
-      <p id="s-roads-text"></p>
-      <details class="map-key" open><summary>Map key</summary><ul class="mini-legend" id="s-roads-legend"></ul></details>
-    </div></section>
-    <section class="step" data-step="buildings"><div class="card" tabindex="0" role="group" aria-label="Story: Buildings">
-      <p class="kicker">2 · Buildings</p>
-      <h2 id="s-buildings-title">Your neighbors</h2>
-      <p id="s-buildings-text">These are the homes and buildings around you. After a storm, the people on your block are often the first help, and the fastest.</p>
+    <section class="step" data-step="route"><div class="card" tabindex="0" role="group" aria-label="Story: Your route out">
+      <p class="kicker">1 · Your route out</p>
+      <h2 id="s-route-title">Your route out</h2>
+      <p id="s-route-text"></p>
+      <ul class="watch-list" id="s-route-watch"></ul>
+      <details class="map-key" open><summary>Map key</summary><ul class="mini-legend" id="s-route-legend"></ul></details>
     </div></section>
     <section class="step" data-step="flood"><div class="card count-card" tabindex="0" role="group" aria-label="Story: Flood zones">
-      <p class="kicker">3 · Flood zones</p>
+      <p class="kicker">2 · Flood zones</p>
       <p class="count" id="s-flood-count"></p>
       <p id="s-flood-text"></p>
       <p class="advice" id="s-flood-advice"></p>
       <details class="map-key" open><summary>Map key</summary><ul class="mini-legend" id="s-flood-legend"></ul></details>
     </div></section>
-    <section class="step" data-step="poles"><div class="card count-card" tabindex="0" role="group" aria-label="Story: Power poles">
-      <p class="kicker">4 · Power poles</p>
+    <section class="step" data-step="poles"><div class="card count-card" tabindex="0" role="group" aria-label="Story: Utility poles">
+      <p class="kicker">3 · Utility poles</p>
       <p class="count" id="s-poles-count"></p>
       <p id="s-poles-text"></p>
+      <p class="advice">Downed lines may be live. Stay well back and report them to CenterPoint.</p>
+      <details class="map-key" open><summary>Map key</summary><ul class="mini-legend" id="s-poles-legend"></ul></details>
     </div></section>
     <section class="step" data-step="trees"><div class="card count-card" tabindex="0" role="group" aria-label="Story: Trees">
-      <p class="kicker">5 · Trees</p>
+      <p class="kicker">4 · Trees</p>
       <p class="count" id="s-trees-count"></p>
       <p id="s-trees-text"></p>
+      <details class="map-key" open><summary>Map key</summary><ul class="mini-legend" id="s-trees-legend"></ul></details>
     </div></section>
-    <section class="step" data-step="total"><div class="card" tabindex="0" role="group" aria-label="Story: Putting it together">
-      <p class="kicker">6 · Putting it together</p>
-      <h2>Exposure along your streets</h2>
+    <section class="step" data-step="total"><div class="card" tabindex="0" role="group" aria-label="Story: Total exposure">
+      <p class="kicker">5 · Total exposure</p>
+      <h2>Putting it together</h2>
       <p id="s-total-text"></p>
       <details class="map-key" open><summary>Map key</summary><ul class="mini-legend" id="s-total-legend"></ul></details>
     </div></section>
-    <section class="step" data-step="finale"><div class="card" tabindex="0" role="group" aria-label="Story: Close to home">
-      <p class="kicker">7 · Close to home</p>
-      <h2>Fuel, food and the freeway</h2>
+    <section class="step" data-step="finale"><div class="card" tabindex="0" role="group" aria-label="Story: Fuel and food">
+      <p class="kicker">6 · Close to home</p>
+      <h2>Fuel and food</h2>
       <ul class="nearest" id="s-finale-list"></ul>
     </div></section>
     <section class="step" data-step="end"><div class="card" tabindex="0" role="group" aria-label="Story: Explore on your own">
       <h2>Explore on your own</h2>
-      <p>Turn layers on and off, switch between criticality and exposure, and tap any street for details. You can also export your field map as a PDF.</p>
-      <button id="explore-btn" class="primary-btn" type="button">Explore the map</button>
+      <p>Switch between total exposure, flood, trees, utility poles and road hierarchy, and tap any street for details. Export your field map as a one-page PDF to keep.</p>
+      <button id="explore-btn" class="primary-btn" type="button">Open the map</button>
     </div></section>
     <div class="story-tail" aria-hidden="true"></div>
   </main>
 
-  <!-- 6. Free layer control -->
-  <aside id="panel" class="panel" aria-label="Map layers" hidden>
+  <!-- 3. Free map -->
+  <aside id="panel" class="panel" aria-label="Map controls" hidden>
     <header class="panel-head">
-      <h2>Storm access map</h2>
+      <p class="eyebrow">Houston Post-Storm Route Planner</p>
       <button id="panel-toggle" class="icon-btn panel-toggle" type="button" aria-expanded="true" aria-controls="panel-body" title="Hide or show the panel">
         <span aria-hidden="true">&#8963;</span><span class="sr-only">Hide panel</span>
       </button>
     </header>
     <div id="panel-body" class="panel-body">
       <p id="fixture-banner-2" class="banner" hidden><strong>Fixture data:</strong> invented for testing.</p>
-      <section class="block" aria-label="Find">
-        <label for="search2" class="label">Find a home</label>
-        <div class="combo">
-          <input id="search2" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false"
-                 aria-controls="search-list2" placeholder="Type an address" autocomplete="off" spellcheck="false">
-          <ul id="search-list2" class="search-list" role="listbox" aria-label="Matching addresses" hidden></ul>
-        </div>
-        <label for="area" class="label" style="margin-top:10px">Or pick a neighborhood</label>
-        <select id="area"><option value="">Civic club or super neighborhood…</option></select>
-      </section>
-      <section id="route-card" class="block route-card" aria-live="polite" hidden>
-        <div class="route-head"><h3>Your way out</h3><button id="route-clear" class="link-btn" type="button">Clear</button></div>
-        <p id="route-address" class="route-address"></p>
+      <div class="combo">
+        <label for="search2" class="sr-only">Find a home</label>
+        <input id="search2" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false"
+               aria-controls="search-list2" placeholder="Find a home address" autocomplete="off" spellcheck="false">
+        <ul id="search-list2" class="search-list" role="listbox" aria-label="Matching addresses" hidden></ul>
+      </div>
+      <p id="pick-hint" class="pick-hint">Click a home to plan its route out.</p>
+      <section id="route-card" class="route-card" aria-live="polite" hidden>
+        <h3 id="route-address"></h3>
         <p id="route-summary" class="route-summary"></p>
-        <p id="route-watch" class="route-watch muted"></p>
+        <p id="route-watch" class="route-watch"></p>
       </section>
-      <section class="block" aria-label="Road colors">
-        <fieldset class="seg" id="mode-toggle">
-          <legend class="label">Color roads by</legend>
-          <div class="seg-row">
-            <input type="radio" name="mode" id="mode-crit" value="crit" checked><label for="mode-crit">Criticality</label>
-            <input type="radio" name="mode" id="mode-exp" value="exposure"><label for="mode-exp">Exposure</label>
-          </div>
-        </fieldset>
-        <div id="legend" class="legend" aria-live="polite"></div>
-      </section>
-      <section class="block" aria-label="Layers">
-        <span class="label">Layers</span>
-        <div id="layer-list" class="layer-list"></div>
-      </section>
-      <p class="replay"><button id="replay-btn" class="link-btn" type="button">Replay the story</button></p>
+      <fieldset class="seg" id="mode-toggle">
+        <legend class="label">Show</legend>
+        <div class="seg-row">
+          <input type="radio" name="mode" id="mode-exposure" value="exposure" checked><label for="mode-exposure">Total exposure</label>
+          <input type="radio" name="mode" id="mode-flood" value="flood"><label for="mode-flood">Flood</label>
+          <input type="radio" name="mode" id="mode-trees" value="trees"><label for="mode-trees">Trees</label>
+          <input type="radio" name="mode" id="mode-poles" value="poles"><label for="mode-poles">Utility poles</label>
+          <input type="radio" name="mode" id="mode-hierarchy" value="hierarchy"><label for="mode-hierarchy">Road hierarchy</label>
+        </div>
+      </fieldset>
+      <div id="legend" class="legend" aria-live="polite"></div>
     </div>
   </aside>
 
   <dialog id="info" class="info" aria-labelledby="info-title">
     <div class="info-head">
-      <h2 id="info-title">About this map</h2>
+      <div><p class="eyebrow">Houston Post-Storm Route Planner</p><h2 id="info-title">About this map</h2></div>
       <button id="info-close" class="icon-btn" type="button" aria-label="Close">&times;</button>
     </div>
     <div class="info-body">
       <p class="note"><strong>These scores describe exposure, not a prediction.</strong>
-        A higher score means more trees that could reach the road, more of the block inside a mapped
-        flood zone, or more power poles to watch for. Hazards are possible, not certain. No road on
-        this map is ever shown as closed or impassable, and the route out never changes because of them.</p>
+        A higher score means more trees that could reach the road, more of the street inside a mapped
+        flood zone, or more utility poles to watch for. Hazards are possible, not certain. This map never
+        marks a road closed or impassable, and the route out never changes because of them. Use it to plan
+        and think ahead, together with local news and official warnings.</p>
       <p class="note-years"><strong>The layers come from different years.</strong> Roads, buildings and places,
-        tree canopy, flood zones and poles were each mapped at different times (see the dates below), so they
+        tree canopy, flood zones and utility poles were each mapped at different times (see the dates below), so they
         may not line up perfectly with today&rsquo;s streets.</p>
       <h3>How to read it</h3>
       <ul class="plain">
-        <li><strong>Criticality</strong>: how important a street is for getting out to a freeway, from side streets up to freeway access (on-ramps and feeders).</li>
-        <li><strong>Exposure</strong>: trees (45%), flood zones (45%) and power poles (10%), each ranked against all scored blocks, then shown as low, moderate or high.</li>
-        <li><strong>Your way out</strong>: one route from a home to the nearest freeway on-ramp or feeder (I-45, 610, I-10, 59). Counts on the story cards are along that route, not in a circle around the home.</li>
+        <li><strong>Total exposure</strong>: flood zones (45%), trees (45%) and utility poles (10%), each ranked against all scored streets, then shown as low, moderate or high.</li>
+        <li><strong>Road hierarchy</strong>: how important a street is for getting a neighborhood out to a freeway, from side streets to collectors, main roads and freeway access (on-ramps and feeders).</li>
+        <li><strong>Your route out</strong>: one route from a home to the nearest freeway on-ramp or feeder. Counts on the story cards are along that route, not in a circle around the home.</li>
+        <li><strong>Utility poles</strong>: from street-level imagery (Mapillary); it cannot tell power poles from phone or cable poles, so all are shown.</li>
       </ul>
       <h3>Data sources</h3>
       <p id="info-built" class="muted"></p>
       <ul id="info-sources" class="sources"></ul>
-      <p class="muted small">Map software: MapLibre GL JS and PMTiles (BSD-3-Clause). Basemap: OpenFreeMap, &copy; OpenMapTiles, data &copy; OpenStreetMap contributors.</p>
+      <p class="small">Flood zones: Harris County Flood Control District, MAAPNext (preliminary maps; terms pending). Utility poles: Mapillary street-level imagery detections (CC BY-SA 4.0). Tree canopy: Meta and WRI canopy height (CC BY 4.0).</p>
+      <p class="muted small">Map software: MapLibre GL JS and PMTiles (BSD-3-Clause). Basemap tiles: OpenFreeMap, &copy; OpenMapTiles, data &copy; OpenStreetMap contributors; style recolored for this site. Fonts: Fraunces and Work Sans (SIL Open Font License).</p>
     </div>
   </dialog>
 

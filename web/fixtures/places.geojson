@@ -53,15 +53,15 @@
    "type": "Feature",
    "properties": {
     "place_id": "pl004",
-    "name": "Corner Market (fixture)",
-    "kind": "grocery",
-    "address": "1408 Juniper St"
+    "name": "Bayou Fuel (fixture)",
+    "kind": "gas",
+    "address": "900 Pecan St"
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.3523,
-     29.8102
+     -95.3512,
+     29.8031
     ]
    }
   },
@@ -69,15 +69,15 @@
    "type": "Feature",
    "properties": {
     "place_id": "pl005",
-    "name": "Fresh Fixture Grocery",
+    "name": "H-E-B (fixture)",
     "kind": "grocery",
     "address": "4890 Irvine Blvd"
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.3462,
-     29.8131
+     -95.344,
+     29.8124
     ]
    }
   },
@@ -85,15 +85,15 @@
    "type": "Feature",
    "properties": {
     "place_id": "pl006",
-    "name": "Laurel Food Store (fixture)",
+    "name": "Kroger (fixture)",
     "kind": "grocery",
-    "address": "1002 Laurel St"
+    "address": "1702 N Main St"
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.3607,
-     29.8068
+     -95.3625,
+     29.8172
     ]
    }
   }

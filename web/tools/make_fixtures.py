@@ -5,10 +5,14 @@ downtown Houston, east of I-45), with invented street names and invented scores.
 exist only so the app can be built and reviewed before the pipeline writes real data
 to web/data/. The app shows a "fixture data" banner whenever it runs on them.
 
-Usage (stdlib only, plus tippecanoe on PATH):
-    uv run python web/tools/make_fixtures.py            # writes web/fixtures/*
-    uv run python web/tools/make_fixtures.py --flood    # also writes web/private/flood.pmtiles
-                                                        # (only if it does not exist yet)
+Usage (tippecanoe on PATH; pillow + pmtiles for the canopy raster):
+    uv run --with pillow --with pmtiles python web/tools/make_fixtures.py   # writes web/fixtures/*
+
+Redesign additions (docs/redesign-plan.md; names follow docs/contract.md "Redesign changes"):
+public flood.pmtiles (layer `flood`, `zone`), flood_pieces.pmtiles (layer `flood_pieces`:
+`block_id`, `zone`, `on_route`), canopy.pmtiles (PNG raster, z12-16), route_trees.geojson
+(counted trees: `tree_id`, `height_m`, `route_ids` list), gas top-3 and supermarket-only
+grocery lists in addresses.json `nearest`, buildings `height_m`.
 """
 
 from __future__ import annotations
@@ -317,7 +321,7 @@ def build():
              "license": "CC BY 4.0", "note": "Fixture: tree exposure values are synthetic."},
             {"name": "MAAPNext flood hazard zones", "provider": "Harris County Flood Control District",
              "url": "https://www.maapnext.org/", "date": "fixture", "license": "Terms pending",
-             "note": "Used for scoring only; polygons are not published."},
+             "note": "Fixture: zone areas are invented bands. Published by Thomas's decision (2026-12-13), terms pending."},
             {"name": "Power poles", "provider": "OpenStreetMap contributors; Overture Maps",
              "url": "https://www.openstreetmap.org/copyright", "date": "fixture", "license": "ODbL",
              "note": "Potential hazard only (watch for). Fixture: positions are synthetic."},
@@ -373,9 +377,9 @@ def extend(blocks, routes, addresses, poles, ramps, areas, meta):
         ("gas", "Fixture Fuel #1", -95.3462, 29.8072, "4610 Irvine Blvd"),
         ("gas", "Northside Gas & Go (fixture)", -95.3586, 29.8101, "1305 Juniper St"),
         ("gas", "Quick Stop Fuel (fixture)", -95.3446, 29.8158, "5021 Irvine Blvd"),
-        ("grocery", "Corner Market (fixture)", -95.3523, 29.8102, "1408 Juniper St"),
-        ("grocery", "Fresh Fixture Grocery", -95.3462, 29.8131, "4890 Irvine Blvd"),
-        ("grocery", "Laurel Food Store (fixture)", -95.3607, 29.8068, "1002 Laurel St"),
+        ("gas", "Bayou Fuel (fixture)", -95.3512, 29.8031, "900 Pecan St"),
+        ("grocery", "H-E-B (fixture)", -95.3440, 29.8124, "4890 Irvine Blvd"),
+        ("grocery", "Kroger (fixture)", -95.3625, 29.8172, "1702 N Main St"),
     ]
     places = [{"type": "Feature",
                "properties": {"place_id": f"pl{i + 1:03d}", "name": n, "kind": k, "address": ad},
@@ -386,17 +390,20 @@ def extend(blocks, routes, addresses, poles, ramps, areas, meta):
                 "geometry": {"type": "Point", "coordinates": [round(r["node"][0], 6), round(r["node"][1], 6)]}}
                for i, r in enumerate(ramps)]
 
-    def nearest(a, feats, namekey="name"):
-        best = min(feats, key=lambda f: dist_ft((a["lon"], a["lat"]), f["geometry"]["coordinates"]))
-        c = best["geometry"]["coordinates"]
-        return {"name": best["properties"][namekey], "lon": c[0], "lat": c[1],
-                "dist_ft": round(dist_ft((a["lon"], a["lat"]), c))}
+    def nearest(a, feats, n=1, namekey="name"):
+        best = sorted(feats, key=lambda f: dist_ft((a["lon"], a["lat"]), f["geometry"]["coordinates"]))[:n]
+        out = []
+        for f in best:
+            c = f["geometry"]["coordinates"]
+            out.append({"name": f["properties"][namekey], "brand": f["properties"][namekey].replace(" (fixture)", ""),
+                        "lon": c[0], "lat": c[1], "dist_ft": round(dist_ft((a["lon"], a["lat"]), c))})
+        return out
 
     for a in addresses:
         a["nearest"] = {
-            "gas": nearest(a, [p for p in places if p["properties"]["kind"] == "gas"]),
-            "grocery": nearest(a, [p for p in places if p["properties"]["kind"] == "grocery"]),
-            "onramp": nearest(a, onramps),
+            "gas": nearest(a, [p for p in places if p["properties"]["kind"] == "gas"], 3),
+            "grocery": nearest(a, [p for p in places if p["properties"]["kind"] == "grocery"], 2),
+            "onramp": nearest(a, onramps)[0],
         }
     meta["nearest_distance"] = "straight-line (fixture)"
 
@@ -407,7 +414,7 @@ def extend(blocks, routes, addresses, poles, ramps, areas, meta):
         dx = w_m / 2 / (111_320 * math.cos(math.radians(cy)))
         dy = h_m / 2 / 110_574
         ring = [[cx - dx, cy - dy], [cx + dx, cy - dy], [cx + dx, cy + dy], [cx - dx, cy + dy], [cx - dx, cy - dy]]
-        bfeats.append({"type": "Feature", "properties": {"height": height},
+        bfeats.append({"type": "Feature", "properties": {"height": height, "height_m": height},
                        "geometry": {"type": "Polygon", "coordinates": [[[round(x, 7), round(y, 7)] for x, y in ring]]}})
 
     for a in addresses:
@@ -480,6 +487,130 @@ def flood_fixture():
     return {"type": "FeatureCollection", "features": feats}
 
 
+def in_ring(pt, ring):
+    x, y = pt
+    inside = False
+    for i in range(len(ring) - 1):
+        (x1, y1), (x2, y2) = ring[i], ring[i + 1]
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+            inside = not inside
+    return inside
+
+
+def flood_pieces(roads, flood):
+    """Street pieces by exclusive zone (Extreme > High > Moderate/Community): sample each block,
+    keep runs whose sample points fall in a zone. Fixture-grade geometry."""
+    prio = {"Extreme": 0, "High": 1, "Moderate": 2, "Community": 3}
+    polys = sorted(flood["features"], key=lambda f: prio[f["properties"]["zone"]])
+
+    def zone_at(p):
+        for f in polys:
+            if in_ring(p, f["geometry"]["coordinates"][0]):
+                return f["properties"]["zone"]
+        return None
+
+    out = []
+    for blk in roads["features"]:
+        a, b = blk["geometry"]["coordinates"][0], blk["geometry"]["coordinates"][-1]
+        n = 24
+        pts = [[a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n] for k in range(n + 1)]
+        zones = [zone_at(p) for p in pts]
+        k = 0
+        while k < n:
+            z = zones[k]
+            j = k
+            while j < n and zones[j + 1] == z:
+                j += 1
+            if z and j > k:
+                out.append({"type": "Feature", "properties": {"block_id": blk["properties"]["block_id"], "zone": z,
+                                                              "on_route": int(blk["properties"].get("on_route", 0))},
+                            "geometry": {"type": "LineString", "coordinates": [[round(c, 7) for c in pts[k]], [round(c, 7) for c in pts[j]]]}})
+            k = j + 1 if j > k else k + 1
+    return {"type": "FeatureCollection", "features": out}
+
+
+def route_trees(roads, routes):
+    """Counted trees per route (route_trees.geojson): `counts.trees` points beside the driven road."""
+    geom = {f["properties"]["block_id"]: f["geometry"]["coordinates"] for f in roads["features"]}
+    feats, tid = [], 0
+    for rid, r in sorted(routes["routes"].items()):
+        lines = [r["first_leg"]] + [geom[b] for b in (r["blocks"][:-1] if r["blocks"] and r["blocks"][-1] == r.get("exit_id") else r["blocks"])]
+        n = r["counts"]["trees"]
+        trng = random.Random(rid)
+        for k in range(n):
+            l = lines[k % len(lines)]
+            a, b = l[0], l[-1]
+            t = trng.uniform(0.1, 0.9)
+            ns = abs(a[0] - b[0]) < 1e-9
+            off = trng.choice([-1, 1]) * 0.00009
+            tid += 1
+            feats.append({"type": "Feature", "properties": {"route_ids": [rid], "tree_id": f"t{tid:05d}", "height_m": round(trng.uniform(6, 18), 1)},
+                          "geometry": {"type": "Point", "coordinates": [round(a[0] + (b[0] - a[0]) * t + (off if ns else 0), 6),
+                                                                        round(a[1] + (b[1] - a[1]) * t + (0 if ns else off), 6)]}})
+    return {"type": "FeatureCollection", "features": feats}
+
+
+def canopy_raster(out: Path):
+    """canopy.pmtiles: 256 px PNG tiles z12-16, green with alpha by synthetic canopy height."""
+    from PIL import Image
+    from pmtiles.tile import Compression, TileType, zxy_to_tileid
+    from pmtiles.writer import Writer
+    import io
+
+    w, s, e, n = XS[0] - 0.004, YS[0] - 0.003, XS[-1] + 0.004, YS[-1] + 0.003
+
+    def tile_xy(lon, lat, z):
+        x = (lon + 180) / 360 * 2 ** z
+        y = (1 - math.log(math.tan(math.radians(lat)) + 1 / math.cos(math.radians(lat))) / math.pi) / 2 * 2 ** z
+        return x, y
+
+    def height_at(lon, lat):  # smooth synthetic "crowns" between the streets
+        v = 0.0
+        for cx, cy, r, h in CROWNS:
+            d = math.hypot((lon - cx) * 96_000, (lat - cy) * 111_000)
+            if d < r:
+                v = max(v, h * (1 - (d / r) ** 2))
+        return v
+
+    tiles = []
+    for z in range(12, 17):
+        x0, y0 = tile_xy(w, n, z)
+        x1, y1 = tile_xy(e, s, z)
+        for tx in range(int(x0), int(x1) + 1):
+            for ty in range(int(y0), int(y1) + 1):
+                im = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+                px = im.load()
+                step = 4
+                for i in range(0, 256, step):
+                    for j in range(0, 256, step):
+                        lon = (tx + (i + 2) / 256) / 2 ** z * 360 - 180
+                        yy = math.pi * (1 - 2 * (ty + (j + 2) / 256) / 2 ** z)
+                        lat = math.degrees(math.atan(math.sinh(yy)))
+                        h = height_at(lon, lat)
+                        if h >= 3:
+                            a = int(min(200, 60 + h * 7))
+                            for di in range(step):
+                                for dj in range(step):
+                                    px[i + di, j + dj] = (47, 106, 52, a)
+                buf = io.BytesIO()
+                im.save(buf, "PNG", optimize=True)
+                tiles.append((zxy_to_tileid(z, tx, ty), buf.getvalue()))
+    tiles.sort()
+    with open(out, "wb") as f:
+        wr = Writer(f)
+        for tid, data in tiles:
+            wr.write_tile(tid, data)
+        wr.finalize({"tile_type": TileType.PNG, "tile_compression": Compression.NONE, "min_zoom": 12, "max_zoom": 16,
+                     "min_lon_e7": int(w * 1e7), "min_lat_e7": int(s * 1e7), "max_lon_e7": int(e * 1e7), "max_lat_e7": int(n * 1e7),
+                     "center_zoom": 14, "center_lon_e7": int((w + e) / 2 * 1e7), "center_lat_e7": int((s + n) / 2 * 1e7)},
+                    {"name": "canopy (fixture)", "attribution": "Fixture canopy (synthetic)", "format": "png"})
+
+
+_crng = random.Random(7)
+CROWNS = [(_crng.uniform(XS[0] - 0.003, XS[-1] + 0.003), _crng.uniform(YS[0] - 0.002, YS[-1] + 0.002),
+           _crng.uniform(6, 16), _crng.uniform(4, 20)) for _ in range(900)]
+
+
 def tippecanoe(geojson: dict, out: Path, layer: str, minzoom: int = 10):
     if not shutil.which("tippecanoe"):
         raise SystemExit("tippecanoe not found on PATH")
@@ -493,12 +624,18 @@ def tippecanoe(geojson: dict, out: Path, layer: str, minzoom: int = 10):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--flood", action="store_true",
-                    help="also write web/private/flood.pmtiles if it does not exist (never public)")
+    ap.add_argument("--no-canopy", action="store_true", help="skip the canopy raster (needs pillow + pmtiles)")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     roads, routes, addresses, areas, poles, meta, extras = build()
+    flood = flood_fixture()
+    pieces = flood_pieces(roads, flood)
     tippecanoe(roads, OUT / "roads.pmtiles", "blocks")
+    tippecanoe(pieces, OUT / "flood_pieces.pmtiles", "flood_pieces")
+    tippecanoe(flood, OUT / "flood.pmtiles", "flood")
+    (OUT / "route_trees.geojson").write_text(json.dumps(route_trees(roads, routes)) + "\n")
+    if not args.no_canopy:
+        canopy_raster(OUT / "canopy.pmtiles")
     tippecanoe(extras.pop("_buildings"), OUT / "buildings.pmtiles", "buildings", minzoom=13)
     for name, obj in extras.items():
         (OUT / name).write_text(json.dumps(obj, indent=1) + "\n")
@@ -507,14 +644,6 @@ def main():
         (OUT / name).write_text(json.dumps(obj, indent=1) + "\n")
     print(f"fixtures: {len(roads['features'])} blocks, {len(routes['routes'])} routes, "
           f"{len(addresses['addresses'])} addresses, {len(poles['features'])} poles -> {OUT}")
-    if args.flood:
-        target = PRIVATE / "flood.pmtiles"
-        if target.exists():
-            print(f"{target} exists; left untouched")
-        else:
-            PRIVATE.mkdir(parents=True, exist_ok=True)
-            tippecanoe(flood_fixture(), target, "flood")
-            print(f"wrote FIXTURE {target} (gitignored, never published)")
 
 
 if __name__ == "__main__":
