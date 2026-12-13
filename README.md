@@ -10,6 +10,7 @@ never change the route.
 - `docs/` — brief, UX addendum, gold data contract (`docs/contract.md`)
 - `pipeline/` — Python + Bash data pipeline, bronze → silver → gold (see `pipeline/README.md`)
 - `web/` — MapLibre GL JS app (see `web/README.md`)
+- `STATUS.md` — where things stand and what needs Thomas
 - `DECISIONS.md` — every open choice resolved with a default; `REVIEW.md` — review rounds
 
 ## Run the pipeline (one command)
