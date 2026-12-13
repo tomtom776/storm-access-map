@@ -9,3 +9,6 @@ node_modules/
 
 # web/data holds the published gold files (the line above would otherwise ignore it)
 !web/data/
+
+# regenerate with pipeline/pull_houston_utility_poles.py
+datasets/houston_utility_poles_raw.parquet
