@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-13T07:54:56+00:00",
+  "built_at": "2026-12-13T08:46:26+00:00",
   "pilot_area": "Lindale Park",
   "scoring_extent": "All 15644 drivable road blocks in the bbox W-95.405 S29.772 E-95.325 N29.845 (Lindale Park civic club plus ~2-3 km around it, out to I-45, I-610, US-59/I-69 and I-10). Percentiles are ranked within this extent, not across the whole City of Houston.",
   "scoring": {
@@ -57,15 +57,7 @@
       "url": "https://tiledimageservices2.arcgis.com/nLl0k0Mja5hnSeSl/arcgis/rest/services/MAAPNext_FloodHazardZones/ImageServer",
       "date": "2026-12-12",
       "license": "terms pending (HCFCD)",
-      "note": "Zone polygons published on this site by Thomas's decision (2026-12-13) while HCFCD terms are pending."
-    },
-    {
-      "name": "Power poles",
-      "provider": "OpenStreetMap contributors (via Overpass)",
-      "url": "https://overpass-api.de",
-      "date": null,
-      "license": "ODbL",
-      "note": "Overpass unreachable at build (date null); OSM poles came via Overture"
+      "note": "Zone polygons published on this site by project decision (2026-12-13) while HCFCD terms are pending."
     },
     {
       "name": "Utility poles (street-level imagery)",
