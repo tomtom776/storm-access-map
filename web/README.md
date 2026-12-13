@@ -64,7 +64,7 @@ point, then `first_leg`, then the driven whole blocks `blocks[0 .. n-2]`; the la
 is the exit block (the destination, not driven). The route is a 3 px coffee line over a soft glow
 drawn *below* the street colors as a soft pale-honey halo `#F5D9A0` (at least 10 dE00 from the paper
 and from the ochre "moderate" streets), so hazard colors stay visible; the end gets an arrow and "To I-610",
-placed on the side with the fewest streets and places under it.
+placed in a small paper box on the side with the fewest streets and places under it.
 
 Wording follows `docs/ux-addendum.md`: exposure, "watch for", possible not certain. No road is
 ever drawn as closed or impassable.

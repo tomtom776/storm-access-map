@@ -265,11 +265,11 @@ body.phase-story.export-ready #skip-btn { display: none; }
   #print-head .eyebrow { margin: 0 0 1mm; font-size: 8pt; }
   #print-head h1 { font-size: 18pt; }
   #print-head p:last-child { margin: 1mm 0 3mm; color: var(--coffee-2); }
-  #print-map { display: block !important; width: 100%; height: auto; max-height: 122mm; object-fit: contain; border: 1px solid var(--line); }
+  #print-map { display: block !important; width: auto; max-width: 100%; height: auto; max-height: 110mm; margin: 0 auto; border: 1px solid var(--line); }
   #print-notes { margin-top: 3mm; }
   #print-notes h2 { font-size: 12pt; margin-bottom: 1.5mm; }
   #print-directions { margin: 0 0 2.5mm; padding-left: 5mm; }
-  #print-directions li { margin: .6mm 0; }
+  #print-directions li { margin: .4mm 0; }
   #print-legend ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 1.5mm 5mm; }
   #print-legend li { display: flex; align-items: center; gap: 1.5mm; }
   .sw-line, .sw-line.edged, .sw-route, .sw-route::after, .sw-fill, .sw-dot::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }

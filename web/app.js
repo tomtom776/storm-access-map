@@ -182,7 +182,7 @@ async function loadBasemapStyle() {
 }
 
 // ---------------------------------------------------------------- icons
-const ICONS = { house: 'icons/house.svg', pump: 'icons/pump.svg', basket: 'icons/basket.svg', arrow: 'icons/arrow.svg' };
+const ICONS = { house: 'icons/house.svg', pump: 'icons/pump.svg', basket: 'icons/basket.svg', arrow: 'icons/arrow.svg', offmap: 'icons/offmap.svg' };
 async function loadIcons(map) {
   await Promise.all(Object.entries(ICONS).map(([name, url]) => new Promise((res) => {
     const img = new Image();
@@ -197,6 +197,14 @@ async function loadIcons(map) {
     img.onerror = () => { console.warn('[icons] not loaded:', url); res(); };
     img.src = url;
   })));
+  // A paper box behind the route-end text (icon-text-fit), so no street line shows between its words.
+  const c = document.createElement('canvas');
+  c.width = c.height = 32;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = PAPER;
+  ctx.beginPath(); ctx.roundRect(1, 1, 30, 30, 9); ctx.fill();
+  ctx.strokeStyle = 'rgba(59,42,32,0.35)'; ctx.lineWidth = 1.5; ctx.stroke();
+  map.addImage('rp-box', ctx.getImageData(0, 0, 32, 32), { pixelRatio: 2, stretchX: [[10, 22]], stretchY: [[10, 22]] });
 }
 
 // ---------------------------------------------------------------- street paint
@@ -378,25 +386,34 @@ function addLayers(map) {
   // Points drawn in the canvas (so they also appear in the PDF): home, route end, gas, groceries.
   map.addSource('pts', { type: 'geojson', data: emptyFC() });
   const kind = (k) => ['==', ['get', 'kind'], k];
-  map.addLayer({ id: 'pts-icon', type: 'symbol', source: 'pts', filter: ['all', ['!', kind('home')], ['!', kind('exit')], ['!', kind('edge')]],
-    layout: { 'icon-image': ['match', ['get', 'kind'], 'grocery', 'rp-basket', 'rp-pump'], 'icon-size': 0.8,
-      'icon-pitch-alignment': 'viewport', 'icon-allow-overlap': true, 'symbol-sort-key': ['get', 'prio'],
+  // Place names in their own layer below the icons: MapLibre places upper layers first, so every name
+  // gives way to every icon (house, route end, pumps, baskets) and to the route-end text (D122).
+  const placeKinds = ['all', ['!', kind('home')], ['!', kind('exit')], ['!', kind('edge')]];
+  map.addLayer({ id: 'pts-label', type: 'symbol', source: 'pts', filter: placeKinds,
+    layout: { 'symbol-sort-key': ['get', 'prio'],
       'text-field': ['get', 'label'], 'text-font': FONT_BOLD, 'text-size': 12.5, 'text-max-width': isPhone() ? 9 : 12,
-      'text-variable-anchor': isPhone() ? ['top', 'bottom', 'left', 'right'] : ['left', 'right', 'top', 'bottom'],
-      'text-radial-offset': 1.15, 'text-justify': 'auto', 'text-optional': true, 'text-padding': 3 },
+      'text-variable-anchor': isPhone() ? ['top', 'bottom', 'left', 'right', 'top-left', 'top-right', 'bottom-left', 'bottom-right']
+        : ['left', 'right', 'top', 'bottom', 'top-left', 'top-right', 'bottom-left', 'bottom-right'],
+      'text-radial-offset': 1.45, 'text-justify': 'auto', 'text-padding': 1 },
     paint: { 'text-color': COFFEE, 'text-halo-color': PAPER, 'text-halo-width': 3 } });
-  // Route end above the pumps (drawn on top, placed first); a wide paper halo keeps hazard lines off its text.
-  // The anchor is chosen in declutter() (the side with the fewest streets, places and labels under it, D121);
-  // the text always shows and is placed before the places, whose labels give way to it.
+  map.addLayer({ id: 'pts-icon', type: 'symbol', source: 'pts', filter: placeKinds,
+    layout: { 'icon-image': ['match', ['get', 'kind'], 'grocery', 'rp-basket', 'rp-pump'], 'icon-size': 0.8,
+      'icon-pitch-alignment': 'viewport', 'icon-allow-overlap': true, 'symbol-sort-key': ['get', 'prio'] } });
+  // Route end (circled arrow) and, in the PDF, supermarkets off the map (green pointer, D123).
   map.addLayer({ id: 'exit-icon', type: 'symbol', source: 'pts', filter: ['any', kind('exit'), kind('edge')],
-    layout: { 'icon-image': 'rp-arrow', 'icon-size': 0.95, 'icon-rotate': ['coalesce', ['get', 'rot'], 0], 'icon-rotation-alignment': 'map',
-      'icon-pitch-alignment': 'viewport', 'icon-allow-overlap': true,
-      'text-field': ['get', 'label'], 'text-font': FONT_BOLD, 'text-size': 12.5, 'text-allow-overlap': true,
+    layout: { 'icon-image': ['match', ['get', 'kind'], 'edge', 'rp-offmap', 'rp-arrow'], 'icon-size': 0.95,
+      'icon-rotate': ['coalesce', ['get', 'rot'], 0], 'icon-rotation-alignment': 'map',
+      'icon-pitch-alignment': 'viewport', 'icon-allow-overlap': true } });
+  // Their text sits in a paper box, on the side chosen in declutter() (fewest streets, icons and labels
+  // under it, D121/D122); it always shows and is placed before the places, whose labels give way to it.
+  map.addLayer({ id: 'exit-label', type: 'symbol', source: 'pts', filter: ['any', kind('exit'), kind('edge')],
+    layout: { 'text-field': ['get', 'label'], 'text-font': FONT_BOLD, 'text-size': 12.5, 'text-allow-overlap': true, 'text-max-width': 30,
       'text-anchor': ['coalesce', ['get', 'anchor'], 'left'], 'text-offset': ['coalesce', ['get', 'off'], ['literal', [1.2, 0]]],
-      'text-justify': 'auto', 'text-padding': 4 },
-    paint: { 'text-color': COFFEE, 'text-halo-color': PAPER, 'text-halo-width': 5 } });
+      'icon-image': 'rp-box', 'icon-text-fit': 'both', 'icon-text-fit-padding': [2, 5, 1, 5], 'icon-allow-overlap': true,
+      'icon-pitch-alignment': 'viewport', 'text-pitch-alignment': 'viewport' },
+    paint: { 'text-color': COFFEE } });
   map.addLayer({ id: 'home-icon', type: 'symbol', source: 'pts', filter: kind('home'),
-    layout: { 'icon-image': 'rp-house', 'icon-size': 1, 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-anchor': 'bottom', 'icon-offset': [0, 4],
+    layout: { 'icon-image': 'rp-house', 'icon-size': 1, 'icon-allow-overlap': true, 'icon-anchor': 'bottom', 'icon-offset': [0, 4],
       'text-field': ['coalesce', ['get', 'hlabel'], 'Your home'], 'text-font': FONT_BOLD, 'text-max-width': 12, 'text-size': 14, 'text-allow-overlap': true,
       'text-anchor': ['coalesce', ['get', 'anchor'], 'top'], 'text-offset': ['coalesce', ['get', 'off'], ['literal', [0, 0.5]]] },
     paint: { 'text-color': COFFEE, 'text-halo-color': PAPER, 'text-halo-width': 3 } });
@@ -504,13 +521,16 @@ function setPoints(kinds) {
     add('home', [a.lon, a.lat], { prio: 0, hlabel: nextDoor.length ? `Your home\n(${nextDoor[0][1].name} next door)` : 'Your home',
       ...hp });
   }
-  if (a && r && kinds.includes('exit') && Array.isArray(r.exit_lonlat) && !zeroRoute(r)) add('exit', r.exit_lonlat, { label: exitTo(r.exit), prio: 1, rot: exitBearing(r) });
+  if (a && r && kinds.includes('exit') && Array.isArray(r.exit_lonlat) && !zeroRoute(r)) add('exit', r.exit_lonlat, { label: exitTo(r.exit).replace(/ /g, '\u00a0'), prio: 1, rot: exitBearing(r) });
   const far = new Set(state.printFar || []); // print only: supermarkets too far out to frame get an edge arrow (D120)
   places.forEach(([kind, g], i) => {
     if (nextDoor.includes(places[i])) return;
     if (far.has(g)) {
       const e = edgePoint([a.lon, a.lat], [g.lon, g.lat]);
-      if (e) add('edge', e.c, { label: `${g.name} ${dist(g.dist_ft ?? metres([a.lon, a.lat], [g.lon, g.lat]) * 3.281)}`, prio: 1.5, rot: e.rot });
+      // "2nd Fiesta Mart" when a nearer store of the same name is on the map, so it is not read as its label.
+      const twin = places.some(([k2, g2]) => k2 === 'grocery' && g2 !== g && !far.has(g2) && g2.name === g.name);
+      const d = dist(g.dist_ft ?? metres([a.lon, a.lat], [g.lon, g.lat]) * 3.281).replace(/ /g, '\u00a0');
+      if (e) add('edge', e.c, { label: `${twin ? '2nd ' : ''}${g.name}, ${d}`, prio: 1.5, rot: e.rot });
       return;
     }
     add(kind, [g.lon, g.lat], { label: g.name, prio: 2 + i });
@@ -522,28 +542,35 @@ function setPoints(kinds) {
   state.map.getSource('pts').setData({ type: 'FeatureCollection', features: out });
   state.ptsKinds = new Set(out.map((f) => f.properties.kind));
 }
-/** Where the line from the home toward an off-map place leaves the view (inset), and its bearing. */
+/** Where the line from the home toward an off-map place leaves the view: the pointer sits at the map's
+ *  very edge in the store's direction, and its bearing. */
 function edgePoint(home, place) {
   const map = state.map, cv = map.getCanvas();
-  const W = cv.clientWidth, H = cv.clientHeight, ix = 60, iy = 48;
+  const W = cv.clientWidth, H = cv.clientHeight, m = 14;
   const h = map.project(home), p = map.project(place);
   const dx = p.x - h.x, dy = p.y - h.y;
   let t = 1;
-  if (dx > 0) t = Math.min(t, (W - ix - h.x) / dx); else if (dx < 0) t = Math.min(t, (ix - h.x) / dx);
-  if (dy > 0) t = Math.min(t, (H - iy - h.y) / dy); else if (dy < 0) t = Math.min(t, (iy - h.y) / dy);
+  if (dx > 0) t = Math.min(t, (W - m - h.x) / dx); else if (dx < 0) t = Math.min(t, (m - h.x) / dx);
+  if (dy > 0) t = Math.min(t, (H - m - h.y) / dy); else if (dy < 0) t = Math.min(t, (m - h.y) / dy);
   if (!(t > 0)) return null;
   const ll = map.unproject([h.x + dx * t, h.y + dy * t]);
   return { c: [ll.lng, ll.lat], rot: (bearing(home, place) - map.getBearing() + 360) % 360 };
 }
-/** Route-end (and edge-arrow) text: of eight sides of the arrow, take the one whose text box covers the
- *  fewest drawn streets and placed icons/labels and stays on the map; the box then becomes an obstacle,
- *  so places are pushed off it (D121). */
+const iconSize = (id, d) => { const v = state.map.getLayoutProperty(id, 'icon-size'); return typeof v === 'number' ? v : d; };
+const overlaps = (a, b) => !(a[2] <= b[0] || a[0] >= b[2] || a[3] <= b[1] || a[1] >= b[3]);
+const circleHitsBox = (o, b) => Math.hypot(o.x - Math.max(b[0], Math.min(o.x, b[2])), o.y - Math.max(b[1], Math.min(o.y, b[3]))) < o.r;
+/** Route-end (and off-map pointer) text: of eight sides of the icon, take the one whose text box covers
+ *  the fewest drawn streets, icons and labels (the house's real footprint and the "Your home" box
+ *  included) and stays on the map, clear of the story card; the box then becomes an obstacle (D121, D122). */
 function placeEndLabel(f, at, r, placed) {
   const map = state.map, cv = map.getCanvas();
   const W = cv.clientWidth, H = cv.clientHeight;
-  const fs = state.exporting || (state.iconScale || 1) < 1 ? 15 : 12.5;
-  const tw = String(f.properties.label || '').length * fs * 0.6 + 8, th = fs * 1.3 + 6;
-  const g = (r + 5) / fs, d = g * 0.75;
+  const pad = state.phase === 'story' && !state.exporting ? padding() : { top: 0, bottom: 0, left: 0, right: 0 };
+  // Keep off the story card: left of the map on desktop, below it on the phone.
+  const view = [pad.left > 100 ? pad.left - 40 : 0, 0, W, H - (pad.bottom > 150 ? pad.bottom - 30 : 0)];
+  const fs = state.exporting ? 15 : 12.5;
+  const tw = String(f.properties.label || '').length * fs * 0.6 + 10, th = fs * 1.2 + 3;
+  const g = (r + 6) / fs, d = (r * 0.75 + 5) / fs;
   const cands = [['left', [g, 0]], ['right', [-g, 0]], ['top', [0, g]], ['bottom', [0, -g]],
     ['top-left', [d, d]], ['bottom-left', [d, -d]], ['top-right', [-d, d]], ['bottom-right', [-d, -d]]];
   const lineLayers = ['roads', 'route-line', 'leg-line', 'flood-pieces'].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
@@ -552,65 +579,65 @@ function placeEndLabel(f, at, r, placed) {
     const ax = at.x + off[0] * fs, ay = at.y + off[1] * fs;
     const x0 = an.endsWith('left') ? ax : an.endsWith('right') ? ax - tw : ax - tw / 2;
     const y0 = an.startsWith('top') ? ay : an.startsWith('bottom') ? ay - th : ay - th / 2;
-    const box = [x0 - 3, y0 - 3, x0 + tw + 3, y0 + th + 3];
-    const outside = Math.max(0, -box[0]) + Math.max(0, box[2] - W) + Math.max(0, -box[1]) + Math.max(0, box[3] - H);
-    const hits = placed.filter((o) => (o.box
-      ? !(o.box[2] < box[0] || o.box[0] > box[2] || o.box[3] < box[1] || o.box[1] > box[3])
-      : o.x + o.r > box[0] && o.x - o.r < box[2] && o.y + o.r > box[1] && o.y - o.r < box[3])).length;
+    const box = [x0 - 2, y0 - 2, x0 + tw + 2, y0 + th + 2];
+    const outside = Math.max(0, view[0] - box[0]) + Math.max(0, box[2] - view[2]) + Math.max(0, view[1] - box[1]) + Math.max(0, box[3] - view[3]);
+    const hits = placed.filter((o) => (o.box ? overlaps(o.box, box) : circleHitsBox(o, box))).length;
     let streets = 0;
     try { streets = new Set(map.queryRenderedFeatures([[box[0], box[1]], [box[2], box[3]]], { layers: lineLayers }).map((q) => q.properties?.block_id ?? q.layer.id)).size; } catch { /* layers not ready */ }
-    const score = outside * 5 + hits * 40 + streets * 6 + i * 0.5;
+    const score = (outside > 0 ? 200 + outside : 0) + hits * 400 + streets * 6 + i * 0.5;
     if (!best || score < best.score) best = { score, an, off, box };
   });
   f.properties.anchor = best.an;
   f.properties.off = best.off;
   placed.push({ box: best.box });
 }
-/** Icons never sit on each other: in screen space, at the current view, an icon that would overlap one
- *  already placed (home first, then the route end, then places by priority) is displaced just enough,
- *  with its label. Re-run after every camera move. */
+/** Icons and labels never sit on each other. In screen space, at the current view: the house (its real
+ *  footprint, drawn above its point) and its "Your home" box go first; then the route end and its text,
+ *  then places by priority, each displaced just enough to clear everything placed before it.
+ *  Re-run after every camera move. */
 function declutter(feats) {
   const map = state.map;
-  const k = state.iconScale || 1;
-  const size = { home: 20, exit: 13, edge: 13, gas: 13, grocery: 13 };
+  const sh = iconSize('home-icon', 1), sp = iconSize('pts-icon', 0.8), se = state.exporting ? 0.6 : iconSize('exit-icon', 0.95);
+  const rad = { exit: 13 * se, edge: 13 * (state.exporting ? 0.95 : se), gas: 17 * sp, grocery: 16 * sp };
   const placed = [];
   const order = [...feats].sort((a, b) => (a.properties.prio ?? 9) - (b.properties.prio ?? 9));
   for (const f of order) {
     const kind = f.properties.kind;
-    const r = (size[kind] || 13) * k;
     const p0 = map.project(f.geometry.coordinates);
-    const c = { x: p0.x, y: p0.y - (kind === 'home' ? 18 * k : 0) }; // the house hangs above its point
-    const clear = (q) => placed.every((o) => (o.box
-      ? Math.hypot(q.x - Math.max(o.box[0], Math.min(q.x, o.box[2])), q.y - Math.max(o.box[1], Math.min(q.y, o.box[3]))) >= r + 2
-      : Math.hypot(o.x - q.x, o.y - q.y) >= o.r + r + 3));
-    let best = c;
-    if (!clear(c)) {
-      best = null;
-      for (let step = 1; step <= 6 && !best; step++) {
-        for (let i = 0; i < 12; i++) {
-          const ang = (i / 12) * 2 * Math.PI;
-          const q = { x: c.x + Math.cos(ang) * step * 8 * k, y: c.y + Math.sin(ang) * step * 8 * k };
-          if (clear(q)) { best = q; break; }
-        }
-      }
-      best ||= c;
-      const ll = map.unproject([p0.x + best.x - c.x, p0.y + best.y - c.y]);
-      f.geometry = { type: 'Point', coordinates: [ll.lng, ll.lat] };
-    }
-    placed.push({ x: best.x, y: best.y, r });
-    if (kind === 'exit' || kind === 'edge') placeEndLabel(f, best, r, placed);
     if (kind === 'home') {
-      // Keep places off the "Your home" label too (approximate text box from its anchor and offset).
-      const fs = state.exporting || state.iconScale < 1 ? 16 : 14;
+      // House: drawn 40 px tall (x icon-size) with its bottom 4 px below the point; body x +-16.5, y -32..-1.
+      placed.push({ box: [p0.x - 17 * sh, p0.y - 33 * sh, p0.x + 17 * sh, p0.y] });
+      const fs = state.exporting ? 16 : 14;
       const lines = String(f.properties.hlabel || 'Your home').split('\n');
-      const tw = Math.max(...lines.map((l) => l.length)) * fs * 0.56, th = fs * 1.25 * lines.length;
+      const tw = Math.max(...lines.map((l) => l.length)) * fs * 0.58 + 6, th = fs * 1.2 * lines.length + 4;
       const [ox, oy] = (f.properties.off || [0, 0.5]).map((v) => v * fs);
       const ax = p0.x + ox, ay = p0.y + oy;
       const an = f.properties.anchor || 'top';
       const x0 = an === 'left' ? ax : an === 'right' ? ax - tw : ax - tw / 2;
       const y0 = an === 'top' ? ay : an === 'bottom' ? ay - th : ay - th / 2;
-      placed.push({ box: [x0, y0, x0 + tw, y0 + th] });
+      placed.push({ box: [x0 - 3, y0 - 2, x0 + tw + 3, y0 + th + 2] });
+      continue;
     }
+    const r = rad[kind] || 13;
+    const clear = (q) => placed.every((o) => (o.box
+      ? Math.hypot(q.x - Math.max(o.box[0], Math.min(q.x, o.box[2])), q.y - Math.max(o.box[1], Math.min(q.y, o.box[3]))) >= r + 2
+      : Math.hypot(o.x - q.x, o.y - q.y) >= o.r + r + 3));
+    let best = p0;
+    if (!clear(p0)) {
+      best = null;
+      for (let step = 1; step <= 10 && !best; step++) {
+        for (let i = 0; i < 16; i++) {
+          const ang = (i / 16) * 2 * Math.PI;
+          const q = { x: p0.x + Math.cos(ang) * step * 6, y: p0.y + Math.sin(ang) * step * 6 };
+          if (clear(q)) { best = q; break; }
+        }
+      }
+      best ||= p0;
+      const ll = map.unproject([best.x, best.y]);
+      f.geometry = { type: 'Point', coordinates: [ll.lng, ll.lat] };
+    }
+    placed.push({ x: best.x, y: best.y, r });
+    if (kind === 'exit' || kind === 'edge') placeEndLabel(f, best, r, placed);
   }
 }
 /** Put "Your home" on the side of the house that points away from the start of the route. */
@@ -1027,7 +1054,8 @@ function legendRows({ forPrint = false } = {}) {
   const k = state.ptsKinds || new Set();
   if (k.has('exit')) rows.push(li(swIcon('arrow'), `${exitTo(r && r.exit)}: where your route meets the freeway`));
   if (k.has('gas')) rows.push(li(swIcon('pump'), 'Gas station'));
-  if (k.has('grocery')) rows.push(li(swIcon('basket'), 'Supermarket'));
+  if (k.has('grocery') || k.has('edge')) rows.push(li(swIcon('basket'), 'Supermarket'));
+  if (k.has('edge')) rows.push(li(swIcon('offmap'), 'Supermarket off this map (pointer at the edge)'));
   if (!forPrint && vis('homes')) rows.push(li(swDot(COFFEE), 'Home: click to plan its route out'));
   return rows.join('');
 }
@@ -1163,7 +1191,7 @@ function nearestLines() {
   else if (r) out.push({ icon: 'arrow', title: `${exitTo(r.exit)}: ${exitPlain(r.exit)}`, text: `${dist(r.length_ft)} along your route out, ${bearingWord(home, r.exit_lonlat || home)} of home` });
   const n = a.nearest || {};
   for (const g of asList(n.gas).slice(0, 3)) out.push({ icon: 'pump', title: `Gas: ${g.name}`, text: `${dist(g.dist_ft)} ${bearingWord(home, [g.lon, g.lat])} (${howOf('gas')})` });
-  for (const g of asList(n.grocery)) out.push({ icon: 'basket', title: `Supermarket: ${g.name}`, text: `${dist(g.dist_ft)} ${bearingWord(home, [g.lon, g.lat])} (${howOf('grocery')})${(state.printFar || []).includes(g) ? '; off this map, the arrow at its edge points to it' : ''}` });
+  for (const g of asList(n.grocery)) out.push({ icon: 'basket', title: `Supermarket: ${g.name}`, text: `${dist(g.dist_ft)} ${bearingWord(home, [g.lon, g.lat])} (${howOf('grocery')})${(state.printFar || []).includes(g) ? '; off this map, the green pointer at its edge aims at it' : ''}` });
   return out;
 }
 
@@ -1292,11 +1320,11 @@ function prepareExport() {
   map.resize();
   map.setPixelRatio(3);
   // Print sizes: labels larger, house / arrow / dots smaller, so a short route stays readable.
-  map.setLayoutProperty('pts-icon', 'text-size', 15);
-  map.setLayoutProperty('exit-icon', 'text-size', 15);
+  map.setLayoutProperty('pts-label', 'text-size', 15);
+  map.setLayoutProperty('exit-label', 'text-size', 15);
   map.setLayoutProperty('home-icon', 'text-size', 16);
   map.setLayoutProperty('home-icon', 'icon-size', 0.6);
-  map.setLayoutProperty('exit-icon', 'icon-size', 0.6);
+  map.setLayoutProperty('exit-icon', 'icon-size', ['match', ['get', 'kind'], 'edge', 0.95, 0.6]); // the off-map pointer stays easy to see
   map.setLayoutProperty('pts-icon', 'icon-size', 0.7);
   map.setPaintProperty('poles-route', 'circle-radius', 2.4);
   map.setPaintProperty('poles-route', 'circle-stroke-width', 0.8);
@@ -1314,8 +1342,8 @@ function prepareExport() {
     document.body.classList.remove('exporting');
     map.setPixelRatio(prevRatio);
     map.resize();
-    map.setLayoutProperty('pts-icon', 'text-size', 12.5);
-    map.setLayoutProperty('exit-icon', 'text-size', 12.5);
+    map.setLayoutProperty('pts-label', 'text-size', 12.5);
+    map.setLayoutProperty('exit-label', 'text-size', 12.5);
     map.setLayoutProperty('home-icon', 'text-size', 14);
     map.setLayoutProperty('home-icon', 'icon-size', 1);
     map.setLayoutProperty('exit-icon', 'icon-size', 0.95);
