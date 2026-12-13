@@ -730,3 +730,209 @@ Polish after the Round 10 PASS, checked by the orchestrator from the producer's 
 - N8: off-map supermarket gets its own green double-chevron pointer at the map edge, labeled "2nd Fiesta Mart, 1.7 mi" for 413 Gale, with a legend row; PDF still one page.
 - N6 left open by design: no true oxblood passes the route-line and CVD bars; floodway stays #732B5B (aubergine). Alternative #8B5458 (dusty rosewood) passes all bars but is lighter; one-line change if the owner prefers (D124).
 - Verdict: release.
+
+## Round 12 (UX round 2) — reviewer — 2026-12-13
+Independent review of the uncommitted web changes for docs/citywide-plan.md A1–A3 (web/app.js, style.css, index.html, README.md; DECISIONS D125–D128) against the current pilot web/data (851 homes). Evidence: scratchpad/review12/.
+
+### What was run
+- **Pitched start (A1):** 4 homes (101 Avenue of Oaks NW, 413 Gale S, 4707 Irvington SE, 718 North Loop East zero route) chosen through the landing search, desktop 1280×800 and iPhone 13, each with and without `reducedMotion: 'reduce'` (16 runs).
+- **Scroll-linked story (A2):** 413 Gale, every card transition in 20 scroll steps (148 samples per run), desktop and phone, with and without reduced motion; card opacity and the paint opacity of roads / roads-b / flood / canopy / poles / trees / route / icons at each step; mid-transition screenshots; a fast jump sequence (end → top → trees → route); a slow scroll back to the top; a ±37 px oscillation across a midpoint.
+- **PDF (A3):** 11 PDFs through the app's own export button (`window.print` stubbed, then `page.pdf({format:'Letter'})`): longest route (612 Canadian), most flood length (603 Gale), most blocks and poles (4707 Irvington, also exported from the story's end step on desktop and phone), most trees (604 Gale), most flood zones (502 Canadian), zero route (718 North Loop East), two ordinary homes (101 Avenue of Oaks, 105 Kelley), and 612 Canadian from a phone. Page count with pypdf, pages rendered with pdftoppm and inspected.
+- **Regressions:** browse → click a home (desktop click, phone tap), Skip, the 5 free-map modes, info dialog, Start over, search again; console errors and HTTP ≥ 400 in every run; tone wording.
+
+### Passing
+- **A1 pitched start:** Starting point pitch is 55 in all 16 runs. The bearing equals home → route end to within 0.1° (AoO 351.1, 413 Gale 250.8, Irvington 269.3; 718 has no route, so the bearing is 0). The route summary is at pitch 45 with the same bearing. 2.5 s later it is still 45, so nothing resets to flat. Reduced motion: 1–2 camera `move` events per step (jumps), no fly-along, and the tilt is kept. Without reduced motion the start eases (phone pitch 26–40 at 0.4 s) and the fly-along runs. The home is clear of the card at the start (desktop x 756 vs card right 414; phone y ≈ 302 vs card top 371). The 3D start view reads well (`pitch_desk_413_Gale_start.png`, `pitch_phone_4707_Irvington_start.png`).
+- **A2 scroll-linked:**
+  - Card opacity moves 0.25 → 1 in steps of ≤ 0.12 per 5 % of scroll.
+  - Overlays (flood fill and pieces, canopy, route line, place icons) follow t continuously.
+  - Street colors cross-fade: the incoming pair rises 0 → 1 over about 4 steps and the outgoing pair falls over about 4 steps, with both at full strength in the middle. The largest single step is 0.36 (phone), never 0.3 → 1. The only 1 ↔ 0 flips are the pair hand-over at t ≈ 1, where the same look moves from `roads-b` to `roads` in one call, so it is visually identical.
+  - Mid-points stay readable (`scroll_desk_mid_route-flood.png`, `scroll_desk_mid_trees-total.png`, `scroll_phone_mid_flood-poles.png`).
+  - The step and camera switch at t ≈ 0.5 with eased moves (1.2 s). Reduced motion: the same opacity curves, the camera jumps, and there is no lift.
+  - Fast jumps settle on the right step (route, pitch 45). Scrolling back to the top restores the start view at pitch 55.
+  - 0 console errors.
+- **A3 PDF:** all 11 PDFs are exactly 1 page (612×792 pt, one `/Type /Page`).
+  - Gas and supermarket lists are gone. The legend is two rows at 7 pt, and the safety footer is intact.
+  - "On your way out" numbers all match routes.json / addresses.json:
+    - Lengths, for example 3750 ft → 0.7 mi, 998 → 1,000 ft, 451 → 450 ft.
+    - Flood length per zone, for example High 891 → 890 ft, Moderate 2403 → 0.5 mi, Community 34 → 30 ft.
+    - Poles 51/42/35/32/31/14/7 and trees 35/35/26/21/28/1/0.
+    - Nearest gas and supermarket as the minimum `dist_ft`, matching my haversine within 0.5 % and the compass word (e.g. Irvington Valero 2707 ft → 0.5 mi north, Fiesta 3011 → 0.6 mi southwest; 718 Shell 37 → 40 ft north).
+  - The "Off-map supermarket" legend row appears only with a drawn edge pointer.
+- **Regressions:**
+  - Browse → click (desktop) or tap (phone, zoomed in) a home starts its story at pitch 55.
+  - Skip → free map at pitch 0. The 5 modes show the right legend titles and layers.
+  - The info dialog opens and closes. Start over returns to the landing with the search cleared and no query string. Searching again gives pitch 55.
+  - 0 console errors and 0 HTTP ≥ 400 in all runs.
+  - Wording: the only "closed" hits are "never marks a road closed". The print footer is unchanged.
+
+### Findings
+- **R12-1 — major: phone route summary is a sliver above the card, and its start is partly under the card.**
+  - On iPhone 13 the route step (pitch 45, phone bottom padding about 634 px) fits the whole route into a band of about 80–90 px directly above the card top (296), at zoom 13.2–13.3 for the longer routes:
+    - 4707 Irvington: route y 208–297 and 12 of 52 route vertices under the card. The first leg south from the home, about 250 ft, is hidden (`pitch_phone_4707_Irvington_route.png`).
+    - 612 Canadian: route y 209–294 with the home anchor at 296.
+    - 101 Avenue of Oaks: route y 214–289.
+  - The top two thirds of the screen show unrelated neighborhoods, and "Your home" sits on top of the route line.
+  - Round 10 had the route at y 97–283 above a card at 331. This regresses that check, and it misses the brief's "home and route visible, not hidden behind the card".
+  - Desktop is fine: route y 258–579, nothing under the card.
+  - Fix: on phones, give the summary less zoom-out at pitch (or a pitch of about 35) and cap the bottom padding so the route fills the space above the card.
+- **R12-2 — minor: the step flips back and forth with no hysteresis.** A ±37 px scroll across the midpoint switched route ↔ flood 6 times in 2.4 s. Each switch starts a camera move, and re-entering "route" restarts the full fly-along. A finger resting near a midpoint on a phone makes the camera ping-pong. Fix: a small dead band (e.g. switch at t > 0.55 going forward and t < 0.45 going back).
+- **R12-3 — minor: the zero-route PDF clips a direction line mid-text.** 718 North Loop East: "Your home is right on North Loop East Frontage Road, …" is cut by the one-line ellipsis rule. The rest is in the metrics, but the brief says nothing is clipped mid-text. Let the single zero-route line wrap, or shorten it to "Already at freeway access".
+- **R12-4 — minor (pre-existing, not from this batch):**
+  - The fly-along swings the bearing about 120° and back for some homes (413 Gale: −109 → 128 → −106).
+  - On a phone, browse opens at zoom 13.2, below the homes layer's minzoom of 14.5, so "Click a home to plan its route out" has no dots until the reader zooms in. This belongs to A4 / section B.
+- Note: about 22 % of the PDF page stays blank under the footer. The map could be taller, but this is not required.
+- Limits: frame smoothness on a real phone was not measurable here (headless software GL). The code is rAF-throttled, and per-frame work is limited to paint-opacity changes.
+
+### Verdict: **FAIL**
+A1 (tilt, bearing, reduced motion), A2 (continuous card and layer fades, eased camera) and A3 (always one page, correct metrics, compact legend) all pass. The verdict is FAIL on R12-1 alone: the phone route summary regresses visibility, which the brief explicitly asked to check. R12-2 and R12-3 are quick fixes to make in the same pass.
+
+
+## Round 14 (citywide pipeline) — reviewer — 2026-12-13
+
+Reviewer: independent agent. Scope: `pipeline/*.py` changes, the gold v2 outputs in `web/data`, `docs/contract.md` "v2 citywide", D140-D150. Pipeline code and outputs were not edited. Scratch work is in `/tmp/claude-0/s/261542117081/scratchpad/review_pipe/`.
+
+### What was run
+- Code review of `git diff HEAD -- pipeline docs`: freeway rule, routing, trees chunking, flood chunking, gold writer.
+- Independent v2 reader (`reader.py`), written from the contract text only:
+  - Grid key from lon/lat; all 852 block shards and 318 home shards loaded; `block_ranges` lookup checked.
+  - Next-hop walk of **every** home (615,681 routes).
+  - `ho` recount, `fz` vs `fl`, next-hop cost chain at every block end, node coordinates, and `len` vs decoded geometry (20,000-block sample).
+- Stratified geometry walk (`geom_chk.py`): 2,500 homes, about 5 per area.
+- Search check (`search_chk.py`): 2,154 homes, 4 per area across 543 areas.
+- Pilot comparison against `data/pilot_ref` v1 `routes.json` / `addresses.json` (`pilot_cmp.py`), with my own along-route counts.
+- Freeway-rule checks:
+  - Overture 2026-11-18.0 motorway/trunk segments re-queried for a ring around the bbox.
+  - A major-road Dijkstra for a 60-home sample in ZIP 77336/77345/77532.
+  - A re-run of the reverse Dijkstra on the gold graph with entries changed (`spo3.py`, `frmiss3.py`).
+  - Maps: `spo.png`, `northeast.png`.
+- `bash pipeline/run.sh --from gold` re-run (266 s + check 14 s, exit 0), with sha256 of all 1,182 files compared before and after.
+
+### Passing
+- **Walk:**
+  - 615,681 routes walked plus 1,303 zero-length routes. Every walked route ends on an `x = 1` block, and `exit == xb`.
+  - 0 cycles, 0 dead ends, 0 non-adjacent hops and 0 one-way violations (first leg included).
+  - `ca`/`cb` = `s` + next cost on all 1.36 M block ends.
+  - Stratified geometry: max gap between consecutive blocks 0.36 ft; route length from geometry within 1% for 2,500/2,500.
+  - Home to snapped point: p50 87 ft, p99 217 ft.
+- **Counts:**
+  - `ho` matches my recount for all 679,592 blocks, once the first (snapped) block is counted. See minor m6.
+  - No-route homes: 3,049 = 1,128 with `blk` null + 1,921 snapped. This matches D142.
+- **Search:** sorted; 2,154/2,154 sampled labels found via the cell lists and then in the shard. "avenue of oaks" finds "Avenue of Oaks Street".
+- **Size:** 340.3 MB in 1,182 files. The largest file is `roads.pmtiles` at 59.1 MB; the largest shards are 0.66 MB (blocks) and 0.55 MB (homes); `search.json` is 0.75 MB.
+- **Byte-stable:** after the gold re-run, all files are identical except `meta.json` (`built_at`).
+- **D150 verified independently:** 851/851 identical routes (same first block, same driven blocks in order, same exit, length within 1 ft). My own contract counts give flood within 2 ft 851/851, poles same 849/851 (515 Moody 39 vs 38, 304 Sue 21 vs 20) and trees same 451/851 (all within 3).
+- **D141 pilot numbers verified:**
+  - Frontage 550 → 548 and entries 692 → 696.
+  - The 2 lost blocks are `Eastex Freeway Frontage Road` with class secondary + subclass link, excluded by `subclass <> 'link'`. There are 22 such blocks citywide, so this is harmless.
+  - The 6 new entries are Hardy Toll Road ramps.
+- **Data sanity:**
+  - 374,813 scored blocks; total_pct 0-98.8; low/moderate/high = 50.1/40.6/9.3% of blocks.
+  - flood_exp 0-3; zone feet never exceed block length; tree crown max 40 m (< the 150 ft prefilter).
+  - 2,698 gas stations and 438 supermarkets (brands look right).
+  - 557 areas; every home has an area; area home sums = 620,033.
+- **Code:** no secrets (Mapillary token read from the environment only); no CI or scheduled refresh. The trees chunk core/margin logic and the per-chunk flood exclusivity are sound. Units are ft (EPSG:2278 / flat projection).
+
+### Findings
+- **R14-1 — major: Beltway 8 and SH-249 feeders are not freeway entries where the mainline is the tollway.**
+  - Cause: `name_ok` needs the frontage name to contain the mainline name with direction words stripped ("Sam Houston Tollway", "Tomball Tollway"). The feeders are named "West Sam Houston **Parkway** North" and "Tomball Parkway", so they fail the match. They only pass where the mainline is labelled "Beltway 8".
+  - Effect: 1,325 one-way blocks within 150 ft of the mainline (more than 80% of their length) are not entries: 1,139 next to "Sam Houston Tollway" and 175 next to Tomball/249. 59,486 homes (9.6%) drive along one of them before a "Sam Houston Tollway on-ramp".
+  - With them made entries, 84,799 routes change: shorter by median 1,219 ft, mean 2,048 ft, p90 4,598 ft.
+  - This contradicts D141's own stated example. The exit names are also inconsistent: "Sam Houston Tollway on-ramp" vs "(Beltway 8 feeder)" for the same road.
+  - Fix: match on route names and refs as well (Beltway 8 / Sam Houston), or a Parkway↔Tollway alias. Then re-check the counts.
+- **R14-2 — major: the network bbox cuts off the SH-99 Grand Parkway interchanges, so Huffman routes are artifacts.**
+  - The bbox edge is N 30.138 / E −95.044. Overture has SH-99 links at about (−95.18, 30.145), (−95.16, 30.149), (−95.10, 30.151), (−95.07, 30.15) and (−95.03, 30.10), all just outside it.
+  - 3,012 homes in 77336 (Huffman) have an outside ramp at least 1 mi closer in straight line than their current exit (mean 6.7 vs 10.1 mi).
+  - Major-road Dijkstra, 12 sampled 77336 homes: pipeline 11.3 mi, in-bbox best 10.1 mi, outside SH-99 ramps 8.6 mi. One home goes from 15.5 to 7.2 mi.
+  - Kingwood (77345) is **not** an artifact: major-road check 6.0 mi vs pipeline 5.8 mi to US-59, with SH-99 farther (9.4 mi). US-59 feeders exist all along Kingwood (366 entry blocks up to 30.138). Its long routes reflect real distance; no freeway entries are missed there.
+  - 77532: about 7.5 mi in-bbox vs 10 mi outside, so it is fine.
+  - Fix: extend the network/download bbox north and east (e.g. +10 km), or add all motorway/trunk links within ~10 km of the city.
+- **m1 — minor: "South Post Oak Road" is a real freeway stub with the wrong label.**
+  - It is a real freeway stub that feeds the I-610 West/South Loop interchange (see `spo.png`), so these are real entries.
+  - The label is wrong: 6,297 homes see "South Post Oak Road (South Post Oak Road feeder)". Without it they would use the I-610 South Loop frontage, +0.45 mi on average.
+  - Fix: label short unlabelled motorway components after the labelled mainline they connect to.
+  - Similarly, "freeway" is used for 14 unnamed mainline blocks (25 mi, e.g. managed lanes) and 9 links, but only 2 homes use "freeway on-ramp".
+- **m2 — minor: about 1,858 no-route homes are fixable.**
+  - Of the 1,921 snapped-but-no-route homes, 1,820 sit on isolated pieces (567 components, mostly 2-node service/unknown stubs; only 1% are on the home's own street). Another 101 are one-way traps: 87 on service roads and 12 on Chevy Chase Dr.
+  - 1,858 of them have a routable non-freeway street within 600 ft, 854 of them within 200 ft.
+  - Fix: snap only to blocks whose nodes can reach an entry.
+  - Of the 1,128 null-block homes, only 1 has a routable street within 600 ft.
+- **m3 — minor: 25 homes' stored lon/lat map to a neighbouring cell by the contract formula.** The cell was computed before rounding to 6 decimals; e.g. lat 29.671 is in `10_6`, but the formula gives `_7`. Fix: compute the key from the rounded values.
+- **m4 — minor: 402 routes have `rlen` 1.0-1.19 ft off the walked sum.** The contract promises within 1 ft. Either loosen the contract to 1.5 ft or compute `rlen` from the rounded `len`.
+- **m5 — minor: `fl` defects in a few blocks.**
+  - 34 blocks have zero-length intervals (`[1,1,z]`, which breaks t0 < t1).
+  - Block 194237 has duplicated overlapping intervals: they sum to 1,684 ft on a 1,273 ft block, so the browser over-counts first-leg flood there.
+  - 2 blocks have `fl` but `fz` null.
+- **m6 — minor: contract wording for `ho` and block cells.**
+  - `ho` counts homes whose route **starts** on the block too; say so.
+  - 3/20,000 sampled blocks have their length-midpoint in a neighbouring cell. The pipeline evidently uses another "midpoint"; say which.
+- **m7 — minor: 11 duplicate gas stations.** Each pair has the same brand at the same address, differing only by case (e.g. Mobil 13555 Kuykendahl Rd / ROAD), which shows twice in the "3 nearest". Normalise case before deduplicating.
+
+### Verdict: **FAIL**
+The v2 format, the graph and the walk are solid. Every home walks to an entry, there are no cycles, the output is byte-stable, and D150 reproduces exactly. The verdict is FAIL on two freeway-entry defects that change real routes. R14-1: Beltway 8 / SH-249 feeders are missed by the name match; 85 k routes get shorter once fixed. R14-2: the bbox truncates the SH-99 ramps, so the 77336 routes of about 3 k homes are 2-8 mi too long. Kingwood's long routes are genuine.
+
+## Round 13 (UX round 2 re-check) — reviewer — 2026-12-13
+Independent re-check of the Round 12 fixes and of A1–A3 (docs/citywide-plan.md), run against the frozen copy scratchpad/r13site/ (web/ snapshot with the pilot data, 851 homes), served on :8124. Evidence: scratchpad/review13/, scripts in scratchpad/r13js/. All numbers below are fresh.
+
+### What was run
+- **Route summary (R12-1):** 6 homes (4707 Irvington, 612 Canadian, 413 Gale, 603 Gale, 101 Avenue of Oaks, 105 Kelley), iPhone 13 and desktop 1280×800, each with and without `reducedMotion: 'reduce'` (24 runs). Each run scrolls to the route step, waits for the camera to settle, then projects every vertex of the drawn route, `first_leg` and `exit_lonlat` from routes.json, and the home.
+- **Hysteresis (R12-2):** 413 Gale, desktop and phone, at the start→route, route→flood and flood→poles midpoints. Each test oscillates ±37 px (8 × 350 ms), then rests with ±6 px jitter, then scrolls back 250 px.
+- **Fly-along (R12-4):** bearing sampled on every camera move during the flight for 6 homes, desktop and phone.
+- **Pitched start (A1):** 6 homes picked through the landing search, phone and desktop, with and without reduced motion (20 runs).
+- **Scroll-linked story (A2):** 413 Gale, every card transition in 20 steps (148 samples per run), desktop and phone, with and without reduced motion, plus a fast jump sequence.
+- **PDF (A3):** 12 PDFs from the app's own export button: longest (612 Canadian, desktop and phone), most flood (603 Gale), most blocks and poles (4707 Irvington: free map, desktop story end, phone story end), most trees (604 Gale), most flood zones (502 Canadian), zero route (718 North Loop East, desktop and phone), and ordinary homes (101 Avenue of Oaks, 105 Kelley). Checked with pypdf, pdftotext and pdftoppm, and each page looked at.
+- **Regressions:** browse → click a home (desktop) and browse → zoom in → tap a home (phone); Skip; the 5 free-map modes; the info dialog; Start over; searching again; console errors and HTTP ≥ 400; tone wording.
+
+### Round 12 findings
+- **R12-1 — fixed.**
+  - **Phone resting position** (step filling the screen, card top 296): the whole route and the home are above the card in all 12 phone runs, with 0 points under the card and 0 off screen. The summary is at pitch 38 (phone) or 45 (desktop), and the bearing is home → route end.
+    - 4707 Irvington: route y 68–273, home y 266.
+    - 612 Canadian: route y 69–265, home y 271.
+    - 413 Gale: route y 77–264.
+    - 603 Gale: route y 70–270.
+    - 101 Avenue of Oaks: route y 82–253.
+    - 105 Kelley: route y 99–230.
+  - **Share of the map above the card:** the route spans 58–73 % of its height for the four long routes, 61 % for 101 Avenue of Oaks and 44–47 % for the 450 ft Kelley route. Round 12 had a band of about 85 px.
+  - Reduced motion gives an identical camera.
+  - **Desktop:** route y 91–682, nothing under the card (card right edge 414, route x ≥ 586).
+  - Screenshots: `route74_phone_rm_Irv4707.png`, `route74_phone_Gale413.png`, `route_desk_Can612.png`.
+- **R12-2 — fixed.** In all 6 oscillation tests (desktop and phone × 3 midpoints) the ±37 px oscillation and the ±6 px jitter caused 0 step changes and 0 camera `movestart`s. A real 250 px scroll back returns to the previous step every time.
+- **R12-3 — fixed.** The 718 North Loop East direction now wraps in full on desktop and phone: "Your home is right on North Loop East Frontage Road, the I-610 feeder: already at freeway access." Nothing is clipped.
+- **R12-4 — fixed.**
+  - 413 Gale, 101 Avenue of Oaks and 4707 Irvington fly at a constant bearing (−109 / −9 / −91). The camera does lift to pitch 58 and travels to the exit, so the flight still runs.
+  - 612 Canadian and 603 Gale turn by at most 44° / 53° and back (for example 16 → 56 → 3 → 15), which is within the new 60° cap. There is no ~120° swing.
+
+### Regression sweep (passing)
+- **A1:**
+  - The Starting point is at pitch 55 in all 20 runs, and its bearing matches home → route end to within 0.1°. 718 has no route, so its bearing is 0.
+  - The home sits clear of the card: phone y 225–236 against a card top of 371; desktop x ≥ 734 against a card right edge of 414.
+  - Without reduced motion the camera eases in (pitch 30–53 at 0.4 s). With reduced motion it jumps straight to pitch 55.
+  - The route step keeps pitch 38 / 45 2.5 s later, so nothing resets to flat.
+- **A2:**
+  - Card opacity changes by at most 0.14 per 5 % of scroll.
+  - Overlays (flood, canopy, poles, trees, route, icons) change by at most 0.21 per step.
+  - The street colors cross-fade over 3–4 steps, at most 0.34 per step (desktop) and 0.42 per step (phone). Round 12 measured 0.36.
+  - The only 1 ↔ 0 flips are the `roads-b` → `roads` hand-over at t ≈ 1, which looks identical.
+  - Mid-transition frames read well. Fast jumps settle on the right step at the right pitch. 0 console errors.
+- **A3:**
+  - All 12 PDFs are exactly 1 Letter page (612×792 pt).
+  - The "On your way out" figures match routes.json and addresses.json for all 9 homes:
+    - Lengths, e.g. 3750 → 0.7 mi, 998 → 1,000 ft, 451 → 450 ft.
+    - Flood length per zone, e.g. High 891 → 890 ft, Moderate 2403 → 0.5 mi, Community 34 → 30 ft.
+    - Poles 51/42/35/32/31/14/7 and trees 35/35/26/21/28/1/0.
+    - Nearest gas and supermarket are the minimum `dist_ft` (e.g. 718: Shell 37 → 40 ft).
+  - Legend and safety footer are intact. The off-map supermarket pointer is drawn when its legend row appears (718 Walmart 1.5 mi, 604 Gale 2nd Fiesta 1.7 mi).
+- **Regressions:**
+  - Desktop browse → click home → story at pitch 55. Phone browse → zoom → tap → story at pitch 55.
+  - Skip → free map at pitch 0. The 5 modes show the right legend titles and layers.
+  - The info dialog opens and closes. Start over returns to the landing with the search cleared and no query string. Searching again gives pitch 55.
+  - 0 console errors and 0 HTTP ≥ 400 in every run.
+  - Wording: the only "closed" / "impassable" hits are "never marks a road closed (or impassable)".
+
+### New findings
+- **R13-1 — minor: the phone summary leaves little slack under the home.** The fit puts the home about 30 px above the card's resting top. If the reader stops about 25 px past the resting point (card top 266), the home and the first ~250 ft of the 4707 Irvington route (15 of 56 vertices) slip under the card edge. Every scrollytelling layout has this to some degree. A slightly larger bottom margin, for example 40 px instead of 16, would absorb it.
+- **Note:** the phone street-color cross-fade is a little steeper than on desktop (0.42 per 5 % of scroll, about 30 px). It is still a 3–4 step ramp, not a jump.
+- **Note:** the phone browse view still opens below the homes layer's minzoom. This is the Round 12 carry-over, belonging to A4 / section B and out of scope here.
+- **Limits:** headless software GL, so real-device frame smoothness was not measured.
+
+### Verdict: **PASS**
+All four Round 12 findings are fixed and verified with fresh measurements. A1 (tilt, bearing, reduced motion), A2 (continuous fades, stable steps) and A3 (one page, correct metrics, nothing clipped) all pass on phone and desktop. The one new finding (R13-1) is minor.

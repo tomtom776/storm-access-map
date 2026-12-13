@@ -90,10 +90,9 @@ input[type=search]:focus { border-color: var(--coffee); outline: 3px solid var(-
   pointer-events: auto; width: min(390px, 100%);
   background: rgba(251,246,236,.97); border-radius: var(--radius); box-shadow: var(--shadow);
   border-top: 3px solid var(--ochre);
-  padding: 18px 20px; opacity: .2; transform: translateY(14px);
-  transition: opacity .55s ease, transform .55s ease;
+  padding: 18px 20px; opacity: .25;
+  will-change: opacity, transform; /* opacity and lift follow the scroll (app.js updateStory, D126) */
 }
-.step.active .card { opacity: 1; transform: none; }
 .step .card:focus-visible { outline: 3px solid var(--coffee); outline-offset: 2px; }
 .step h2 { font-size: 22px; line-height: 1.2; margin-bottom: 6px; }
 .step p { margin: 6px 0 0; }
@@ -103,7 +102,7 @@ input[type=search]:focus { border-color: var(--coffee); outline: 3px solid var(-
 .advice { padding: 8px 10px; border-left: 4px solid var(--ochre); background: var(--ochre-soft); border-radius: 0 6px 6px 0; font-weight: 600; }
 .scroll-hint { color: var(--pencil-ink); font-size: 13px; animation: nudge 1.8s ease-in-out infinite; }
 @keyframes nudge { 50% { transform: translateY(4px); } }
-@media (prefers-reduced-motion: reduce) { .scroll-hint { animation: none; } .step .card, .landing { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .scroll-hint { animation: none; } .landing { transition: none; } }
 .watch-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; }
 .watch-list li { display: flex; gap: 8px; align-items: baseline; }
 .watch-list li::before { content: ""; flex: 0 0 8px; height: 8px; margin-top: 2px; border-radius: 2px; background: var(--ochre); transform: rotate(45deg); }
@@ -164,7 +163,7 @@ input[type=search]:focus { border-color: var(--coffee); outline: 3px solid var(-
 .sw-icon img { width: 20px; height: 20px; }
 .mini-legend .sw-icon img { width: 18px; height: 18px; }
 /* PDF export renders the map on a page-shaped canvas for a moment */
-body.exporting #map { inset: auto; top: 0; left: 0; width: 960px; height: 600px; }
+body.exporting #map { inset: auto; top: 0; left: 0; width: 960px; height: 720px; }
 
 /* ---------- Fixed buttons ---------- */
 .info-btn { position: fixed; top: 12px; right: 12px; z-index: 30; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 10px; background: var(--paper-2); color: var(--coffee); box-shadow: var(--shadow); cursor: pointer; }
@@ -238,6 +237,7 @@ body.phase-story.export-ready #skip-btn { display: none; }
   .landing { padding-top: 11vh; }
   .lede { font-size: 16px; margin-bottom: 22px; }
   .combo.big input { font-size: 16px; padding: 14px 14px 14px 46px; }
+  .story-spacer { height: 0; } /* the first card sits clear of the Skip bubble */
   .step { align-items: flex-end; padding: 0 10px 74px; min-height: 100vh; }
   .step[data-step="end"] { padding-bottom: 116px; } /* clear of the two bubbles */
   .step .card { width: 100%; padding: 12px 14px; font-size: 14.5px; max-height: 46vh; overflow-y: auto; overscroll-behavior: contain; }
@@ -256,22 +256,39 @@ body.phase-story.export-ready #skip-btn { display: none; }
   #export-btn span { white-space: normal; text-align: left; line-height: 1.2; max-width: 11em; }
 }
 
-/* ---------- Print: the PDF field map (one Letter page) ---------- */
+/* ---------- Print: the PDF field map (one Letter page, always: D127) ---------- */
 @media print {
-  @page { size: letter portrait; margin: 11mm 12mm; }
-  html, body { background: #fff; font-size: 10pt; overflow: visible !important; height: auto; }
+  @page { size: letter portrait; margin: 10mm 12mm; }
+  html, body { background: #fff; font-size: 9pt; line-height: 1.3; overflow: visible !important; height: auto; }
   body > *:not(.print-only) { display: none !important; }
   .print-only { display: block !important; }
-  #print-head .eyebrow { margin: 0 0 1mm; font-size: 8pt; }
-  #print-head h1 { font-size: 18pt; }
-  #print-head p:last-child { margin: 1mm 0 3mm; color: var(--coffee-2); }
-  #print-map { display: block !important; width: auto; max-width: 100%; height: auto; max-height: 110mm; margin: 0 auto; border: 1px solid var(--line); }
-  #print-notes { margin-top: 3mm; }
-  #print-notes h2 { font-size: 12pt; margin-bottom: 1.5mm; }
-  #print-directions { margin: 0 0 2.5mm; padding-left: 5mm; }
-  #print-directions li { margin: .4mm 0; }
-  #print-legend ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 1.5mm 5mm; }
-  #print-legend li { display: flex; align-items: center; gap: 1.5mm; }
-  .sw-line, .sw-line.edged, .sw-route, .sw-route::after, .sw-fill, .sw-dot::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .print-foot { font-size: 8.5pt; color: var(--coffee-2); margin-top: 2.5mm; }
+  #print-head .eyebrow { margin: 0 0 .5mm; font-size: 7.5pt; }
+  #print-head h1 { font-size: 16pt; }
+  #print-head p:last-child { margin: .8mm 0 2.5mm; color: var(--coffee-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #print-map { display: block !important; width: auto; max-width: 100%; height: auto; max-height: 144mm; margin: 0 auto; border: 1px solid var(--line); }
+  /* Fixed-size blocks: metrics, at most 7 direction lines (one line each), two short legend rows. */
+  #print-notes { margin-top: 3mm; max-height: 86mm; overflow: hidden; }
+  .print-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6mm; }
+  .print-cols .nw { white-space: nowrap; }
+  #print-notes h2 { font-size: 11pt; margin-bottom: 1.2mm; }
+  #print-metrics { display: grid; grid-template-columns: auto 1fr; gap: .7mm 3mm; margin: 0; }
+  #print-metrics dt { color: var(--pencil-ink); white-space: nowrap; }
+  #print-metrics dd { margin: 0; }
+  .sw-mini { display: inline-block; width: 2.6mm; height: 2.6mm; border-radius: .6mm; margin: 0 1mm 0 .5mm; vertical-align: -.3mm; opacity: .85; }
+  #print-directions { margin: 0; padding-left: 4.5mm; }
+  #print-directions li { margin: .7mm 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #print-directions li.wrap { white-space: normal; }
+  #print-directions li.more { list-style: none; margin-left: -4.5mm; color: var(--pencil-ink); font-style: italic; }
+  #print-legend { margin-top: 2.5mm; padding-top: 1.5mm; border-top: .3mm solid var(--line); font-size: 7pt; }
+  #print-legend ul { list-style: none; padding: 0; margin: 0 0 .8mm; display: flex; flex-wrap: wrap; gap: .8mm 2.6mm; }
+  #print-legend li { display: flex; align-items: center; gap: 1.2mm; white-space: nowrap; }
+  #print-legend li.grp { font-weight: 600; color: var(--coffee-2); }
+  #print-legend .sw-line, #print-legend .sw-route, #print-legend .sw-fill, #print-legend .sw-dot, #print-legend .sw-icon { flex: 0 0 5mm; }
+  #print-legend .sw-fill { height: 2.6mm; }
+  #print-legend .sw-route { height: 2.6mm; }
+  #print-legend .sw-route::after { top: .9mm; height: .8mm; }
+  #print-legend .sw-icon img { width: 3.6mm; height: 3.6mm; }
+  #print-legend .sw-dot::before { width: 1.8mm; height: 1.8mm; }
+  .sw-line, .sw-line.edged, .sw-route, .sw-route::after, .sw-fill, .sw-dot::before, .sw-mini { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-foot { font-size: 7.5pt; color: var(--coffee-2); margin: 1.5mm 0 0; }
 }

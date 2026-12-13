@@ -44,10 +44,18 @@
   <div id="map" role="region" aria-label="Map"></div>
   <img id="print-map" class="print-only" alt="Field map snapshot">
 
-  <!-- Print-only directions and legend -->
+  <!-- Print-only: route metrics, directions, compact legend (one Letter page, D127) -->
   <section id="print-notes" class="print-only">
-    <h2>Your route out and supplies nearby</h2>
-    <ol id="print-directions"></ol>
+    <div class="print-cols">
+      <div>
+        <h2>On your way out</h2>
+        <dl id="print-metrics"></dl>
+      </div>
+      <div>
+        <h2>Directions</h2>
+        <ol id="print-directions"></ol>
+      </div>
+    </div>
     <div id="print-legend"></div>
     <p class="print-foot">Street colors show exposure to flood zones, trees and utility poles: possible, not certain. This map never marks a road closed. If water covers the road: Turn Around, Don&rsquo;t Drown. Downed lines may be live: stay well back and report them to CenterPoint.</p>
   </section>

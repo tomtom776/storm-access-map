@@ -32,12 +32,14 @@ scripts and range requests there.
 
 1. **Landing**: address search (type-ahead over `addresses.json`, offline, no geocoder) and
    "Or browse the map and select a home" (free map at Lindale Park; click a home dot to plan its route out).
-2. **Story** (scroll or swipe; the wheel scrolls the story): Starting point (60-degree 3D view from the
-   home toward the route end) → your route out (fly-along, then the distance and what to watch for) →
+2. **Story** (scroll or swipe; the wheel scrolls the story): Starting point (55-degree 3D view from the
+   home toward the route end) → your route out (fly-along once, then a tilted view of the whole route, fitted above the card on phones) →
    flood (street pieces colored by flood zone over soft zone areas) → utility poles (poles within reach
    of the route highlighted) → trees (canopy raster plus the counted trees as dots) → total exposure →
-   fuel and food (3 nearest gas stations, 2 nearest supermarkets) → explore. Hazard steps use a near-flat
-   camera; `prefers-reduced-motion` gives a flat 2D map with no camera flights. **Skip** jumps to the free map.
+   fuel and food (3 nearest gas stations, 2 nearest supermarkets) → explore. Hazard steps use a low
+   camera (pitch 20). Cards fade in with how much of them is on screen, and the map cross-fades from one
+   step's layers to the next with the same scroll progress (D126). `prefers-reduced-motion` keeps the
+   tilt but drops all animation (camera jumps, no fly-along; D125). **Skip** jumps to the free map.
 3. **Free map**: segmented control Total exposure · Flood · Trees · Utility poles · Road hierarchy, a
    scale-aware legend (an item is listed only when its layer is drawn at the current zoom), clickable
    homes, address search, and a popup on any street with flood, trees and poles and their percentiles.
@@ -45,7 +47,8 @@ scripts and range requests there.
    the map, data sources and dates, credits.
 4. **PDF**: `window.print()` with a print stylesheet: one Letter page, flat map snapshot (exposure-colored
    streets, flood zone areas, canopy tint, poles within reach of the route, house, route, route end, gas and
-   supermarkets) plus directions, legend and safety footer.
+   supermarkets) plus "On your way out" metrics (route length, length per flood zone, poles, trees, nearest
+   gas and supermarket), a capped turn list, a two-row legend of what the page shows, and the safety footer (D127, D128).
 
 **Look** ("Drafting table"): paper `#F4ECDD`, coffee `#3B2A20`, ochre `#D9A62E`, pencil `#8A8175`;
 Fraunces 600 headings and Work Sans text, self-hosted. The basemap is our own style
