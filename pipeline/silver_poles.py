@@ -20,20 +20,21 @@ def run(mapillary: Path | None = None) -> None:
     parts = []
     osm = BRONZE / "osm_poles.parquet"
     if osm.exists():
-        parts.append(f"SELECT 'osm' AS source, id AS source_id, 'n' || osm_id::VARCHAR AS osm_key, 1 AS prio, geometry FROM read_parquet('{osm}')")
+        parts.append(f"SELECT 'osm' AS source, id AS source_id, 'n' || osm_id::VARCHAR AS osm_key, 1 AS prio, ST_GeomFromWKB(ST_AsWKB(geometry)) AS geometry FROM read_parquet('{osm}')")
     else:
         log.warning("no OSM poles in bronze (Overpass unreachable?) - continuing with other sources")
     ov = BRONZE / "overture_poles.parquet"
     if ov.exists():
         parts.append(f"""SELECT 'overture' AS source, id AS source_id,
             CASE WHEN source_dataset = 'OpenStreetMap' THEN split_part(record_id, '@', 1) END AS osm_key,
-            2 AS prio, geometry FROM read_parquet('{ov}')""")
+            2 AS prio, ST_GeomFromWKB(ST_AsWKB(geometry)) AS geometry FROM read_parquet('{ov}')""")
     mp = mapillary or (BRONZE / "mapillary_poles.parquet")
     if mp and Path(mp).exists():
         log.info("using Mapillary poles from %s", mp)
-        parts.append(f"SELECT 'mapillary' AS source, id::VARCHAR AS source_id, NULL AS osm_key, 3 AS prio, geometry FROM read_parquet('{mp}')")
+        parts.append(f"SELECT 'mapillary' AS source, id::VARCHAR AS source_id, NULL AS osm_key, 3 AS prio, ST_GeomFromWKB(ST_AsWKB(geometry)) AS geometry FROM read_parquet('{mp}')")
     else:
         log.info("no Mapillary poles file (%s); run pipeline/pull_mapillary_poles.py with MAPILLARY_TOKEN to add them", mp)
+    # Sources tag lon/lat differently (EPSG:4326 vs OGC:CRS84); strip the tag so they union.
     con.execute(f"CREATE TABLE raw AS {' UNION ALL '.join(parts)}")
     con.execute(f"""
     ALTER TABLE raw ADD COLUMN g GEOMETRY;
