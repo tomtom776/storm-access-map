@@ -3,6 +3,10 @@
 Simulates protanopia, deuteranopia and tritanopia (Machado, Oliveira & Fernandes 2009, severity 1.0,
 applied in linear RGB) and prints the CIEDE2000 distance between every pair of colors in each ramp,
 plus the contrast of each color against the paper ground. A pair under 10 dE00 is flagged.
+Cross checks (review round 8): every flood zone color against every exposure color, and the route
+glow against the exposure and flood colors, must stay >= 15 dE00 (normal vision; also reported under
+each simulation). Colored street lines are drawn with a thin CASING edge, whose contrast on paper is
+reported: it carries the >= 3:1 line contrast for pale fills (500-year gold, sage, ochre).
 Usage: python3 web/tools/check_colors.py
 """
 import math
@@ -10,10 +14,16 @@ import math
 PAPER = "#F4ECDD"
 RAMPS = {
     "exposure (low/moderate/high)": ["#9DB38A", "#D9A62E", "#A6432D"],
-    "flood zones (Community/Moderate/High/Extreme)": ["#A98F6B", "#E8C35A", "#C0503D", "#5E1B26"],
+    "flood zones (Community/Moderate/High/Extreme)": ["#958378", "#F3EA78", "#E53C5E", "#3A1424"],
     "road hierarchy (1..5)": ["#DCD2C2", "#B4A48D", "#8A7B66", "#5C4838", "#3B2A20"],
-    "places + route (gas/grocery/route/glow)": ["#3B2A20", "#4F7A4A", "#3B2A20", "#E8B04A"],
+    "places + route (gas/grocery/route/glow)": ["#3B2A20", "#4F7A4A", "#3B2A20", "#FFFCF2"],
 }
+CASING = "#6B6256"
+CROSS = [  # (name, set A, set B, required min dE00 under normal vision)
+    ("flood zones vs exposure", RAMPS["flood zones (Community/Moderate/High/Extreme)"], RAMPS["exposure (low/moderate/high)"], 15),
+    ("route glow vs exposure", ["#FFFCF2"], RAMPS["exposure (low/moderate/high)"], 15),
+    ("route glow vs flood zones", ["#FFFCF2"], RAMPS["flood zones (Community/Moderate/High/Extreme)"], 15),
+]
 SIMS = {
     "normal": None,
     "protan": [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
@@ -77,3 +87,15 @@ for name, cols in RAMPS.items():
         print(f"  {sname:7s} min dE00 {worst[2]:5.1f} ({cols[worst[0]]} vs {cols[worst[1]]}){flag}")
         worst_all.append((name, sname, worst[2]))
 print("\nlowest pair overall:", min(worst_all, key=lambda w: w[2]))
+
+fails = 0
+for name, A, B, need in CROSS:
+    print(f"\n{name} (need >= {need} normal)")
+    for sname, m in SIMS.items():
+        pairs = [(a, b, de2000(lab(sim(hex2lin(a), m)), lab(sim(hex2lin(b), m)))) for a in A for b in B]
+        a, b, d = min(pairs, key=lambda p: p[2])
+        bad = sname == "normal" and d < need
+        fails += bad
+        print(f"  {sname:7s} min dE00 {d:5.1f} ({a} vs {b}){'  <-- FAIL' if bad else ''}")
+print(f"\nstreet casing {CASING} on paper: {contrast(CASING, PAPER):.2f}:1 (edges every colored street line)")
+print("cross checks:", "PASS" if not fails else f"{fails} FAIL")

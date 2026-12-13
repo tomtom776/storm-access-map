@@ -8,18 +8,32 @@ web/ and the Pages build are untouched. Never includes web/private: this reads o
 build_site.sh already strips of private and fixture data.
 
 Usage: bash web/build_site.sh && uv run --with pmtiles python web/tools/build_artifact_preview.py OUT_DIR
+(OUT_DIR must be outside the repository; an existing folder is replaced only if it is a previous preview.)
 """
-import base64, gzip, json, shutil, sys
+import argparse, base64, gzip, json, shutil, sys
 from pathlib import Path
 
 from pmtiles.reader import MmapSource, Reader, all_tiles
 from pmtiles.tile import TileType
 
-SITE = Path(__file__).resolve().parents[2] / "site"
-out = Path(sys.argv[1]).resolve()
+REPO = Path(__file__).resolve().parents[2]
+SITE = REPO / "site"
+MARKER = ".artifact-preview"  # written into every preview; only such folders are ever replaced
+
+ap = argparse.ArgumentParser(description="Build a preview copy of site/ with tiles as base64 JSON (no .pmtiles).")
+ap.add_argument("out_dir", type=Path, help="new or previous preview folder, outside the repository")
+args = ap.parse_args()
+out = args.out_dir.resolve()
+if out == REPO or REPO in out.parents:
+    sys.exit(f"refusing to write inside the repository: {out}")
+if not (SITE / "index.html").exists():
+    sys.exit("site/ is missing: run bash web/build_site.sh first")
 if out.exists():
+    if not (out / MARKER).exists():
+        sys.exit(f"refusing to replace {out}: it exists and is not a previous preview (no {MARKER} file)")
     shutil.rmtree(out)
 shutil.copytree(SITE, out)
+(out / MARKER).write_text("built by web/tools/build_artifact_preview.py\n")
 assert not (out / "private").exists(), "private data must never be in a preview"
 
 for pm in sorted((out / "data").glob("*.pmtiles")):

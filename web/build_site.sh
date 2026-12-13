@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Assemble the static GitHub Pages site in site/ from web/.
 # Includes the app, vendor/, basemap/ (map style), fonts/ (woff2 + map glyphs), icons/ and data/.
-# Flood polygons (data/flood.pmtiles) are public since 2026-12-13 (Thomas's decision).
+# Flood polygons (data/flood.pmtiles) are public since 2026-12-13 (a project decision while HCFCD terms are pending).
 # Excludes: web/private/, web/fixtures/, web/tools/, serve.py and this script.
 # Prints the total size. Does not push anything.
 # Usage: bash web/build_site.sh [--allow-fixtures]

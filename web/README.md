@@ -50,21 +50,23 @@ scripts and range requests there.
 **Look** ("Drafting table"): paper `#F4ECDD`, coffee `#3B2A20`, ochre `#D9A62E`, pencil `#8A8175`;
 Fraunces 600 headings and Work Sans text, self-hosted. The basemap is our own style
 (`basemap/style.json`) on OpenFreeMap vector tiles, recolored, with Work Sans map labels from
-self-hosted glyph PBFs (`fonts/glyphs/`). Exposure ramp sage / ochre / brick; flood zones oxblood
-(floodway) / red-brick (100-year) / gold (500-year) / pale brown (community). Colors are checked for
-color-vision deficiencies with `tools/check_colors.py`.
+self-hosted glyph PBFs (`fonts/glyphs/`). Exposure ramp sage / ochre / brick; flood zones deep
+plum-oxblood (floodway) / crimson (100-year) / pale gold (500-year) / taupe (community), each at least
+15 dE00 from every exposure color. Colored street lines have a thin dark edge for contrast on paper.
+Colors, cross pairs and contrast are checked with `tools/check_colors.py` (also under simulated
+color-vision deficiencies).
 
 **Route drawing** (`routes.json`, contract round 3): a short connector from the home to the snapped
 point, then `first_leg`, then the driven whole blocks `blocks[0 .. n-2]`; the last element of `blocks`
-is the exit block (the destination, not driven). The route is a 3 px coffee line over a soft amber glow
-drawn *below* the street colors, so hazard colors stay visible; the end gets an arrow and "To I-610".
+is the exit block (the destination, not driven). The route is a 3 px coffee line over a soft glow
+drawn *below* the street colors as a light cream halo, so hazard colors stay visible; the end gets an arrow and "To I-610".
 
 Wording follows `docs/ux-addendum.md`: exposure, "watch for", possible not certain. No road is
 ever drawn as closed or impassable.
 
 ## Flood polygons are public
 
-Since 2026-12-13 (Thomas's decision, HCFCD terms pending) the pipeline writes `data/flood.pmtiles`
+Since 2026-12-13 (a project decision while HCFCD terms are pending) the pipeline writes `data/flood.pmtiles`
 and `data/flood_pieces.pmtiles`, and the app always shows them in the flood step and mode. The old
 `?flood=1` flag is gone. `build_site.sh` still never copies `web/private/`.
 

@@ -11,7 +11,8 @@ Usage (tippecanoe on PATH; pillow + pmtiles for the canopy raster):
 Redesign additions (docs/redesign-plan.md; names follow docs/contract.md "Redesign changes"):
 public flood.pmtiles (layer `flood`, `zone`), flood_pieces.pmtiles (layer `flood_pieces`:
 `block_id`, `zone`, `on_route`), canopy.pmtiles (PNG raster, z12-16), route_trees.geojson
-(counted trees: `tree_id`, `height_m`, `route_ids` list), gas top-3 and supermarket-only
+(counted trees: `tree_id`, `height_m`, `route_ids` list), route_poles.geojson (counted poles:
+`pole_id`, `route_ids`), gas top-3 and supermarket-only
 grocery lists in addresses.json `nearest`, buildings `height_m`.
 """
 
@@ -550,6 +551,36 @@ def route_trees(roads, routes):
     return {"type": "FeatureCollection", "features": feats}
 
 
+def route_poles(roads, routes, poles):
+    """Counted poles per route (route_poles.geojson): the `counts.poles` poles nearest the driven road,
+    with `pole_id` and a sorted `route_ids` list (same shape as route_trees)."""
+    import math
+    geom = {f["properties"]["block_id"]: f["geometry"]["coordinates"] for f in roads["features"]}
+
+    def seg_d(p, a, b):
+        k = math.cos(math.radians(p[1])) * 111320
+        ax, ay, bx, by = (a[0] - p[0]) * k, (a[1] - p[1]) * 110570, (b[0] - p[0]) * k, (b[1] - p[1]) * 110570
+        dx, dy = bx - ax, by - ay
+        L = dx * dx + dy * dy
+        t = max(0.0, min(1.0, -(ax * dx + ay * dy) / L)) if L else 0.0
+        return math.hypot(ax + t * dx, ay + t * dy)
+
+    by_pole = {}
+    for rid, r in sorted(routes["routes"].items()):
+        n = r["counts"]["poles"]
+        if not n:
+            continue
+        lines = [r["first_leg"]] + [geom[b] for b in (r["blocks"][:-1] if r["blocks"] and r["blocks"][-1] == r.get("exit_id") else r["blocks"])]
+        lines = [l for l in lines if len(l) >= 2]
+        scored = sorted((min(seg_d(f["geometry"]["coordinates"], l[i - 1], l[i]) for l in lines for i in range(1, len(l))), k)
+                        for k, f in enumerate(poles["features"]))
+        for _, k in scored[:n]:
+            by_pole.setdefault(k, []).append(rid)
+    feats = [{"type": "Feature", "properties": {"pole_id": poles["features"][k]["properties"].get("pole_id", f"p{k}"), "route_ids": sorted(rids)},
+              "geometry": poles["features"][k]["geometry"]} for k, rids in sorted(by_pole.items())]
+    return {"type": "FeatureCollection", "features": feats}
+
+
 def canopy_raster(out: Path):
     """canopy.pmtiles: 256 px PNG tiles z12-16, green with alpha by synthetic canopy height."""
     from PIL import Image
@@ -634,6 +665,7 @@ def main():
     tippecanoe(pieces, OUT / "flood_pieces.pmtiles", "flood_pieces")
     tippecanoe(flood, OUT / "flood.pmtiles", "flood")
     (OUT / "route_trees.geojson").write_text(json.dumps(route_trees(roads, routes)) + "\n")
+    (OUT / "route_poles.geojson").write_text(json.dumps(route_poles(roads, routes, poles)) + "\n")
     if not args.no_canopy:
         canopy_raster(OUT / "canopy.pmtiles")
     tippecanoe(extras.pop("_buildings"), OUT / "buildings.pmtiles", "buildings", minzoom=13)

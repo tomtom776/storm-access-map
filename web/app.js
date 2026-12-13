@@ -19,7 +19,8 @@ const isPhone = () => window.innerWidth <= 640;
 const PAPER = '#F4ECDD';
 const COFFEE = '#3B2A20';
 const PENCIL = '#8A8175';
-const GLOW = '#E8B04A';
+const GLOW = '#FFFCF2';      // light cream halo: clearly apart from the ochre "moderate" streets (D107)
+const CASING = '#6B6256';    // thin dark edge on colored streets: >= 3:1 on paper even for pale colors
 const GROCERY = '#4F7A4A';
 const QUIET = '#CFC2AB';      // streets when no hazard is shown
 const DIM = '#DCD1BE';        // streets behind a hazard layer
@@ -37,14 +38,15 @@ const EXPO = [
   { level: 'high', label: 'High', color: '#A6432D' },
 ];
 const FLOOD_ZONES = [
-  { zone: 'Extreme', color: '#5E1B26', label: 'Floodway (extreme risk)' },
-  { zone: 'High', color: '#C0503D', label: '100-year zone (high risk)' },
-  { zone: 'Moderate', color: '#E8C35A', label: '500-year zone (moderate risk)' },
-  { zone: 'Community', color: '#A98F6B', label: 'Community flooding' },
+  { zone: 'Extreme', color: '#3A1424', label: 'Floodway (extreme risk)' },
+  { zone: 'High', color: '#E53C5E', label: '100-year zone (high risk)' },
+  { zone: 'Moderate', color: '#F3EA78', label: '500-year zone (moderate risk)' },
+  { zone: 'Community', color: '#958378', label: 'Community flooding' },
 ];
 const TREE_RAMP = [0, '#E3E6CF', 50, '#A9BE8C', 80, '#5E7D4A', 100, '#2F4A2A'];
 const CANOPY = 'rgba(79,122,58,.45)';
 const TREE_DOT = '#2F4A2A';
+const POLE_DOT = '#D9A62E';
 const FLOOD_ADVICE = {
   Extreme: 'Turn Around, Don’t Drown.',
   High: 'If water is on the road, find another way.',
@@ -77,7 +79,8 @@ const state = {
   have: { buildings: false, flood: false, floodPieces: false, canopy: false, basemap: true },
   phase: 'loading', mode: 'exposure', paint: 'quiet',
   selected: null, activeStep: null, map: null, camToken: 0,
-  route: { ids: [], lines: [], complete: false, poles: emptyFC() },
+  route: { ids: [], lines: [], complete: false, poles: emptyFC(), trees: emptyFC() },
+  routePoles: null,
 };
 
 // ---------------------------------------------------------------- data loading
@@ -122,7 +125,7 @@ const areaShort = (f) => (f ? f.properties.name.replace(/\s+civic (club|associat
 async function loadData() {
   Object.assign(state, await pickDataSource());
   const b = state.base;
-  const [meta, areas, addresses, routes, poles, places, routeTrees, hasBuildings, hasFlood, hasPieces, hasCanopy] = await Promise.all([
+  const [meta, areas, addresses, routes, poles, places, routeTrees, routePoles, hasBuildings, hasFlood, hasPieces, hasCanopy] = await Promise.all([
     state.meta ? state.meta : getJSON(b + 'meta.json', { optional: true }),
     getJSON(b + 'areas.geojson', { optional: true }),
     getJSON(b + 'addresses.json', { optional: true }),
@@ -130,6 +133,7 @@ async function loadData() {
     getJSON(b + 'poles.geojson', { optional: true }),
     getJSON(b + 'places.geojson', { optional: true }),
     getJSON(b + 'route_trees.geojson', { optional: true }),
+    getJSON(b + 'route_poles.geojson', { optional: true }),
     exists(b + 'buildings' + TILE_PROBE_EXT),
     exists(b + 'flood' + TILE_PROBE_EXT),
     exists(b + 'flood_pieces' + TILE_PROBE_EXT),
@@ -148,6 +152,7 @@ async function loadData() {
   state.poles = poles || emptyFC();
   state.places = places || emptyFC();
   state.routeTrees = routeTrees || emptyFC();
+  state.routePoles = routePoles || emptyFC();
   Object.assign(state.have, { buildings: hasBuildings, flood: hasFlood, floodPieces: hasPieces, canopy: hasCanopy });
 }
 const tileUrl = (name) => 'pmtiles://' + absUrl(state.base + name + '.pmtiles');
@@ -229,23 +234,41 @@ function boosted(cond, wide, base) {
   for (let i = 0; i < stops.length; i += 2) out.push(stops[i], ['case', cond, wide[i / 2], stops[i + 1]]);
   return out;
 }
+/** Same width expression, every output widened by k px (for the dark street edges). */
+function plus(e, k) {
+  if (typeof e === 'number') return e + k;
+  if (!Array.isArray(e)) return e;
+  if (e[0] === 'interpolate') return [...e.slice(0, 3), ...e.slice(3).map((v, i) => (i % 2 ? plus(v, k) : v))];
+  if (e[0] === 'case') return ['case', ...e.slice(1).map((v, i, a) => (i % 2 || i === a.length - 1 ? plus(v, k) : v))];
+  return e;
+}
+const EDGED = new Set(['exposure', 'trees']);
 function setRoadPaint(paint) {
   const map = state.map;
   state.paint = paint;
   if (!map.getLayer('roads')) return;
   map.setPaintProperty('roads', 'line-color', roadColor(paint));
   map.setPaintProperty('roads', 'line-width', roadWidth(paint));
+  const zw0 = (lo, mid, hi) => ['interpolate', ['linear'], ['zoom'], 11, lo, 14, mid, 17, hi];
+  map.setPaintProperty('roads-casing', 'line-color', EDGED.has(paint) ? CASING : PAPER);
+  map.setPaintProperty('roads-casing', 'line-opacity', EDGED.has(paint) ? ['interpolate', ['linear'], ['zoom'], 12, 0.25, 14, 0.6, 15.5, 0.9] : 0.85);
+  map.setPaintProperty('roads-casing', 'line-width', EDGED.has(paint) ? plus(roadWidth(paint), 1.4) : zw0(1.4, 4, 10));
   // Overlays that belong to a hazard.
   setVis('flood-fill', paint === 'flood');
   setVis('flood-pieces', paint === 'flood');
-  setVis('canopy', paint === 'trees');
+  // Trees: full canopy. 3D story views (state.drape): the canopy as a subtle green drape over the ground.
+  setVis('canopy', paint === 'trees' || state.drape);
+  if (map.getLayer('canopy')) map.setPaintProperty('canopy', 'raster-opacity', paint === 'trees' ? 0.6 : 0.32);
   setVis('route-trees', paint === 'trees' && !!state.selected);
   setVis('poles-all', paint === 'poles');
   setVis('poles-route', paint === 'poles' && !!state.selected);
+  setVis('flood-pieces-casing', paint === 'flood');
   if (map.getLayer('flood-pieces')) {
     const zw = (lo, mid, hi) => ['interpolate', ['linear'], ['zoom'], 11, lo, 14, mid, 17, hi];
-    map.setPaintProperty('flood-pieces', 'line-width', state.selected && state.route.ids.length
-      ? boosted(['in', ['get', 'block_id'], ['literal', state.route.ids]], [3, 8, 16], zw(1.2, 3.4, 8)) : zw(1.2, 3.4, 8));
+    const w = state.selected && state.route.ids.length
+      ? boosted(['in', ['get', 'block_id'], ['literal', state.route.ids]], [3, 8, 16], zw(1.2, 3.4, 8)) : zw(1.2, 3.4, 8);
+    map.setPaintProperty('flood-pieces', 'line-width', w);
+    map.setPaintProperty('flood-pieces-casing', 'line-width', plus(w, 1.4));
   }
 }
 
@@ -282,9 +305,9 @@ function addLayers(map) {
     map.addSource('flood', { type: 'vector', url: tileUrl('flood'), attribution: 'Flood zones: HCFCD MAAPNext (terms pending)' });
     const fc = ['match', ['get', 'zone']];
     for (const z of FLOOD_ZONES) fc.push(z.zone, z.color);
-    fc.push('#E8C35A');
+    fc.push('#F3EA78');
     map.addLayer({ id: 'flood-fill', type: 'fill', source: 'flood', 'source-layer': 'flood', layout: hidden,
-      paint: { 'fill-color': fc, 'fill-opacity': 0.26, 'fill-antialias': false } }, before);
+      paint: { 'fill-color': fc, 'fill-opacity': ['match', ['get', 'zone'], 'Moderate', 0.5, 'Extreme', 0.22, 0.28], 'fill-antialias': false } }, before);
   }
 
   map.addSource('areas', { type: 'geojson', data: state.areas });
@@ -294,8 +317,8 @@ function addLayers(map) {
   map.addSource('roads', { type: 'vector', url: tileUrl('roads'),
     attribution: 'Scores: Houston Post-Storm Route Planner (Overture Maps, City of Houston, Meta/WRI, HCFCD, Mapillary, OSM)' });
   map.addSource('leg', { type: 'geojson', data: emptyFC() });
-  // Route glow: soft amber BELOW the street colors (D88), so hazard colors stay readable on top of it.
-  const glow = { 'line-color': GLOW, 'line-width': zw(10, 22, 40), 'line-blur': zw(3, 6, 10), 'line-opacity': 0.6 };
+  // Route glow: a light cream halo BELOW the street colors (D97, D111), so hazard colors stay readable on top of it.
+  const glow = { 'line-color': GLOW, 'line-width': zw(12, 24, 42), 'line-blur': zw(2, 4, 7), 'line-opacity': 0.95 };
   map.addLayer({ id: 'route-glow', type: 'line', source: 'roads', 'source-layer': 'blocks', filter: NONE, layout: rl, paint: glow }, before);
   map.addLayer({ id: 'leg-glow', type: 'line', source: 'leg', layout: rl, paint: glow }, before);
 
@@ -308,6 +331,8 @@ function addLayers(map) {
     const pc = ['match', ['get', 'zone']];
     for (const z of FLOOD_ZONES) pc.push(z.zone, z.color);
     pc.push(DIM);
+    map.addLayer({ id: 'flood-pieces-casing', type: 'line', source: 'flood-pieces', 'source-layer': 'flood_pieces', layout: { ...rl, visibility: 'none' },
+      paint: { 'line-color': CASING, 'line-width': zw(2.6, 4.8, 9.4) } }, before);
     map.addLayer({ id: 'flood-pieces', type: 'line', source: 'flood-pieces', 'source-layer': 'flood_pieces', layout: { ...rl, visibility: 'none' },
       paint: { 'line-color': pc, 'line-width': zw(1.2, 3.4, 8) } }, before);
   }
@@ -334,13 +359,14 @@ function addLayers(map) {
     paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 14, 1.6, 16, 2.6, 18, 4.5],
       'circle-color': PENCIL, 'circle-stroke-color': PAPER, 'circle-stroke-width': 0.8 } });
   map.addSource('route-poles', { type: 'geojson', data: emptyFC() });
+  // Counted poles and trees sit UNDER the route line, so they never hide it.
   map.addLayer({ id: 'poles-route', type: 'circle', source: 'route-poles', layout: hidden,
-    paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 2.6, 15, 4.2, 18, 7],
-      'circle-color': '#D9A62E', 'circle-stroke-color': COFFEE, 'circle-stroke-width': 1.5 } });
+    paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 2.2, 15, 3.8, 18, 6.5],
+      'circle-color': POLE_DOT, 'circle-stroke-color': COFFEE, 'circle-stroke-width': 1.2 } }, 'route-line');
   map.addSource('route-trees', { type: 'geojson', data: emptyFC() });
   map.addLayer({ id: 'route-trees', type: 'circle', source: 'route-trees', layout: hidden,
-    paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 2.4, 15, 4, 18, 7],
-      'circle-color': TREE_DOT, 'circle-stroke-color': PAPER, 'circle-stroke-width': 1.2 } });
+    paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 2.2, 15, 3.8, 18, 6.5],
+      'circle-color': TREE_DOT, 'circle-stroke-color': PAPER, 'circle-stroke-width': 1.2 } }, 'route-line');
 
   // Homes you can click (browse and free map): small coffee dots from zoom 14.5.
   map.addSource('homes', { type: 'geojson', data: { type: 'FeatureCollection', features: state.addresses.map((a) => ({
@@ -352,20 +378,25 @@ function addLayers(map) {
   // Points drawn in the canvas (so they also appear in the PDF): home, route end, gas, groceries.
   map.addSource('pts', { type: 'geojson', data: emptyFC() });
   const kind = (k) => ['==', ['get', 'kind'], k];
-  map.addLayer({ id: 'pts-icon', type: 'symbol', source: 'pts', filter: ['!', kind('home')],
-    layout: { 'icon-image': ['match', ['get', 'kind'], 'gas', 'rp-pump', 'grocery', 'rp-basket', 'exit', 'rp-arrow', 'rp-pump'],
-      'icon-size': ['match', ['get', 'kind'], 'exit', 0.95, 0.8],
-      'icon-rotate': ['coalesce', ['get', 'rot'], 0], 'icon-rotation-alignment': ['match', ['get', 'kind'], 'exit', 'map', 'viewport'],
+  map.addLayer({ id: 'pts-icon', type: 'symbol', source: 'pts', filter: ['all', ['!', kind('home')], ['!', kind('exit')]],
+    layout: { 'icon-image': ['match', ['get', 'kind'], 'grocery', 'rp-basket', 'rp-pump'], 'icon-size': 0.8,
       'icon-pitch-alignment': 'viewport', 'icon-allow-overlap': true, 'symbol-sort-key': ['get', 'prio'],
       'text-field': ['get', 'label'], 'text-font': FONT_BOLD, 'text-size': 12.5, 'text-max-width': isPhone() ? 9 : 12,
       'text-variable-anchor': isPhone() ? ['top', 'bottom', 'left', 'right'] : ['left', 'right', 'top', 'bottom'],
       'text-radial-offset': 1.15, 'text-justify': 'auto', 'text-optional': true, 'text-padding': 3 },
-    paint: { 'text-color': COFFEE, 'text-halo-color': PAPER, 'text-halo-width': 2 } });
+    paint: { 'text-color': COFFEE, 'text-halo-color': PAPER, 'text-halo-width': 3 } });
+  // Route end above the pumps (drawn on top, placed first); a wide paper halo keeps hazard lines off its text.
+  map.addLayer({ id: 'exit-icon', type: 'symbol', source: 'pts', filter: kind('exit'),
+    layout: { 'icon-image': 'rp-arrow', 'icon-size': 0.95, 'icon-rotate': ['coalesce', ['get', 'rot'], 0], 'icon-rotation-alignment': 'map',
+      'icon-pitch-alignment': 'viewport', 'icon-allow-overlap': true,
+      'text-field': ['get', 'label'], 'text-font': FONT_BOLD, 'text-size': 12.5,
+      'text-variable-anchor': ['left', 'right', 'top', 'bottom'], 'text-radial-offset': 1.2, 'text-justify': 'auto', 'text-optional': true, 'text-padding': 4 },
+    paint: { 'text-color': COFFEE, 'text-halo-color': PAPER, 'text-halo-width': 3.5 } });
   map.addLayer({ id: 'home-icon', type: 'symbol', source: 'pts', filter: kind('home'),
     layout: { 'icon-image': 'rp-house', 'icon-size': 1, 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-anchor': 'bottom', 'icon-offset': [0, 4],
-      'text-field': 'Your home', 'text-font': FONT_BOLD, 'text-size': 14, 'text-allow-overlap': true,
+      'text-field': ['coalesce', ['get', 'hlabel'], 'Your home'], 'text-font': FONT_BOLD, 'text-max-width': 12, 'text-size': 14, 'text-allow-overlap': true,
       'text-anchor': ['coalesce', ['get', 'anchor'], 'top'], 'text-offset': ['coalesce', ['get', 'off'], ['literal', [0, 0.5]]] },
-    paint: { 'text-color': COFFEE, 'text-halo-color': PAPER, 'text-halo-width': 2.5 } });
+    paint: { 'text-color': COFFEE, 'text-halo-color': PAPER, 'text-halo-width': 3 } });
 }
 
 // ---------------------------------------------------------------- route geometry
@@ -395,7 +426,7 @@ const curRoute = () => (state.selected ? state.routes[state.selected.route_id] |
 
 function setRoute(r) {
   const ids = r ? drivenBlocks(r) : [];
-  state.route = { ids, lines: [], complete: !ids.length, poles: emptyFC() };
+  state.route = { ids, lines: [], complete: !ids.length, poles: emptyFC(), trees: emptyFC() };
   const f = ids.length ? ['in', ['get', 'block_id'], ['literal', ids]] : NONE;
   for (const id of ['route-glow', 'route-line']) state.map.setFilter(id, f);
   const feats = [];
@@ -407,16 +438,16 @@ function setRoute(r) {
     if (fl) line(fl);
   }
   state.map.getSource('leg')?.setData({ type: 'FeatureCollection', features: feats });
-  const rid = state.selected && state.selected.route_id;
-  const trees = rid ? state.routeTrees.features.filter((t) => {
-    const p = t.properties; const list = Array.isArray(p.route_ids) ? p.route_ids : [p.route_id];
-    return list.includes(rid);
-  }) : [];
-  state.map.getSource('route-trees')?.setData({ type: 'FeatureCollection', features: trees });
-  state.map.getSource('route-poles')?.setData(emptyFC());
+  // Exactly the counted trees and poles (pipeline route_trees / route_poles: `route_ids` lists).
+  const rid = state.selected && r && !zeroRoute(r) ? state.selected.route_id : null;
+  const onThis = (f) => { const p = f.properties; return (Array.isArray(p.route_ids) ? p.route_ids : [p.route_id]).includes(rid); };
+  state.route.trees = { type: 'FeatureCollection', features: rid ? state.routeTrees.features.filter(onThis) : [] };
+  state.route.poles = { type: 'FeatureCollection', features: rid ? state.routePoles.features.filter(onThis) : [] };
+  state.map.getSource('route-trees')?.setData(state.route.trees);
+  state.map.getSource('route-poles')?.setData(state.route.poles);
   refreshRouteGeometry();
 }
-/** Read the driven blocks' geometry from the loaded road tiles; when all are there, find the poles along the route. */
+/** Read the driven blocks' geometry from the loaded road tiles (framing, route-end arrow direction). */
 function refreshRouteGeometry() {
   const r = curRoute();
   if (!r || state.route.complete && state.route.lines.length) return;
@@ -432,37 +463,7 @@ function refreshRouteGeometry() {
   }
   state.route.lines = lines;
   state.route.complete = found.size >= state.route.ids.length;
-  if (state.route.complete) findRoutePoles();
 }
-/** Poles within reach of the route (pipeline: pole_reach_ft from the street line), for the map only;
- *  the card count is the pipeline's `counts.poles`. */
-function findRoutePoles() {
-  const reachM = ((state.meta?.scoring?.pole_reach_ft) || 35) * 0.3048 + 1.5;
-  const lines = state.route.lines;
-  if (!lines.length) return;
-  const pts = lines.flat();
-  const [w, s, e, n] = bboxOf(pts);
-  const pad = 0.0004;
-  const near = (p) => {
-    for (const l of lines) for (let i = 1; i < l.length; i++) if (segDist(p, l[i - 1], l[i]) <= reachM) return true;
-    return false;
-  };
-  const feats = state.poles.features.filter((f) => {
-    const c = f.geometry.coordinates;
-    return c[0] >= w - pad && c[0] <= e + pad && c[1] >= s - pad && c[1] <= n + pad && near(c);
-  });
-  state.route.poles = { type: 'FeatureCollection', features: feats };
-  state.map.getSource('route-poles')?.setData(state.route.poles);
-}
-function segDist(p, a, b) {
-  const k = Math.cos((p[1] * Math.PI) / 180) * 111_320, m = 110_570;
-  const ax = (a[0] - p[0]) * k, ay = (a[1] - p[1]) * m, bx = (b[0] - p[0]) * k, by = (b[1] - p[1]) * m;
-  const dx = bx - ax, dy = by - ay;
-  const L = dx * dx + dy * dy;
-  const t = L ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L)) : 0;
-  return Math.hypot(ax + t * dx, ay + t * dy);
-}
-
 // ---------------------------------------------------------------- points
 function bearing(from, to) {
   const dx = (to[0] - from[0]) * Math.cos((from[1] * Math.PI) / 180), dy = to[1] - from[1];
@@ -488,19 +489,75 @@ function setPoints(kinds) {
   const feats = [];
   const add = (kind, c, props = {}) => feats.push({ type: 'Feature', properties: { kind, ...props }, geometry: { type: 'Point', coordinates: c } });
   const r = curRoute();
-  if (a) add('home', [a.lon, a.lat], { prio: 0, ...homeLabelPlacement(a, r) });
-  if (a && r && kinds.includes('exit') && Array.isArray(r.exit_lonlat) && !zeroRoute(r)) add('exit', r.exit_lonlat, { label: exitTo(r.exit), prio: 1, rot: exitBearing(r) });
-  if (a && kinds.includes('nearest') && a.nearest) {
-    asList(a.nearest.grocery).forEach((g, i) => add('grocery', [g.lon, g.lat], { label: g.name, prio: 2 + i }));
-    asList(a.nearest.gas).slice(0, 3).forEach((g, i) => add('gas', [g.lon, g.lat], { label: g.name, prio: 5 + i }));
+  const places = a && kinds.includes('nearest') && a.nearest
+    ? [...asList(a.nearest.grocery).map((g) => ['grocery', g]), ...asList(a.nearest.gas).slice(0, 3).map((g) => ['gas', g])] : [];
+  // A place right at the home (e.g. the home is the station's own address) is named in the home label
+  // instead of drawing its icon on top of the house.
+  const nextDoor = places.filter(([, g]) => metres([a.lon, a.lat], [g.lon, g.lat]) < 45);
+  if (a) {
+    const hp = homeLabelPlacement(a, r, places.filter((p) => !nextDoor.includes(p)).map(([, g]) => [g.lon, g.lat]));
+    const k = state.iconScale || 1; // label offsets follow the house size (smaller in print)
+    hp.off = hp.anchor === 'top' ? hp.off : hp.anchor === 'bottom' ? [0, -(0.5 + 2.4 * k)] : [hp.off[0] * (0.4 + 0.6 * k), hp.off[1] * k];
+    add('home', [a.lon, a.lat], { prio: 0, hlabel: nextDoor.length ? `Your home\n(${nextDoor[0][1].name} next door)` : 'Your home',
+      ...hp });
   }
+  if (a && r && kinds.includes('exit') && Array.isArray(r.exit_lonlat) && !zeroRoute(r)) add('exit', r.exit_lonlat, { label: exitTo(r.exit), prio: 1, rot: exitBearing(r) });
+  places.forEach(([kind, g], i) => { if (!nextDoor.includes(places[i])) add(kind, [g.lon, g.lat], { label: g.name, prio: 2 + i }); });
   // Same brand at (nearly) the same spot: draw one.
   const out = feats.filter((f, i) => !feats.slice(0, i).some((g) => g.properties.kind === f.properties.kind && metres(g.geometry.coordinates, f.geometry.coordinates) < 25));
+  state.ptsArgs = kinds;
+  declutter(out);
   state.map.getSource('pts').setData({ type: 'FeatureCollection', features: out });
   state.ptsKinds = new Set(out.map((f) => f.properties.kind));
 }
+/** Icons never sit on each other: in screen space, at the current view, an icon that would overlap one
+ *  already placed (home first, then the route end, then places by priority) is displaced just enough,
+ *  with its label. Re-run after every camera move. */
+function declutter(feats) {
+  const map = state.map;
+  const k = state.iconScale || 1;
+  const size = { home: 20, exit: 13, gas: 13, grocery: 13 };
+  const placed = [];
+  const order = [...feats].sort((a, b) => (a.properties.prio ?? 9) - (b.properties.prio ?? 9));
+  for (const f of order) {
+    const kind = f.properties.kind;
+    const r = (size[kind] || 13) * k;
+    const p0 = map.project(f.geometry.coordinates);
+    const c = { x: p0.x, y: p0.y - (kind === 'home' ? 18 * k : 0) }; // the house hangs above its point
+    const clear = (q) => placed.every((o) => (o.box
+      ? Math.hypot(q.x - Math.max(o.box[0], Math.min(q.x, o.box[2])), q.y - Math.max(o.box[1], Math.min(q.y, o.box[3]))) >= r + 2
+      : Math.hypot(o.x - q.x, o.y - q.y) >= o.r + r + 3));
+    let best = c;
+    if (!clear(c)) {
+      best = null;
+      for (let step = 1; step <= 6 && !best; step++) {
+        for (let i = 0; i < 12; i++) {
+          const ang = (i / 12) * 2 * Math.PI;
+          const q = { x: c.x + Math.cos(ang) * step * 8 * k, y: c.y + Math.sin(ang) * step * 8 * k };
+          if (clear(q)) { best = q; break; }
+        }
+      }
+      best ||= c;
+      const ll = map.unproject([p0.x + best.x - c.x, p0.y + best.y - c.y]);
+      f.geometry = { type: 'Point', coordinates: [ll.lng, ll.lat] };
+    }
+    placed.push({ x: best.x, y: best.y, r });
+    if (kind === 'home') {
+      // Keep places off the "Your home" label too (approximate text box from its anchor and offset).
+      const fs = state.exporting || state.iconScale < 1 ? 16 : 14;
+      const lines = String(f.properties.hlabel || 'Your home').split('\n');
+      const tw = Math.max(...lines.map((l) => l.length)) * fs * 0.56, th = fs * 1.25 * lines.length;
+      const [ox, oy] = (f.properties.off || [0, 0.5]).map((v) => v * fs);
+      const ax = p0.x + ox, ay = p0.y + oy;
+      const an = f.properties.anchor || 'top';
+      const x0 = an === 'left' ? ax : an === 'right' ? ax - tw : ax - tw / 2;
+      const y0 = an === 'top' ? ay : an === 'bottom' ? ay - th : ay - th / 2;
+      placed.push({ box: [x0, y0, x0 + tw, y0 + th] });
+    }
+  }
+}
 /** Put "Your home" on the side of the house that points away from the start of the route. */
-function homeLabelPlacement(a, r) {
+function homeLabelPlacement(a, r, others = []) {
   const home = [a.lon, a.lat];
   const path = [home, ...(r && Array.isArray(r.first_leg) ? r.first_leg : []), ...(r && Array.isArray(r.exit_lonlat) ? [r.exit_lonlat] : [])];
   const dirs = [];
@@ -514,6 +571,14 @@ function homeLabelPlacement(a, r) {
       if (len > 1e-7) dirs.push([dx / len, dy / len, 1 / (1 + (along + seg * t) / 60)]);
     }
     along += seg;
+  }
+  // Nearby places (gas, supermarkets) also push the label away, so it does not sit on a pump.
+  for (const p of others) {
+    const d = metres(home, p);
+    if (d < 1 || d > 300) continue;
+    const dx = (p[0] - home[0]) * Math.cos((home[1] * Math.PI) / 180), dy = p[1] - home[1];
+    const len = Math.hypot(dx, dy);
+    dirs.push([dx / len, dy / len, 1.5 / (1 + d / 60)]);
   }
   // The house icon sits above its point; labels go below it, or beside it.
   const cands = [['top', [0, -1], [0, 0.5]], ['left', [1, 0], [1.3, -1.1]], ['right', [-1, 0], [-1.3, -1.1]], ['bottom', [0, 1], [0, -2.9]]];
@@ -549,7 +614,7 @@ function padding() {
       const top = 60;
       let bottom = Math.round(cardH + stepPadBottom + 26);
       bottom = Math.min(bottom, H - top - 150);
-      return { top, bottom, left: 60, right: 60 };
+      return { top, bottom, left: 28, right: 28 };
     }
     const card = cardEl?.getBoundingClientRect();
     return { top: 80, bottom: 90, left: Math.min((card ? card.right : 414) + 50, W * 0.5), right: Math.min(160, W * 0.12) };
@@ -570,7 +635,7 @@ function fitView(bbox, { maxZoom = 16.5, pitch = 0, bearing: br = 0, duration = 
   let cam;
   try { cam = map.cameraForBounds([[w - pad, s - pad], [e + pad, n + pad]], { padding: padding(), maxZoom, bearing: br }); } catch { cam = null; }
   if (!cam) return;
-  const zoom = cam.zoom - (pitch > 20 ? pitch / 110 : 0);
+  const zoom = cam.zoom - (pitch > 30 ? pitch / 110 : 0);
   map.easeTo({ center: cam.center, zoom, bearing: br, pitch, duration: REDUCED_MOTION ? 0 : duration, essential: true });
 }
 function routeBbox() {
@@ -581,13 +646,15 @@ function routeBbox() {
   if (r && Array.isArray(r.exit_lonlat)) pts.push(r.exit_lonlat);
   return bboxOf(pts);
 }
-function nearestBbox() {
+/** Home + route + places. print: only the nearest supermarket sets the frame (the second one is often
+ *  1-2 miles out and would shrink the route; it stays in the directions list and on the map if in view). */
+function nearestBbox({ print = false } = {}) {
   const a = state.selected;
   if (!a) return pilotBbox();
   const pts = [[a.lon, a.lat]];
   const r = curRoute();
   if (r && Array.isArray(r.exit_lonlat)) pts.push(r.exit_lonlat);
-  for (const g of [...asList(a.nearest?.gas).slice(0, 3), ...asList(a.nearest?.grocery)]) pts.push([g.lon, g.lat]);
+  for (const g of [...asList(a.nearest?.gas).slice(0, 3), ...asList(a.nearest?.grocery).slice(0, print ? 1 : 2)]) pts.push([g.lon, g.lat]);
   return unionBbox(bboxOf(pts), routeBbox());
 }
 function pilotBbox() { const p = pilotArea(); return p ? areaBbox(p) : null; }
@@ -624,7 +691,7 @@ async function flyAlong(token) {
     await easeP({ center: keys[i], zoom, pitch: 58, bearing: br, duration: i ? Math.min(3200, 900 + d * 4) : 1100, easing: (t) => t });
     if (token !== state.camToken) return;
   }
-  fitView(routeBbox(), { pitch: 40, bearing: bearing(home, r.exit_lonlat), duration: 1400 });
+  fitView(routeBbox(), { pitch: isPhone() ? 25 : 40, bearing: bearing(home, r.exit_lonlat), maxZoom: 17, duration: 1400 });
 }
 
 // ---------------------------------------------------------------- search
@@ -700,6 +767,7 @@ function setupSearch(inputId, listId, onChoose) {
 function setUrl(fn) { const url = new URL(location.href); fn(url.searchParams); history.replaceState(null, '', url); }
 function setPhase(phase) {
   state.phase = phase;
+  state.drape = false;
   document.body.className = `phase-${phase}` + (phase === 'free' ? ' export-ready' : '');
   const map = state.map;
   $('landing').setAttribute('aria-hidden', String(phase !== 'landing'));
@@ -777,8 +845,8 @@ function enterFree() {
 // ---------------------------------------------------------------- story
 const FLAT = 10; // near-flat pitch for the hazard steps
 const STEPS = {
-  start: { paint: 'quiet', route: false, points: [], cam: startCamera },
-  route: { paint: 'quiet', route: true, points: ['exit'], cam: (tok) => flyAlong(tok) },
+  start: { paint: 'quiet', route: false, points: [], cam: startCamera, drape: true },
+  route: { paint: 'quiet', route: true, points: ['exit'], cam: (tok) => flyAlong(tok), drape: true },
   flood: { paint: 'flood', route: true, points: ['exit'], cam: () => fitView(routeBbox(), { pitch: FLAT }) },
   poles: { paint: 'poles', route: true, points: ['exit'], cam: () => fitView(routeBbox(), { pitch: FLAT, maxZoom: 17 }) },
   trees: { paint: 'trees', route: true, points: ['exit'], cam: () => fitView(routeBbox(), { pitch: FLAT, maxZoom: 17 }) },
@@ -795,6 +863,7 @@ function activateStep(name) {
   if (state.activeStep === name) return;
   state.activeStep = name;
   const cfg = STEPS[name];
+  state.drape = !!cfg.drape;
   document.querySelectorAll('.step').forEach((s) => s.classList.toggle('active', s.dataset.step === name));
   setRoadPaint(cfg.paint);
   setRouteVisible(cfg.route);
@@ -854,7 +923,7 @@ function setupStoryObserver() {
 
 // ---------------------------------------------------------------- legends (scale-aware)
 const li = (sw, label) => `<li>${sw}${esc(label)}</li>`;
-const swLine = (c, w = 4) => `<span class="sw-line" style="border-top-color:${c};border-top-width:${w}px"></span>`;
+const swLine = (c, w = 4, edge = false) => `<span class="sw-line${edge ? ' edged' : ''}" style="border-top-color:${c};border-top-width:${w}px"></span>`;
 const swDot = (c, s) => `<span class="sw-dot" style="--c:${c}${s ? `;--s:${s}` : ''}"></span>`;
 const swFill = (c, o = 1) => `<span class="sw-fill" style="background:${c};opacity:${o}"></span>`;
 const swIcon = (name) => `<span class="sw-icon"><img src="${ICONS[name]}" alt=""></span>`;
@@ -864,25 +933,25 @@ function legendRows({ forPrint = false } = {}) {
   const rows = [];
   const p = state.paint;
   const vis = (id) => forPrint || layerShown(id);
-  if (p === 'exposure') for (const x of [...EXPO].reverse()) rows.push(li(swLine(x.color, x.level === 'high' ? 6 : 4), `${x.label} exposure`));
+  if (p === 'exposure') for (const x of [...EXPO].reverse()) rows.push(li(swLine(x.color, x.level === 'high' ? 6 : 4, true), `${x.label} exposure`));
   if (p === 'hierarchy') for (const x of [...HIER].reverse()) rows.push(li(swLine(x.color, 1 + x.rank), x.label));
   if (p === 'trees') {
-    rows.push(li(swLine('#2F4A2A', 5), 'Street with many tall trees'), li(swLine('#A9BE8C', 3), 'Street with few trees'));
+    rows.push(li(swLine('#2F4A2A', 5, true), 'Street with many tall trees'), li(swLine('#A9BE8C', 3, true), 'Street with few trees'));
     if (vis('canopy')) rows.push(li(swFill(CANOPY), 'Tree canopy (taller is darker)'));
-    if (vis('route-trees')) rows.push(li(swDot(TREE_DOT), 'Tree counted along your route'));
+    if (vis('route-trees') && state.route.trees.features.length) rows.push(li(swDot(TREE_DOT), 'Tree counted along your route'));
   }
   if (p === 'flood' || (forPrint && state.have.flood)) {
-    if (p === 'flood') for (const z of FLOOD_ZONES) rows.push(li(swLine(z.color, 5), `Street in a ${z.label.replace(/^Community flooding$/, 'community flooding area')}`.replace('in a Floodway', 'in the floodway')));
+    if (p === 'flood') for (const z of FLOOD_ZONES) rows.push(li(swLine(z.color, 5, true), `Street in a ${z.label.replace(/^Community flooding$/, 'community flooding area')}`.replace('in a Floodway', 'in the floodway')));
     if (forPrint) for (const z of FLOOD_ZONES) rows.push(li(swFill(z.color, 0.4), `Flood area: ${z.label}`));
     else if (vis('flood-fill')) rows.push(li(swFill(FLOOD_ZONES[1].color, 0.35), 'Shaded: flood zone area (color by zone)'));
     if (p === 'flood') rows.push(li(swLine(DIM, 3), 'Not in a flood zone'));
   }
   if (p === 'poles') {
-    if (vis('poles-route')) rows.push(li(swDot('#D9A62E', COFFEE), 'Utility pole within reach of your route'));
+    if (vis('poles-route') && state.route.poles.features.length) rows.push(li(swDot(POLE_DOT, COFFEE), 'Utility pole counted along your route'));
     if (vis('poles-all')) rows.push(li(swDot(PENCIL), 'Other utility pole'));
     else if (!forPrint) rows.push(`<li class="muted">${swDot(PENCIL)}Zoom in to see all utility poles</li>`);
   }
-  if (forPrint && vis('poles-route')) rows.push(li(swDot('#D9A62E', COFFEE), 'Utility pole within reach of your route'));
+  if (forPrint && state.route.poles.features.length) rows.push(li(swDot(POLE_DOT, COFFEE), 'Utility pole counted along your route'));
   if (forPrint && state.have.canopy) rows.push(li(swFill(CANOPY), 'Tree canopy'));
   const r = curRoute();
   if (state.selected) rows.push(li(swIcon('house'), 'Your home'));
@@ -963,7 +1032,7 @@ function fillStoryText() {
       const part = worstFt >= total * 0.98 ? null
         : worstFt >= total * 0.75 ? `Most of it (about ${fmtInt(Math.round(worstFt / 10) * 10)} ft) is in ${zone}.`
         : `The highest-risk part, about ${fmtInt(Math.round(worstFt / 10) * 10)} ft, is in ${zone}.`;
-      $('s-flood-text').textContent = (part ? `${dist(total)} of your route out runs through mapped flood zones. ${part}` : `About ${dist(total)} of your route out crosses ${zone}.`)
+      $('s-flood-text').textContent = (part || `All of it is in ${zone}.`)
         + ' Streets are colored by flood zone; the soft shading shows the zones themselves.';
       $('s-flood-advice').textContent = FLOOD_ADVICE[c.flood_worst] || FLOOD_ADVICE.Moderate;
     } else {
@@ -1118,15 +1187,20 @@ function fmtDateText(v) {
       return plausible(dt) ? dt.toLocaleDateString('en-US', { ...DATE_FMT, timeZone: 'UTC' }) : m;
     });
 }
+/** Public text: no person's name for the flood publishing call; no raw "null" dates; no retired sources. */
+const publicText = (t) => String(t ?? '').replace(/(published[^.]*?)\s*by Thomas['’]s decision/gi, '$1 as a project decision while HCFCD terms are pending')
+  .replace(/Thomas['’]s (decision|call)/gi, 'a project decision while HCFCD terms are pending');
+const nullish = (v) => v == null || v === '' || /^null$/i.test(String(v).trim());
 function fillInfo() {
   const m = state.meta;
   const built = m ? [m.built_at && `Built ${fmtTimestamp(m.built_at)}`, m.scoring_extent && `Scoring extent: ${m.scoring_extent}`].filter(Boolean).join(' · ') : 'Data details not available.';
-  $('info-built').textContent = built + (state.fixture ? ' · Showing FIXTURE data (invented, for testing).' : '') + (m && m.note ? ` · ${m.note}` : '');
-  const srcs = (m && m.sources) || [];
+  $('info-built').textContent = built + (state.fixture ? ' · Showing FIXTURE data (invented, for testing).' : '') + (m && m.note ? ` · ${publicText(m.note)}` : '');
+  // Old OpenStreetMap "Power poles" row (replaced by the Mapillary utility poles) is not listed when it has no date.
+  const srcs = ((m && m.sources) || []).filter((s) => !(/^power poles/i.test(s.name || '') && nullish(s.date)));
   $('info-sources').innerHTML = srcs.map((s) => `<li>
-      <div class="src-name">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</div>
-      <div class="src-meta">${[s.provider, s.date != null && s.date !== '' && `Date: ${fmtDateText(s.date)}`, s.license && `License: ${s.license}`].filter(Boolean).map(esc).join(' · ')}</div>
-      ${s.note ? `<div class="src-meta">${esc(s.note)}</div>` : ''}
+      <div class="src-name">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(publicText(s.name))}</a>` : esc(publicText(s.name))}</div>
+      <div class="src-meta">${[s.provider, !nullish(s.date) && `Date: ${fmtDateText(s.date)}`, s.license && `License: ${s.license}`].filter(Boolean).map(esc).join(' · ')}</div>
+      ${s.note ? `<div class="src-meta">${esc(publicText(s.note))}</div>` : ''}
     </li>`).join('') || '<li class="muted">No source list in meta.json.</li>';
 }
 
@@ -1150,20 +1224,39 @@ function prepareExport() {
   document.body.classList.add('exporting');
   map.resize();
   map.setPixelRatio(3);
-  map.setLayoutProperty('pts-icon', 'text-size', 16);
-  map.setLayoutProperty('home-icon', 'text-size', 17);
-  const box = state.selected ? nearestBbox() : pilotBbox();
+  // Print sizes: labels larger, house / arrow / dots smaller, so a short route stays readable.
+  map.setLayoutProperty('pts-icon', 'text-size', 15);
+  map.setLayoutProperty('exit-icon', 'text-size', 15);
+  map.setLayoutProperty('home-icon', 'text-size', 16);
+  map.setLayoutProperty('home-icon', 'icon-size', 0.6);
+  map.setLayoutProperty('exit-icon', 'icon-size', 0.6);
+  map.setLayoutProperty('pts-icon', 'icon-size', 0.7);
+  map.setPaintProperty('poles-route', 'circle-radius', 2.4);
+  map.setPaintProperty('poles-route', 'circle-stroke-width', 0.8);
+  // Frame home + route + places; the padding leaves room for the house and its label on every side.
+  const box = state.selected ? nearestBbox({ print: true }) : pilotBbox();
   if (box) {
     const [w, s, e, n] = box;
     map.jumpTo({ pitch: 0, bearing: 0 });
-    map.fitBounds([[w - 0.0004, s - 0.0004], [e + 0.0004, n + 0.0004]], { padding: { top: 50, bottom: 50, left: 170, right: 170 }, maxZoom: 16.5, duration: 0 });
+    map.fitBounds([[w - 0.0004, s - 0.0004], [e + 0.0004, n + 0.0004]], { padding: { top: 84, bottom: 64, left: 175, right: 175 }, maxZoom: 16.5, duration: 0 });
   }
+  state.iconScale = 0.65;
+  setPoints(['exit', 'nearest']);
+  state.exporting = true; // no re-placement on the restoring camera jump
   const restore = () => {
     document.body.classList.remove('exporting');
     map.setPixelRatio(prevRatio);
     map.resize();
     map.setLayoutProperty('pts-icon', 'text-size', 12.5);
+    map.setLayoutProperty('exit-icon', 'text-size', 12.5);
     map.setLayoutProperty('home-icon', 'text-size', 14);
+    map.setLayoutProperty('home-icon', 'icon-size', 1);
+    map.setLayoutProperty('exit-icon', 'icon-size', 0.95);
+    map.setLayoutProperty('pts-icon', 'icon-size', 0.8);
+    map.setPaintProperty('poles-route', 'circle-radius', ['interpolate', ['linear'], ['zoom'], 12, 2.2, 15, 3.8, 18, 6.5]);
+    map.setPaintProperty('poles-route', 'circle-stroke-width', 1.2);
+    state.iconScale = 1;
+    state.exporting = false;
     if (map.getLayer('canopy')) map.setPaintProperty('canopy', 'raster-opacity', 0.6);
     setRoadPaint(prev.paint);
     if (state.phase === 'free') { setVis('homes', true); setPoints(state.selected ? ['exit', 'nearest'] : []); }
@@ -1252,6 +1345,7 @@ async function main() {
   foldAttrib();
   map.once('idle', foldAttrib);
   map.on('zoomend', () => { renderLegend(); renderStoryLegends(); });
+  map.on('moveend', () => { if (state.ptsArgs && !state.exporting && state.phase !== 'landing') setPoints(state.ptsArgs); });
 
   // Wire UI
   setupSearch('search', 'search-list', (a) => startStoryForAddress(a));
@@ -1281,7 +1375,7 @@ async function main() {
     const pole = poleLayers.length && map.queryRenderedFeatures(hitBox(e.point, 5), { layers: poleLayers })[0];
     if (pole) {
       const near = pole.layer.id === 'poles-route';
-      popup.setLngLat(pole.geometry.coordinates).setHTML(`<div class="pop"><h3>Utility pole</h3><p class="muted">${near ? 'Within reach of your route · ' : ''}from street-level imagery (${esc(pole.properties.source || 'Mapillary')})</p><p class="foot">It may carry power, phone or cable lines. Downed lines may be live: stay well back and report them to CenterPoint. A pole never changes the route.</p></div>`).addTo(map);
+      popup.setLngLat(pole.geometry.coordinates).setHTML(`<div class="pop"><h3>Utility pole</h3><p class="muted">${near ? 'Counted along your route · ' : ''}from street-level imagery (${esc(pole.properties.source || 'Mapillary')})</p><p class="foot">It may carry power, phone or cable lines. Downed lines may be live: stay well back and report them to CenterPoint. A pole never changes the route.</p></div>`).addTo(map);
       return;
     }
     const f = map.queryRenderedFeatures(e.point, { layers: ['roads-hit'] })[0];
