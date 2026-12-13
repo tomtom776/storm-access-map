@@ -74,6 +74,27 @@ new_proto = """  // Preview build: tiles come from <name>.tiles.json (base64 MVT
 old_ext = "const TILE_PROBE_EXT = '.pmtiles';"
 assert old_proto in app and old_ext in app, "app.js changed; update this preview patch"
 app = app.replace(old_proto, new_proto).replace(old_ext, "const TILE_PROBE_EXT = '.tiles.json';")
+
+# Glyph PBFs: such hosts don't serve .pbf and cap the file count, so pack them into one JSON and
+# serve them through a 'glyphs://' protocol (MapLibre routes glyph requests through addProtocol too).
+glyph_dir = out / "fonts" / "glyphs"
+if glyph_dir.exists():
+    glyphs = {f"{p.parent.name}/{p.stem}": base64.b64encode(p.read_bytes()).decode()
+              for p in sorted(glyph_dir.glob("*/*.pbf"))}
+    (out / "fonts" / "glyphs.json").write_text(json.dumps(glyphs, separators=(",", ":")))
+    shutil.rmtree(glyph_dir)
+    old_glyphs = "style.glyphs = absUrl('fonts/glyphs/') + '{fontstack}/{range}.pbf';"
+    assert old_glyphs in app, "app.js glyph URL changed; update this preview patch"
+    app = app.replace(old_glyphs, "style.glyphs = 'glyphs://{fontstack}/{range}';")
+    app = app.replace(new_proto, new_proto + """  let glyphSet;
+  maplibregl.addProtocol('glyphs', async (req) => {
+    glyphSet ||= fetch('fonts/glyphs.json').then((r) => r.json());
+    const key = decodeURIComponent(req.url.slice('glyphs://'.length)).split(',')[0];
+    const b64 = (await glyphSet)[key];
+    return { data: b64 ? Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer : new ArrayBuffer(0) };
+  });
+""")
+    print(f"glyphs: {len(glyphs)} ranges -> fonts/glyphs.json")
 (out / "app.js").write_text(app)
 total = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
 print(f"preview at {out}: {total/1e6:.1f} MB")
