@@ -631,3 +631,95 @@ Independent re-review of f3f4ace, daf155a, 6867242 and 7caa6fb against `docs/red
 - STATUS and README are rewritten.
 
 The pipeline is byte-stable, routes are unchanged, there are 0 console errors and publishing is clean. What blocks a PASS is the new flood palette: it is off-brand and its floodway color is too close to the route line under color-vision deficiency. Re-pick the flood colors inside the warm palette and add route line vs flood and glow vs paper to `check_colors.py`. The minors are small: map the second supermarket in the PDF, keep the route-end label off the pumps, and drop the name regex from app.js.
+
+## Round 10 — Redesign batch re-review — 2026-12-13
+Independent re-review of 02cdcd9 ("Web round 9") against `docs/redesign-plan.md` (Drafting table), `docs/ux-addendum.md`, `docs/contract.md`, DECISIONS D119–D121 and the orchestrator's color ruling (flood vs exposure needs only 8 dE00 in normal vision; zones ≥ 12 from each other under every CVD simulation; every zone ≥ 15 from the route line; glow ≥ 10 from paper and from exposure; colors must look like the warm palette). Evidence is in `/tmp/claude-0/s/261542117081/scratchpad/review_r10/` (named below without the folder); scripts are in `scratchpad/r10/`.
+
+### What was run
+- `web/tools/check_colors.py`: exit 0, "cross checks: PASS". I recomputed every pair independently with colour-science 0.4.7 (CIEDE2000 + Machado 2009 matrices, severity 1.0, in linear RGB; `r10/cols.py`). Every number matches the tool to 0.1.
+- App: `uv run python web/serve.py 8765`, stopped at the end. With Playwright I ran full walks on desktop 1366×860 and iPhone 13 for 101 Avenue of Oaks, 718 North Loop East and a seeded random home, 412 Kelley St (`random.seed(10)` over `addresses.json`). Each walk covered landing → search → all 8 steps → Open the map → all 5 segmented modes → PDF (desktop) → Start over. I also ran:
+  - the 413 Gale PDF and finale;
+  - browse → click a home, reduced motion, basemap blocked, info panel and fonts;
+  - an N3 sample of 10 random homes (seed 2026) out of the 414 homes with a listed place within 250 ft of their route end, plus Gale. Desktop finale (deep link `?step=finale`), iPhone finale (deep link), and the iPhone scroll path for Gale and 710 English.
+- `bash web/build_site.sh`, the preview build in scratch (served with `python3 -m http.server` and loaded once), `bash pipeline/run.sh --skip-bronze`, and a git history scan.
+
+### Open items
+1. **N1 (flood colors): RESOLVED (residue in N6).**
+   - Numbers, reproduced independently:
+
+     | Check | normal | protan | deutan | tritan | Need |
+     |---|---|---|---|---|---|
+     | Zones vs each other | 22.6 | 22.6 | 17.7 | 17.5 | ≥ 12 |
+     | Zones vs route line #3B2A20 | 24.9 | 20.0 | 19.5 | 15.1 (floodway) | ≥ 15 |
+     | Flood vs exposure | 8.7 (#D43125 vs brick) | — | — | — | ≥ 8 normal |
+
+     The old 8.4–8.8 floodway-vs-route problem is gone.
+   - Look: the flood step and Flood mode now read as warm brick-red / mustard / taupe over salmon and cream shading, not hot pink and highlighter (`desk_aoaks_3_flood.png`, `desk_kelley_free_flood.png`, `phone_aoaks_3_flood.png`). The coffee route stays clearly separate on red streets with its honey halo.
+   - Shared view: I verified the producer's claim. All 4 PDFs show flood only as soft area fills under exposure-colored streets, and the PDF legend says "Flood area: …" (`pdf_desk_aoaks-1.png`, `pdf_gale-1.png`). In the app, flood-colored streets appear only in the flood step and Flood mode.
+2. **N2 (PDF supermarkets): RESOLVED.** Every supermarket listed is drawn in all 4 PDFs.
+   - The second one is off-frame in each case and gets an edge arrow with its name and distance, which match the data: "Walmart 1.3 mi" (AoO, 7,100 ft), "Walmart 1.4 mi" (Kelley, 7,210), "Walmart 1.5 mi" (718, 7,830) and "Fiesta Mart 1.7 mi" (Gale, 9,122).
+   - The list line says "off this map, the arrow at its edge points to it" (`crop_aoaks_pdf_top.png`, `crop_gale_pdf_edge.png`).
+   - All PDFs are 1 Letter page with Fraunces and Work Sans embedded. See N8 for a small legend problem.
+3. **N3 (route-end labels): PARTLY UNRESOLVED (minor).**
+   - 413 Gale desktop finale: "To I-45" sits under the arrow, clear of the Exxon and Shell pumps (`desk_n3_gale_crop.png`).
+   - 413 Gale PDF: "To I-45" sits left of the arrow, clear of both pumps (`crop_gale_pdf_end.png`).
+   - 10-home sample, desktop finale: the label is clear of every pump and basket in 10/10 (`n3_montage.png`).
+   - iPhone deep link (`?step=finale`, a documented URL option): the house icon covers "To I-45" in 5 of 11 (Gale, 511 Gale, 606 and 512 Canadian, 317 Moody: "T[house]5", "To [house]"). Pumps also overlap the arrow or house in 3 (710 English, 614/712 Milwaukee). See `phone_n3_gale_full.png`, `n3_phone_montage.png` and `phone_n3_s6_crop.png`.
+   - iPhone scroll path: Gale's "To I-45" is clear, but the house covers the "Shell" label ("She[house]", `phone_scroll_413_Gale_finale.png`). 710 English is clean (`phone_scroll_710_English_finale.png`).
+   - Street lines still split the label between "To" and "I-…" in the flood step: AoO desktop and phone, and Gale desktop (`crop_aoaks_flood_exit.png`, `crop_gale_flood_exit.png`, `phone_aoaks_3_flood.png`). A red street shows through the word gap. The 5 px halo does not cover it, most likely because MapLibre caps the SDF halo. A non-breaking space, or a paper text box (`icon-text-fit`), would fix it.
+   - The house icon is anchored at the bottom and drawn above its point, but declutter/placeEndLabel treat it as a circle at the point. That is the likely cause of both phone overlaps.
+4. **N4 (names on the site): RESOLVED.**
+   - `publicText` is now the identity function.
+   - After `build_site.sh`, `grep -ri thomas site/` hits only "UNIVERSITY OF ST THOMAS" in `all_areas.geojson` (a place).
+   - The site has 0 hits for the owner's surname, GitHub handle or e-mail, and 0 e-mail addresses at all.
+5. **N5 (route glow): RESOLVED.** Pale honey #F5D9A0 at 0.9 is 12.9 / 13.2 / 12.8 / 10.8 dE00 from the paper and ≥ 12.0 from every exposure color (independent recompute). On screen it reads as the plan's soft amber halo on plain paper and under colored streets (`desk_kelley_2_route.png`, `desk_aoaks_3_flood.png`). The README matches it.
+6. **Round 8 item 10 leftovers:**
+   - The Gale pump collision is fixed on desktop and in the PDF, but on the phone the house covers a label (see N3).
+   - The "To | I-…" split by street lines is NOT fixed (see N3).
+
+### Regression sweep (passing)
+- **Card numbers match the data** (`routes.json`, `addresses.json`):
+  - AoO: 1,000 ft (998) / 7 blocks, flood 1,000 ft (518 High + 481 Moderate), "about 520 ft" High, 14 poles, 1 tree, no high blocks. Shell / Valero / Chevron 0.5 mi, Fiesta 1.0, Walmart 1.3.
+  - Kelley: 0.3 mi (1,582 ft) / 4 blocks, 0.3 mi flood, "about 1,000 ft" High (997), 14 poles, 11 trees, 1 high block. Shell / Chevron / Valero 0.3 mi, Fiesta 1.1, Walmart 1.4.
+  - 718: on the feeder, Shell 40 ft (37), Chevron 430 (432), Valero 690 (694), Fiesta 1.2, Walmart 1.5.
+  - Gale: 0.6 mi / 14 blocks, 0.4 mi flood, 890 ft High, 35 poles, 27 trees, 3 high blocks.
+  - Rendered `poles-route` dots equal the card count (14 / 0 / 14).
+- **Console:** 0 errors and 0 HTTP ≥ 400 in all 6 walks, the Gale PDF run, browse, reduced motion, the 22 N3 page loads and the preview. Hosts are only localhost and tiles.openfreemap.org. There are 0 requests to `private/` or `fixtures/`.
+- **Story:**
+  - Pitch is 60 → 40 (phone 25) → 10 → 0. Canopy is at 0.32 in 3D and 0.6 in trees.
+  - Start over returns to the landing with the search cleared and no query string. Both bubbles are present.
+  - Browse: "Click a home to plan its route out." Clicking a home dot started its story at pitch 60.
+  - The 5 free-map modes each show the right legend title.
+  - **Phone:** the home and the route stay above the card at every step for all 3 homes. For example, AoO flood has the home at y 270 and the route at y 97–283, with the card top at 331.
+- **Reduced motion:** pitch 0 / bearing 0 at start, route, flood and finale (`desk_reduced_start.png`).
+- **Basemap blocked:** ready in 0.53 s, with the toast "Basemap unavailable: showing streets on a plain background." All our layers are drawn. The only console error is the expected blocked request (`desk_blocked_basemap.png`).
+- **Fonts and palette:**
+  - Fraunces 600 and Work Sans 400/600 are loaded. Map text uses only Work Sans Regular/SemiBold.
+  - CSS vars are #F4ECDD / #3B2A20 / #D9A62E / #8A8175.
+- **Site:**
+  - 37,811,536 bytes. The largest file is buildings.pmtiles at 9.3 MB, so nothing is over 100 MB.
+  - It has 0 fixtures and no `private/`.
+  - I removed `site/` afterwards. It is gitignored.
+- **Preview:** 78.7 MB with 0 `.pmtiles`. Loaded once at the Gale trees step: canopy, route, dots and roads render with 0 errors and 0 4xx (`preview_trees.png`).
+- **Pipeline:** `--skip-bronze` exit 0. Self-check: 851/851 distinct routes, route-end PASS, gas 851/851 distinct, 0 pairs within 40 m. `routes.json` md5 is `aa418a52…`, identical to 295e2e6. Only `meta.json` `built_at` changed, and `git checkout -- web/data` restored it.
+- **Git:** 42 commits scanned. 0 token, key or private-key patterns, and no `.env` or credential files. `git status` is clean apart from this append.
+
+### New findings
+- **N6 — minor: the floodway color reads purple.** #732B5B has hue 341° (LCh 30/40/341), so in Flood mode and the flood legend it reads as plum, and the PDF chip as lilac (`phone_kelley_free_flood.png`, `pdf_desk_aoaks-1.png`). The plan names "deep oxblood" for the floodway, and its visual sign-off says "no purple/orange left". D119 records aubergine as a deliberate choice. The other 3 zones and the glow sit well in the palette. It is minor because it is dark, used on few streets, and passes every numeric bar. Fix: an oxblood (hue ~15–25°) that keeps ≥ 15 from the coffee route under tritan, or an owner sign-off on aubergine.
+- **N7 — minor: phone finale icons and labels overlap** (see N3 for the evidence).
+  - The house covers "To I-45" (5 of 11 deep-link finales) or a place label ("Shell" on the 413 Gale scroll path; also 503 Kelley on desktop, `desk_n3_s2_crop.png`).
+  - Pumps overlap the arrow or house in 3 of 11 phone finales, against the declutter promise that "icons never sit on each other".
+  - Likely cause: the house footprint is modelled as a circle at its anchor point.
+- **N8 — minor: the PDF edge arrow reuses the route-end symbol.**
+  - The supermarket edge arrow is the same circled arrow the legend defines as "To I-610/I-45: where your route meets the freeway". A reader can take "Walmart 1.3 mi" for a second route end, even though the name label and the list line explain it.
+  - On 718, which has no route, the arrow has no legend row at all.
+  - Fix: a different glyph (e.g. a plain chevron or a basket with an arrow), or a legend row "Supermarket off this map".
+- Note (not a finding): glow vs the 500-year gold is 5.5 dE00 under tritan. The glow sits under the coffee line, so this does not affect reading.
+
+### Verdict: **PASS**
+No blocker or major is open:
+- N1 is resolved: the flood palette passes every bar of the ruling and now reads warm, and the shared-view claim holds.
+- N2, N4 and N5 are resolved.
+- N3 remains partly open as a minor: the label is clear on desktop and in the PDF, but on the phone the house overlaps it, and street lines still split it in the flood step. N6–N8 are new minors.
+
+Recommended before release: fix the house footprint in declutter (N3/N7), stop the "To | I-…" split, give the edge arrow its own symbol (N8), and either re-pick the floodway as oxblood or get the owner's OK on aubergine (N6).
