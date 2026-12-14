@@ -1,0 +1,7 @@
+maplibre-gl 6.22.0 (npm, BSD-3-Clause): maplibre-gl.mjs, maplibre-gl-worker.mjs, maplibre-gl.css
+pmtiles 4.5.0 (npm, BSD-3-Clause): pmtiles.js (IIFE build, global "pmtiles")
+vendored by web/tools/vendor.sh on 2026-12-12
+086e08d2757b209173536a7330a36b54489faa3bdfbfb2ddaa2fbc3dc77f1931  maplibre-gl.mjs
+eadb2839d78d0a00fa401e7442f870a64af9a51155d2e269881b8e6312229b4d  maplibre-gl-worker.mjs
+6ab12996c35314b14b2d5fdb0a151bc40c20a94a3b8ef02128c8e82202ce6cf2  maplibre-gl.css
+ca16879182f180bd18648457701ec7106d2159944dca107fd17afc4110c79056  pmtiles.js
