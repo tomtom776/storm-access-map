@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Houston Post-Storm Route Planner</title>
+  <clipPath id="t"><rect width="64" height="64" rx="14"/></clipPath>
+  <rect width="64" height="64" rx="14" fill="#D9A62E"/>
+  <path clip-path="url(#t)" d="M32 46 C 32 55, 42 57, 66 57" fill="none" stroke="#F4ECDD" stroke-width="6" stroke-linecap="round"/>
+  <path d="M11 30 L32 12 L53 30" fill="none" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17 27.5 V47 H47 V27.5 L32 15 Z" fill="#3B2A20"/>
+  <rect x="27.5" y="35" width="9" height="12" rx="1.5" fill="#F4ECDD"/>
+</svg>

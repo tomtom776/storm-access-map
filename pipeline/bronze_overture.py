@@ -1,9 +1,10 @@
-"""Bronze: Overture segments, connectors, addresses and infrastructure poles for the bbox."""
+"""Bronze: Overture segments, connectors, addresses, places and infrastructure poles for the bbox
+(buildings only for the pilot extent)."""
 from __future__ import annotations
 
 import argparse
 
-from .common import BBOX, PLACES_BBOX, BRONZE, OVERTURE_RELEASE, OVERTURE_S3, connect, ensure_dirs, log, need, setup_logging
+from .common import BBOX, EXTENT, PLACES_BBOX, BRONZE, OVERTURE_RELEASE, OVERTURE_S3, connect, ensure_dirs, log, need, setup_logging
 
 
 def _bbox_filter(b=BBOX) -> str:
@@ -61,6 +62,8 @@ def run(refresh: bool = False) -> None:
     ensure_dirs()
     con = None
     for name, sql in QUERIES.items():
+        if name == "overture_buildings" and EXTENT == "city":
+            continue  # the city build uses the basemap's building layer for 3D (DECISIONS D146)
         out = BRONZE / f"{name}.parquet"
         if not need(out, refresh):
             continue

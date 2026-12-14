@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Houston Post-Storm Route Planner</title>
   <meta name="description" content="Find your route out of a Houston neighborhood after a storm, and the hazards to be aware of along it: flood zones, utility poles and trees.">
+  <meta name="theme-color" content="#F4ECDD">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/work-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
@@ -65,16 +69,16 @@
     <div class="landing-inner">
       <p class="eyebrow">Houston Post-Storm Route Planner</p>
       <h1>What&rsquo;s between you and your route out after a storm?</h1>
-      <p class="lede">Enter a home address to find your route out of a neighborhood and what hazards to be aware of.</p>
+      <p class="lede">Enter any Houston home address to find your route out of the neighborhood and what hazards to be aware of.</p>
       <div class="combo big">
         <label for="search" class="sr-only">Home address</label>
         <svg class="search-ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <input id="search" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false"
-               aria-controls="search-list" placeholder="Home address" autocomplete="off" spellcheck="false">
+               aria-controls="search-list" placeholder="Home address, e.g. 502 Avenue of Oaks" autocomplete="off" spellcheck="false">
         <ul id="search-list" class="search-list" role="listbox" aria-label="Matching addresses" hidden></ul>
       </div>
       <button id="browse-btn" class="browse-btn" type="button">Or browse the map and select a home</button>
-      <p id="fixture-banner" class="banner" hidden><strong>Fixture data.</strong> Streets, homes and scores are invented for testing the app.</p>
+      <p id="fixture-banner" class="banner" hidden><strong>Test data.</strong> A small cut of the city build around Lindale Park, for testing the app.</p>
     </div>
   </section>
 
@@ -142,14 +146,14 @@
       </button>
     </header>
     <div id="panel-body" class="panel-body">
-      <p id="fixture-banner-2" class="banner" hidden><strong>Fixture data:</strong> invented for testing.</p>
+      <p id="fixture-banner-2" class="banner" hidden><strong>Test data:</strong> a small cut around Lindale Park.</p>
       <div class="combo">
         <label for="search2" class="sr-only">Find a home</label>
         <input id="search2" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false"
                aria-controls="search-list2" placeholder="Find a home address" autocomplete="off" spellcheck="false">
         <ul id="search-list2" class="search-list" role="listbox" aria-label="Matching addresses" hidden></ul>
       </div>
-      <p id="pick-hint" class="pick-hint">Click a home to plan its route out.</p>
+      <p id="pick-hint" class="pick-hint">Zoom in to click a home.</p>
       <section id="route-card" class="route-card" aria-live="polite" hidden>
         <h3 id="route-address"></h3>
         <p id="route-summary" class="route-summary"></p>
@@ -187,14 +191,17 @@
       <ul class="plain">
         <li><strong>Total exposure</strong>: flood zones (45%), trees (45%) and utility poles (10%), each ranked against all scored streets, then shown as low, moderate or high.</li>
         <li><strong>Road hierarchy</strong>: how important a street is for getting a neighborhood out to a freeway, from side streets to collectors, main roads and freeway access (on-ramps and feeders).</li>
-        <li><strong>Your route out</strong>: one route from a home to the nearest freeway on-ramp or feeder. Counts on the story cards are along that route, not in a circle around the home.</li>
+        <li><strong>Your route out</strong>: one route from a home to the nearest freeway on-ramp or feeder, worked out in your browser from the street network. Counts on the story cards are along that route, not in a circle around the home. A few homes have no route in the map data: no drivable street within 600 ft, or a street that does not connect to a freeway entry.</li>
+        <li><strong>Gas and supermarkets</strong>: the nearest ones in a straight line from the home.</li>
         <li><strong>Utility poles</strong>: from street-level imagery (Mapillary); it cannot tell power poles from phone or cable poles, so all are shown.</li>
+        <li><strong>Coverage</strong>: every home address in the City of Houston. Streets are scored inside the city and up to about 1 mile around it; routes may use streets beyond that, shown without hazard numbers.</li>
       </ul>
       <h3>Data sources</h3>
       <p id="info-built" class="muted"></p>
       <ul id="info-sources" class="sources"></ul>
       <p class="small">Flood zones: Harris County Flood Control District, MAAPNext (preliminary maps; terms pending). Utility poles: Mapillary street-level imagery detections (CC BY-SA 4.0). Tree canopy: Meta and WRI canopy height (CC BY 4.0).</p>
-      <p class="muted small">Map software: MapLibre GL JS and PMTiles (BSD-3-Clause). Basemap tiles: OpenFreeMap, &copy; OpenMapTiles, data &copy; OpenStreetMap contributors; style recolored for this site. Fonts: Fraunces and Work Sans (SIL Open Font License).</p>
+      <p class="muted small">Map software: MapLibre GL JS and PMTiles (BSD-3-Clause). Basemap tiles and 3D buildings: OpenFreeMap, &copy; OpenMapTiles, data &copy; OpenStreetMap contributors; style recolored for this site. Fonts: Fraunces and Work Sans (SIL Open Font License).</p>
+      <p class="credit small">Created by <a href="https://www.thomasrquintero.com" target="_blank" rel="noopener">Thomas Quintero</a></p>
     </div>
   </dialog>
 

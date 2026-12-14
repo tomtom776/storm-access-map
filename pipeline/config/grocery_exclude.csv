@@ -1,0 +1,3 @@
+pattern,reason
+warehouse|distribution|supply chain|\boffice\b|business center|tech services,"office, warehouse or depot of the chain (D191)"
+\bfuel\b|curbside|\bbakery\b|\bdeli\b,"fuel station, curbside pickup point or store department (D191)"

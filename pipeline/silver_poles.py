@@ -35,7 +35,7 @@ def run(mapillary: Path | None = None) -> None:
             2 AS prio, ST_GeomFromWKB(ST_AsWKB(geometry)) AS geometry FROM read_parquet('{ov}')""")
     mp_meta = SILVER / "mapillary_meta.json"
     mp_meta.unlink(missing_ok=True)
-    mp = mapillary or next((p for p in (BRONZE / "mapillary_poles.parquet", CITYWIDE_MAPILLARY) if p.exists()), None)
+    mp = mapillary or (CITYWIDE_MAPILLARY if CITYWIDE_MAPILLARY.exists() else None)
     if mp and Path(mp).exists():
         # Clip to the scoring bbox so pole percentiles compare like with like across the whole extent.
         w, s_, e, n = BBOX
@@ -58,9 +58,9 @@ def run(mapillary: Path | None = None) -> None:
       QUALIFY osm_key IS NULL OR row_number() OVER (PARTITION BY osm_key ORDER BY prio) = 1;
     CREATE TABLE r1b AS SELECT *, row_number() OVER (ORDER BY prio, source_id) AS rid FROM r1;
     -- 2) spatial dedupe across sources: drop a pole if a higher-ranked one lies within DEDUP_FT
-    CREATE TABLE poles AS
-    SELECT a.* FROM r1b a
-    WHERE NOT EXISTS (SELECT 1 FROM r1b b WHERE b.rid < a.rid AND ST_DWithin(a.g, b.g, {DEDUP_FT}));
+    -- (written as a join so DuckDB uses its spatial join; same rule as NOT EXISTS)
+    CREATE TABLE dup AS SELECT DISTINCT a.rid FROM r1b a JOIN r1b b ON ST_DWithin(a.g, b.g, {DEDUP_FT}) WHERE b.rid < a.rid;
+    CREATE TABLE poles AS SELECT * FROM r1b WHERE rid NOT IN (SELECT rid FROM dup);
     """)
     blocks = SILVER / "blocks.parquet"
     con.execute(f"""
@@ -69,10 +69,10 @@ def run(mapillary: Path | None = None) -> None:
       SELECT c.id AS node, ST_Transform(c.geometry, 'EPSG:4326', '{CRS_FT}', always_xy := true) AS g
       FROM read_parquet('{BRONZE / "overture_connectors.parquet"}') c
       JOIN (SELECT node FROM ends GROUP BY node HAVING count(DISTINCT block_id) >= 3) i ON i.node = c.id;
+    CREATE TABLE corner AS SELECT DISTINCT p.rid FROM poles p JOIN inter i ON ST_DWithin(p.g, i.g, {CORNER_DIST_FT});
     CREATE TABLE out AS
     SELECT source || ':' || source_id AS pole_id, source, source_id,
-           EXISTS (SELECT 1 FROM inter i WHERE ST_DWithin(p.g, i.g, {CORNER_DIST_FT})) AS corner,
-           geometry
+           rid IN (SELECT rid FROM corner) AS corner, geometry
     FROM poles p;
     """)
     out = SILVER / "poles.parquet"

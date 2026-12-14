@@ -201,7 +201,7 @@ body.phase-story.export-ready #skip-btn { display: none; }
 .sources li { padding: 8px 0; border-top: 1px solid var(--line); }
 .sources .src-name { font-weight: 600; }
 .sources .src-meta { color: var(--pencil-ink); font-size: 13px; }
-.sources a { color: var(--coffee); text-decoration-color: var(--ochre); }
+.sources a, .credit a { color: var(--coffee); text-decoration-color: var(--ochre); }
 
 /* Popups */
 .maplibregl-popup-content { font: 13px/1.45 var(--sans); color: var(--coffee); background: var(--paper-2); padding: 12px 14px; border-radius: 8px; box-shadow: var(--shadow); min-width: 280px; }
@@ -292,3 +292,6 @@ body.phase-story.export-ready #skip-btn { display: none; }
   .sw-line, .sw-line.edged, .sw-route, .sw-route::after, .sw-fill, .sw-dot::before, .sw-mini { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .print-foot { font-size: 7.5pt; color: var(--coffee-2); margin: 1.5mm 0 0; }
 }
+
+/* A home is loading (route walk, places): contract v2 shards come on demand (D151). */
+body.busy, body.busy * { cursor: progress !important; }

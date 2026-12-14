@@ -20,7 +20,7 @@ import pandas as pd
 import requests
 from shapely.geometry import Point, shape
 
-from .common import BBOX, BRONZE, FLOOD_CLASSES, ensure_dirs, log, need, setup_logging
+from .common import BBOX, BRONZE, EXTENT, FLOOD_CLASSES, ensure_dirs, log, need, scoring_extent_shape, setup_logging
 
 UA = {"User-Agent": "storm-access-map-pipeline/0.1 (GIS capstone)"}
 COH = "https://services.arcgis.com/NummVBqZSIJKUeVR/arcgis/rest/services"
@@ -293,12 +293,222 @@ def pull_flood(refresh: bool) -> None:
     log.info("flood polygons: %d %s", len(g), g.groupby("zone").size().to_dict() if len(g) else {})
 
 
+# ---------------------------------------------------------------- city-scale versions (chunked)
+FLOOD_CHUNK_TILES = 16   # 16 x 16 MAAPNext tiles (4,096 m in EPSG:3857) per polygonize chunk
+CANOPY_TILE_URL = CANOPY_BASE + "/chm/{k}.tif"
+
+
+def _maap_decode(content: bytes):
+    import lerc
+    res_ = lerc.decode(content)
+    data, mask = res_[1], res_[2]
+    data = np.asarray(data).astype(np.uint8)
+    if mask is not None:
+        data = np.where(np.asarray(mask).astype(bool), data, 0)
+    return data
+
+
+def _flood_chunk(args):
+    """Polygonize + smooth one chunk (with a one-tile margin), clip to the chunk core. Worker."""
+    import rasterio.features
+    import shapely
+    from affine import Affine
+    from shapely.geometry import MultiPolygon, Polygon, box
+    R, C, ox, oy, tile_dir, level = args
+    n, tsz = FLOOD_CHUNK_TILES, 256
+    arr = np.zeros(((n + 2) * tsz, (n + 2) * tsz), np.uint8)
+    any_core = False
+    for i in range(n + 2):
+        for j in range(n + 2):
+            r, c = R * n - 1 + i, C * n - 1 + j
+            f = tile_dir / f"{r}_{c}.lerc"
+            if f.exists() and f.stat().st_size:
+                d = _maap_decode(f.read_bytes())
+                arr[i * tsz:(i + 1) * tsz, j * tsz:(j + 1) * tsz] = d[:tsz, :tsz]
+                if 1 <= i <= n and 1 <= j <= n and d.any():
+                    any_core = True
+    if not any_core:
+        return []
+    x0 = ox + (C * n - 1) * tsz
+    y0 = oy - (R * n - 1) * tsz
+    tr = Affine(1.0, 0, x0, 0, -1.0, y0)
+    core = box(ox + C * n * tsz, oy - (R + 1) * n * tsz, ox + (C + 1) * n * tsz, oy - R * n * tsz)
+    d = FLOOD_SMOOTH_M
+    rows = []
+    for geom, v in rasterio.features.shapes(arr, mask=arr > 0, transform=tr, connectivity=4):
+        v = int(v)
+        if v not in FLOOD_CLASSES:
+            continue
+        p = shape(geom)
+        if p.area < FLOOD_MIN_AREA_M2 or not p.intersects(core):
+            continue
+        sm = p.buffer(d, join_style="round", quad_segs=4).buffer(-2 * d, join_style="round", quad_segs=4) \
+              .buffer(d, join_style="round", quad_segs=4)
+        sm = sm.simplify(FLOOD_SIMPLIFY_M, preserve_topology=True)
+        if sm.is_empty:
+            continue
+        for part in (list(sm.geoms) if isinstance(sm, MultiPolygon) else [sm]):
+            if not isinstance(part, Polygon) or part.area < FLOOD_MIN_AREA_M2:
+                continue
+            cl = part.intersection(core) if not core.contains(part) else part
+            for q in shapely.get_parts(cl):
+                if isinstance(q, Polygon) and q.area >= 0.5:
+                    rows.append((v, q.area, shapely.to_wkb(q)))
+    return [(R * 10000 + C, *r) for r in rows]
+
+
+def pull_flood_city(refresh: bool) -> None:
+    """MAAPNext over the scoring extent: tiles cached one file each (resumable), then polygonized
+    and smoothed in 4 km chunks with a one-tile margin, each clipped to its chunk core (so chunks
+    never overlap and the one smoothing pass sees real neighbours across chunk edges)."""
+    import multiprocessing as mp
+    import shapely
+    from pyproj import Transformer
+    from shapely.geometry import box
+
+    out = BRONZE / "flood_maapnext.parquet"
+    if not need(out, refresh):
+        return
+    info = _get(MAAP_URL, params={"f": "json"}).json()
+    ti = info["tileInfo"]
+    lod = max(ti["lods"], key=lambda l: l["level"])
+    level, res = lod["level"], lod["resolution"]
+    assert abs(res - 1.0) < 1e-9 and ti["rows"] == 256, "chunk code assumes 1 m, 256 px tiles"
+    ox, oy = ti["origin"]["x"], ti["origin"]["y"]
+    to3857 = Transformer.from_crs(4326, 3857, always_xy=True)
+    ext = shapely.transform(scoring_extent_shape(), lambda c: np.column_stack(to3857.transform(c[:, 0], c[:, 1])))
+    shapely.prepare(ext)
+    x0, y0, x1, y1 = ext.bounds
+    c0, c1 = int((x0 - ox) // 256), int((x1 - ox) // 256)
+    r0, r1 = int((oy - y1) // 256), int((oy - y0) // 256)
+    jobs = [(r, c) for r in range(r0, r1 + 1) for c in range(c0, c1 + 1)
+            if ext.intersects(box(ox + c * 256, oy - (r + 1) * 256, ox + (c + 1) * 256, oy - r * 256))]
+    tile_dir = BRONZE / "maap_tiles"
+    tile_dir.mkdir(exist_ok=True)
+    todo = [rc for rc in jobs if not (tile_dir / f"{rc[0]}_{rc[1]}.lerc").exists()]
+    log.info("MAAPNext: level %d, %d tiles over the scoring extent, %d to download", level, len(jobs), len(todo))
+    sess = requests.Session()
+    sess.headers.update(UA)
+
+    def fetch(rc):
+        r, c = rc
+        for i in range(6):
+            try:
+                resp = sess.get(f"{MAAP_URL}/tile/{level}/{r}/{c}", timeout=60)
+                content = b"" if resp.status_code == 404 else (resp.raise_for_status() or resp.content)
+                tmp = tile_dir / f"{r}_{c}.part"
+                tmp.write_bytes(content)
+                tmp.rename(tile_dir / f"{r}_{c}.lerc")
+                return
+            except Exception:  # noqa: BLE001
+                time.sleep(1 + 2 * i)
+        raise RuntimeError(f"tile {rc} failed")
+    with cf.ThreadPoolExecutor(16) as ex:
+        for k, _ in enumerate(ex.map(fetch, todo)):
+            if k % 5000 == 4999:
+                log.info("  downloaded %d / %d", k + 1, len(todo))
+    n = FLOOD_CHUNK_TILES
+    chunks = sorted({(r // n, c // n) for r, c in jobs})
+    log.info("MAAPNext: polygonizing %d chunks of %d x %d tiles", len(chunks), n, n)
+    rows = []
+    with mp.get_context("fork").Pool(4) as pool:
+        for k, part in enumerate(pool.imap(_flood_chunk, [(R, C, ox, oy, tile_dir, level) for R, C in chunks])):
+            rows += part
+            if k % 50 == 49:
+                log.info("  chunks %d / %d, polygons %d", k + 1, len(chunks), len(rows))
+    _t = Transformer.from_crs(3857, 4326, always_xy=True)
+    geoms = shapely.transform(shapely.from_wkb([r[3] for r in rows]),
+                              lambda c: np.column_stack(_t.transform(c[:, 0], c[:, 1])))
+    g = gpd.GeoDataFrame({"zone": [FLOOD_CLASSES[r[1]][0] for r in rows],
+                          "weight": [FLOOD_CLASSES[r[1]][1] for r in rows],
+                          "raster_value": [r[1] for r in rows], "area_m2": [r[2] for r in rows],
+                          "chunk": [r[0] for r in rows]}, geometry=geoms, crs="EPSG:4326")
+    g.to_parquet(out)
+    (BRONZE / "flood_maapnext.json").write_text(json.dumps(
+        {"service": MAAP_URL, "level": level, "resolution_m": res, "tiles": len(jobs),
+         "chunk_tiles": n, "smooth_m": FLOOD_SMOOTH_M, "simplify_m": FLOOD_SIMPLIFY_M,
+         "min_area_m2": FLOOD_MIN_AREA_M2, "pulled_at": pd.Timestamp.now("UTC").isoformat()}))
+    log.info("flood polygons: %d %s", len(g), g.groupby("zone").size().to_dict() if len(g) else {})
+
+
+def pull_canopy_city(refresh: bool) -> None:
+    """Meta/WRI CHM v2: download whole z10 COG tiles that touch the scoring extent into
+    data/bronze/city/chm/ and write a VRT mosaic (the tiles share one pixel grid)."""
+    import rasterio
+    import shapely
+    from shapely.geometry import box
+
+    out = BRONZE / "canopy_meta_v2.vrt"
+    if not need(out, refresh):
+        return
+    ext = scoring_extent_shape()
+    w, s, e, n = ext.bounds
+    keys = set()
+    for x in np.linspace(w, e, 200):
+        for y in np.linspace(s, n, 200):
+            if ext.intersects(shapely.Point(x, y).buffer(0.005)):
+                keys.add(_quadkey(x, y))
+    keys = sorted(keys)
+    d = BRONZE / "chm"
+    d.mkdir(exist_ok=True)
+    for k in keys:
+        f = d / f"{k}.tif"
+        if not f.exists() or refresh:
+            log.info("canopy tile %s", k)
+            with requests.get(CANOPY_TILE_URL.format(k=k), stream=True, timeout=600) as r:
+                r.raise_for_status()
+                with open(f.with_suffix(".part"), "wb") as fh:
+                    for chunk in r.iter_content(1 << 20):
+                        fh.write(chunk)
+            f.with_suffix(".part").rename(f)
+        mf = d / f"{k}.geojson"
+        if not mf.exists():
+            mf.write_bytes(_get(f"{CANOPY_BASE}/metadata/{k}.geojson", timeout=120).content)
+    srcs = [rasterio.open(d / f"{k}.tif") for k in keys]
+    res = srcs[0].res[0]
+    xs0 = min(s_.bounds.left for s_ in srcs); ys1 = max(s_.bounds.top for s_ in srcs)
+    xs1 = max(s_.bounds.right for s_ in srcs); ys0 = min(s_.bounds.bottom for s_ in srcs)
+    W, H = round((xs1 - xs0) / res), round((ys1 - ys0) / res)
+    parts = []
+    for k, s_ in zip(keys, srcs):
+        assert abs(s_.res[0] - res) < 1e-9 and s_.dtypes[0] == "uint8"
+        xo, yo = round((s_.bounds.left - xs0) / res), round((ys1 - s_.bounds.top) / res)
+        parts.append(f"""    <SimpleSource><SourceFilename relativeToVRT="1">chm/{k}.tif</SourceFilename><SourceBand>1</SourceBand>
+      <SrcRect xOff="0" yOff="0" xSize="{s_.width}" ySize="{s_.height}"/><DstRect xOff="{xo}" yOff="{yo}" xSize="{s_.width}" ySize="{s_.height}"/></SimpleSource>""")
+    wkt = srcs[0].crs.to_wkt().replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
+    out.write_text(f"""<VRTDataset rasterXSize="{W}" rasterYSize="{H}">
+  <SRS>{wkt}</SRS>
+  <GeoTransform>{xs0!r}, {res!r}, 0.0, {ys1!r}, 0.0, {-res!r}</GeoTransform>
+  <VRTRasterBand dataType="Byte" band="1">
+    <NoDataValue>0</NoDataValue>
+{chr(10).join(parts)}
+  </VRTRasterBand>
+</VRTDataset>
+""")
+    dates = set()
+    for k in keys:
+        md = json.loads((d / f"{k}.geojson").read_text())
+        for f in md["features"]:
+            if shape(f["geometry"]).intersects(ext):
+                dates.add(f["properties"].get("acq_date"))
+    (BRONZE / "canopy_meta_v2.json").write_text(json.dumps(
+        {"tiles": keys, "acq_dates": sorted(x for x in dates if x), "source": CANOPY_BASE}))
+    log.info("canopy: %d tiles, mosaic %d x %d px, acq dates %s", len(keys), W, H, sorted(x for x in dates if x))
+
+
 def run(refresh: bool = False) -> None:
     ensure_dirs()
     pull_coh(refresh)
-    pull_osm_poles(refresh)
-    pull_canopy(refresh)
-    pull_flood(refresh)
+    if EXTENT == "city":
+        # Overpass is unreachable from the build container (D18) and Overture's infrastructure poles
+        # already carry the OSM poles; the city build does not try it (D148).
+        log.info("OSM poles via Overpass: skipped for the city extent (Overture infrastructure poles are OSM-derived)")
+        pull_canopy_city(refresh)
+        pull_flood_city(refresh)
+    else:
+        pull_osm_poles(refresh)
+        pull_canopy(refresh)
+        pull_flood(refresh)
 
 
 if __name__ == "__main__":

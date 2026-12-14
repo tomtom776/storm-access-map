@@ -936,3 +936,310 @@ Independent re-check of the Round 12 fixes and of A1–A3 (docs/citywide-plan.md
 
 ### Verdict: **PASS**
 All four Round 12 findings are fixed and verified with fresh measurements. A1 (tilt, bearing, reduced motion), A2 (continuous fades, stable steps) and A3 (one page, correct metrics, nothing clipped) all pass on phone and desktop. The one new finding (R13-1) is minor.
+
+## Round 15 (citywide pipeline re-check) — reviewer — 2026-12-13
+
+Reviewer: independent agent. Scope: the Round 14 findings, D170-D177, the city gold in `web/data` (built 22:54, from silver of 17:34) and a fresh pilot build. Pipeline code and outputs were not edited. Scratch work is in `/tmp/claude-0/s/261542117081/scratchpad/review15/`.
+
+### What was run
+- **Contract reader** (`reader.py`): the Round 14 reader, updated to the current contract text:
+  - `rlen` must be an int within 0.5 ft of the walked sum.
+  - Block cell = the point halfway along the line, measured in plain degrees (60,000-block sample).
+  - New checks: `fl` without `fz`, and empty `fl`.
+  - Run on the city build and on the pilot build.
+- **Other city checks:**
+  - Strict JSON parse of all 862 JSON/GeoJSON files, rejecting NaN and Infinity.
+  - Hazard sums on all 374,813 scored blocks.
+  - Search check (`search_chk.py`).
+  - Sizes, and md5 of every file.
+- **Missed-feeder scan** (`miss.py`): every one-way, non-entry, non-link, non-service street block over 100 ft that runs parallel to a freeway mainline block. It must point the same way as the mainline when that is one-way, within 30°. Run at two settings: within 150 ft for at least 80 % of its length, and within 230 ft for at least 60 %. Every routed home is then walked to count those that drive such a block before their exit.
+- **Route-change simulation** (`sim.py`): reverse Dijkstra on the gold graph with chosen candidates turned into entries.
+- **Huffman / box edge:**
+  - Major-road Dijkstra (`ov5b.py`) on 80 homes in 77336 and 77532, with the new box.
+  - Straight-line check (`edge.py`) of every routed home against Overture motorway/trunk links outside the box (the Round 14 ring query, out to about −95.96 / −94.93 / 29.38 / 30.26).
+- **Freeway rules:**
+  - D175: the old whole-run trunk rule recomputed against the new split-run rule (`trunk.py`).
+  - Every feeder whose name has no frontage word, listed by name.
+  - Maps (`map.py`): `westpark_ac.png`, `ac_zoom1.png`, `ac_zoom2.png`, `westpark_dr.png`, `hardy.png`, `nasa.png`, `bw8.png`, `jfk.png`.
+- **No-route homes** (`noroute.py`): distance from each of the 1,191 homes to any street, and to a routable street.
+- **Pilot:**
+  - `bash pipeline/run.sh --extent pilot --skip-bronze`: exit 0, writes `data/gold/pilot`.
+  - Contract reader on the pilot build.
+  - `pilot_cmp.py`: both the pilot build and the city build compared against `origin/gh-pages:data/routes.json` and `:data/addresses.json`.
+- `uv run python -m pipeline.report`: exit 0. `web/data` md5 is unchanged after all runs.
+
+### Round 14 findings
+- **R14-1 — fixed.**
+  - **Beltway 8 and SH-249 feeders (the Round 14 criterion: 150 ft, 80 %):**
+    - Beltway 8: 0 candidate blocks remain (Round 14: 1,325).
+    - SH-249: 2 unnamed blocks remain (1.2 mi), and no home drives them.
+  - **Looser setting (230 ft, 60 %):** Beltway 8 has 6 blocks (6 homes) and SH-249 has 5 blocks (2 homes).
+  - **Other corridors:**
+    - No candidates at all on I-10's own frontage roads, US-290, SH-288 or Hardy.
+    - The remaining candidates are the judgment cases J1 and J2 below.
+    - The rest are streets that are not frontage roads:
+      - downtown one-way grid streets: Hamilton, Chartres, Pierce, Milam, Saint Emanuel;
+      - parallel arterials outside the city: SH-146, Highway 225, Riley Fuzzel, FM 1485, Hempstead Highway (0 homes).
+    - Across all corridors, 11,739 homes (150 ft) or 13,206 homes (230 ft) drive along a candidate before their exit. In Round 14 it was 59,486 homes for Beltway 8 alone.
+  - **Labels:** "Sam Houston Tollway on-ramp" is gone. Beltway 8 is the label for 96,936 routes.
+  - **South Post Oak:** "South Post Oak Road (I-610 feeder)" (5,195 homes) plus "South Post Oak Road Frontage Road (I-610 feeder)" (1,122 homes) = 6,317 homes, all now labelled I-610.
+- **R14-2 — fixed.**
+  - All 3,031 homes in 77336 now exit at "SH-99 on-ramp" (2 exit at the US-90 feeder). Their routes average 8.9 mi, with a maximum of 10.3 mi.
+  - Major-road Dijkstra, 60 homes in 77336: pipeline 9.0 mi, best in-box ramp 8.4 mi, best ramp outside the new box 12.6 mi. For the 20 homes in 77532, it is 8.1 / 7.6 / 14.1 mi.
+  - Straight-line check: no home has an outside link closer than its route length divided by 1.3. 1,432 homes (77336 and 77532) have one closer than their route length itself: 9.08 mi against 9.4 mi. The network distance to those links is much longer (see above).
+  - D172's "+20 km gives identical routes" comparison cannot be re-checked: `data/silver/city_wide20` no longer exists. Only the comparison script (`scratchpad/cmpwide.py`) is left. My two checks above support the claim.
+- **m1 — fixed** (see South Post Oak above). No exit name starts with "freeway" any more (0 homes); no mainline block is labelled "freeway".
+- **m2 — fixed.**
+  - 1,191 homes have no route, and all have `blk` null.
+  - 1,127 of them have no street of any kind within 600 ft.
+  - 64 have only pieces that cannot reach an entry (service 28, unknown 20, residential 15).
+  - Only 1 has a routable street within 600 ft: 11300 S Post Oak Rd, 295 ft from an at-grade trunk block, which snapping excludes by design (D27).
+  - Sample: Vattern Ln 77075 at 648-759 ft, Gloria Dr 77013 at 716-893 ft, Woodland Crest 77336 at 866-968 ft.
+- **m3 — fixed:** 0 of 620,033 homes are in the wrong cell, and 0 of 60,000 sampled blocks.
+- **m4 — fixed:** every `rlen` is within 0.5 ft of the walked sum. The maximum is exactly 0.5, from round-half-even on .5 ties.
+- **m5 — fixed:** 0 `fl` with t0 ≥ t1, 0 overlaps, 0 `fl` without `fz`, 0 `fz`/`fl` mismatches.
+- **m6 — fixed:** `ho` matches the contract wording for all 383,196 blocks.
+- **m7 — fixed for gas:** 0 duplicates of the same brand at the same normalized address among 2,878 stations.
+
+### Passing
+- **City walk:**
+  - 616,872 walked routes plus 1,970 zero-length routes = 618,842 homes with a route; 1,191 without.
+  - 0 dead ends, cycles, non-adjacent hops or one-way violations.
+  - Every walk ends on `x = 1` with exit == `xb`.
+  - `ca`/`cb` chains hold on every block end; `na`/`nb` always exist (D173).
+- **Homes:** `rlen` is an int for all 618,842 routed homes and null for the 1,191 others.
+- **JSON:** no NaN or Infinity in any of the 862 JSON/GeoJSON files.
+- **Hazards:**
+  - `tot` = 0.45 tp + 0.45 fp + 0.1 pp on all 374,813 scored blocks.
+  - Σ`fz` ≤ `len` everywhere.
+  - Unscored blocks carry no hazard values.
+- **Search:** 2,154/2,154 stratified homes found; the index is 0.74 MB.
+- **Sizes:**
+  - 275.3 MB in 868 files.
+  - Largest files: `canopy.pmtiles` 48.0 MB and `roads.pmtiles` 39.8 MB; nothing reaches 100 MB.
+  - Largest shards: blocks 0.66 MB, homes 0.55 MB.
+  - 538 block shards and 318 homes shards.
+- **Byte-stable:** the producer's two gold builds (`md5_a.txt` and `md5_b.txt`, 867 files without `meta.json`) are identical, and they match the current files.
+- **Pilot:**
+  - The fresh pilot build passes my reader: 850 walked + 1 zero-length, 0 problems, `ho` exact.
+  - Against v1 on gh-pages, **851/851 routes are identical** (first block, driven sequence, exit, length within 1 ft) for both the pilot build and the city build.
+  - Counts against v1: flood within 2 ft 851/851; poles 849/851 (515 Moody 39 vs 38, 304 Sue 21 vs 20).
+  - Trees: 846/851 same in the pilot build, 451/851 in the city build (all within 3).
+- **D175 does not over-reach:**
+  - Of 868 trunk blocks, the old whole-run rule gives 18 mainline blocks and the new rule 19.
+  - The one added block is a 0.2 mi John F. Kennedy Blvd piece where the Hardy airport connector joins it (`jfk.png`; it is grade-separated).
+  - The 18 others are SH-99 East Grand Parkway.
+  - No US-90A, SH-6, FM road or Westheimer block is mainline.
+- **D170 false positives:**
+  - I listed all 3,504 feeder blocks whose names have no frontage word (40 name/highway pairs). All are feeders named after their freeway: Sam Houston Parkway, Tomball Parkway, Grand Parkway, Decker Drive / Spur 330, Fort Bend Parkway, Crosby Freeway, La Porte Freeway and so on.
+  - East and West Hardy Road (`hardy.png`) are one-way roads beside the Hardy Toll Road, with slip ramps every crossing. They are real frontage roads.
+  - Westpark Drive (`westpark_dr.png`): the 52 entry blocks are the carriageway right beside the tollway, with 4 ramps attached. This is real.
+  - No local one-way street was picked up.
+
+### Judgment cases for the orchestrator (not counted in the verdict)
+- **J1 — Alief Clodine Road is functionally a Westpark Tollway frontage road.**
+  - **Geometry:** a divided road 60-150 ft south of the tollway along about 7 mi (x −95.69 to −95.58). Its two one-way carriageways run with the matching tollway carriageways. 5 tollway entry ramps start directly on its carriageways (`ac_zoom1.png`, `ac_zoom2.png`). This is the same layout that makes Westpark Drive and East/West Hardy Road feeders.
+  - **Why it is not an entry:** only because its name has none of the corridor's stems. Under the letter of D141/D170 it is not a feeder.
+  - **If made entries (the 95 blocks within 230 ft for 60 %):**
+    - 18,589 routes change, all shorter: median 2,530 ft, mean 2,473 ft, p90 4,199 ft, max 7,521 ft.
+    - 7,152 homes currently drive along these blocks before their exit.
+    - The rest would reroute to it.
+  - **Today's routes:** they are valid; they drive real streets to a real ramp. Only the point where "freeway access" starts differs.
+  - **Recommendation:** treat it as a feeder for consistency with Westpark Drive. For example, accept a one-way parallel street that a ramp of that corridor touches, as a name-free rule. Otherwise, record the exception in DECISIONS.
+- **J2 — East NASA Parkway at the NASA Bypass merge.**
+  - **Geometry:** 25 blocks (1.2 mi) where the bypass joins NASA Parkway (`nasa.png`), with 5 ramps attached.
+  - **If made entries:** 5,292 routes get shorter, median 641 ft, p90 2,769 ft.
+  - **Size:** it is a short merge zone rather than a frontage corridor. This is a low priority.
+
+### Findings
+- **n1 — minor: some corridors still carry several labels, against D171's "one label per freeway corridor".**
+  - **Fort Bend toll road:** four labels. Exits read "Fort Bend Toll Road" for 8,638 homes and "Fort Bend Parkway Toll Road" for 3,490 homes. 2 homes see "Fort Bend Parkway Toll Road/Fort Bend Toll Road / Fort Bend Toll Road on-ramp".
+  - **Westpark Tollway:** "Westpark Tollway" (24,119 homes) and "Fort Bend Westpark Tollway" (6 homes). 14 homes see "Fort Bend Westpark Tollway/Westpark Tollway / Westpark Tollway on-ramp".
+  - One "Katy Tollway" mainline block is still unrelabelled.
+  - I-10 vs I-10/US-90 is real concurrency (US-90 leaves I-10 at the Crosby Freeway and near Katy), so that one is fine.
+- **n2 — minor: the NASA Bypass is labelled I-45.** 964 homes see "I-45 on-ramp" for a ramp onto the NASA Bypass, about 2 mi east of I-45. JFK Boulevard is labelled "Hardy Toll Road", but only 2 feeder blocks are affected.
+- **n3 — minor: long exit names on the downtown interchange ramp component.** 4,312 homes see "I-45 / I-69/US-59 / SH-288 / Spur 5 on-ramp", and 2,507 see "I-10/US-90 / I-69/US-59 on-ramp". These are correct but unwieldy; the label of the mainline the chain actually merges into would read better.
+- **n4 — minor: duplicate supermarkets.** D176 deduplicates gas stations only. There are 3 same-brand, same-address grocery pairs, for example H-E-B 24224 Northwest Fwy / FREEWAY (about 350 m apart) and Target 12565 Arc Ln / Lane. The browser could show one store twice in "2 nearest".
+- **n5 — nit: total rounding at the level cuts.** 386 scored blocks show `tot` 40.0 with `lvl` low, or 70.0 with moderate; the unrounded total is just under the cut. A reader that takes the level from `tot` disagrees on 0.1 % of blocks. The contract could say "use `lvl`".
+- **n6 — nit: README size.** `pipeline/README.md` gives the gold as 276.6 MB in 868 files. `report.py` and `du` give 275.3 MB.
+
+### Verdict: **PASS**
+Both Round 14 majors are fixed and measured:
+- Beltway 8 / SH-249 missed feeders: 1,325 → 0-6 blocks; homes driving one go from 59,486 to at most 8.
+- Huffman: 3,029 of 3,031 homes now exit at SH-99, and no ramp outside the +10 km box is closer by the network.
+
+Minors m1-m7 are fixed. The contract walk of every home is clean, there is no NaN, files are under 100 MB, the output is byte-stable, and the pilot's 851 routes are identical to v1. D170 and D175 show no false positives in the lists and maps checked. The remaining items are minor label and dedup issues (n1-n6) and two judgment cases for the orchestrator. The bigger one is J1 (Alief Clodine Road): 18,589 routes would get shorter, by a median of 0.48 mi, if it were treated as the Westpark Tollway feeder it physically is.
+
+## Round 16 (citywide pipeline follow-ups) - orchestrator spot check
+
+Follow-ups to the Round 15 PASS (judgment calls J1/J2 and minors n1-n6), decisions D178-D182.
+- **Checked:** `pipeline/config/feeder_exceptions.csv` holds exactly the two orchestrator-approved rows (Alief Clodine Road -> Westpark Tollway, East NASA Parkway -> SH-NASA 1), applied only with the D170 geometry test. `uv run python -m pipeline.report`: 620,033 homes, 618,842 valid routes, 1,191 no-route (all "no drivable block within 600 ft"), 0 walked-vs-stored length mismatches, median 5,589 ft, max 54,216 ft. Pilot: 851/851 routes identical to v1. Places: 3,340 (2,878 gas + 462 supermarkets), 0 same-kind/brand/normalized-address duplicates.
+- **Producer-reported, not re-measured here:** 21,765 routes changed vs the Round 15 build (19,701 shorter, 2,047 longer but faster by travel time, 17 exit only); byte-stable rebuild; ramp labels at most two corridors.
+- **Still differs from spec / open:** the D172 +20 km equivalence evidence was deleted to save disk (script kept; Round 15 re-derived support independently). Some SH-288 ramps read "SH-288 / SH-288 Toll" (two real carriageways).
+- **Verdict:** accepted; the web app's citywide review will exercise this data end to end.
+
+## Round 17 (citywide web app) - reviewer - 2026-12-14
+Independent review of the citywide web app (`git diff HEAD -- web`, docs/citywide-plan.md A and C, contract "v2 citywide", D125-D129, D151-D168) against the final city build in web/data (meta built_at 2026-12-13T23:20:03Z). web/ code and data were not edited. Evidence, scripts and screenshots are in scratchpad/review17/ (reader.py = my own v2 reader written from the contract text; js/*.js = Playwright runs).
+
+### What was run
+- **Correctness (17 homes):** Lindale Park (311 Fairbanks), Kingwood (3307 Cape Forest), Alief (6106 Gladewell), Clear Lake (1802 Emerald Lake Ct), Clear Lake City (2150 Bay Area Blvd), Acres Homes (750 Pickering), Sharpstown (5619 Hillcroft, 9306 Rowan Ln), Third Ward (3411 Nalle, 2611 Delano), Downtown (2807 Gulf Fwy), Kashmere (4606 Woolworth), Sunnyside (2619 Bronfair), Westchase (3118 Rosemary Park), the longest route (123 Deer Lake Road, 10.3 mi, 117 blocks), a no-route home (2343 Aurora Orchard Lane) and a home on an entry (3184 Holly Hall). Each walked independently in Python and compared with `window.__state`, the `leg` GeoJSON source, every story card, the finale list, the PDF metrics and directions. Plus 2 many-turn routes (803 Shallow Hollow Dr, 5922 James Place) and the exposure-block counts on the total card.
+- **Search:** 140 random homes from the shards, 4 forms each (full label, street then number, St/Ave/Dr/Rd abbreviations, partial number + street prefix in lower case), 140 opens through the list; cold latency on desktop and iPhone 13; 9 street-only queries; 8 deep links.
+- **Browse:** landing and browse on desktop and iPhone 13, click/tap to zoom, click/tap a home at z15.5.
+- **Story UX:** 8 homes (Kingwood, Longest, Clear Lake, Acres Homes, Third Ward, Lindale Park, no-route, on-entry) x desktop 1280x800 / iPhone 13 x with/without `reducedMotion: 'reduce'` (32 runs); start camera; route step projected onto the screen after the camera settles; 150 scroll samples per run over start -> finale (card opacity, overlay fades, active step).
+- **PDF:** 24 exports (17 above on desktop via `__prepareExport`, 7 through the real export button with `print` stubbed, 5 of them from an iPhone 13), checked with pypdf and pdftoppm.
+- **Network** (iPhone 13), `build_site.sh`, `?fixtures=1`, `build_artifact_preview.py` into the scratch dir (not published), 404 injection for a blocks shard, a homes shard and places.geojson, code review of the diff.
+
+### Passing
+- **Routes match the contract exactly, 17/17:** same driven block ids in order, same exit block, `length_ft` = `rlen` (walk within 0.5 ft), drawn route = first leg + driven blocks (max vertex deviation 0.12 m, route end = entry node within 0.5 m), exit wording (feeder "Eastex Freeway Frontage Road, the I-69/US-59 feeder"; ramp "the I-45 on-ramp from North Shepherd Drive"), trees/poles/flood feet per zone identical to my counts (e.g. Kingwood 342 trees, 15 poles, 126/1,908/1,719/10,413 ft; Longest 96/7, 42 blocks "outside the scored area"), "(N blocks)" = driven + 1, high-exposure block counts on the total card 15/15. Nearest 3 gas + 2 supermarkets: same places; distances within 0.5 % of WGS84 geodesic (the app's flat formula is closer to geodesic than my first haversine check; the one order difference, Gulf 4,625 vs Citgo, is right by geodesic).
+- **No-route / on-entry:** "No route to show ... Plan your way out with local knowledge, and check conditions before you leave." and "On the SH-288 feeder ... already at freeway access"; hazard cards say "No route to count along" / "No street to drive before the freeway". Calm, honest; the only "closed" text is "this map never marks a road closed". Flood advice wording per zone as in the addendum.
+- **Search:** full label found 138/140 and top-1 138/138 of those; street-then-number 138/140; abbreviations 138/140; partial number + street prefix 124/140 inside the 8-item list (expected for ambiguous partial input). 138/138 opens landed on the right home (cell/index), including duplicate labels in two ZIPs (deep links with `&zip=` pick the right one: 5303 Doliver 77056/77057, 2305 Bastrop). Cold latency ~110 ms (90 ms debounce included), 0-2 homes shards (14-990 KB raw) per query, at most 6 by design. Street-only "westheimer", "avenue of oaks", "main st", "bellaire blvd", "n main" list streets with "add a house number"; nonsense gives "No matching street".
+- **Browse (A4):** landing and browse open on the whole city (desktop z9.6/9.3, phone z8.5/8); hint "Zoom in to click a home (or click the map to zoom in there)"; clicks zoom 9.3 -> 11.8 -> 15.5 (phone 8 -> 10.5 -> 15.5), then the hint changes to "Click a home ..."; clicking/tapping a home starts its story (415 Graceland St, pitch 55) on desktop and phone.
+- **Story:** start pitch 55 in 32/32 runs, bearing = home -> route end to < 1 deg (0 for no-route/on-entry); route summary pitch 45 desktop / 38 phone. Phone: every route point above the card with >= 40 px to spare (route y max 239-253 vs card top 285-296), 0 points under the card or off screen; desktop: 0 points under the card. Reduced motion jumps (settled in 1.4 s) and keeps the tilt; without it the fly-along runs (2.6-11.8 s). Card opacity changes by at most 0.10-0.13 per 1/24 of a step scroll, overlays by at most 0.14-0.22; active step sequence start>route>flood>poles>trees>total>finale with no flicker in 32/32 runs. 3D basemap buildings render (start screenshots; 4-28 extrusions queried at z>=14 route steps). 0 console errors, 0 HTTP >= 400 in every run.
+- **PDF:** 24/24 exactly 1 Letter page (612x792). Metrics match the walk (e.g. 803 Shallow Hollow: 1.7 mi, Floodway 60 ft, 100-year 0.9 mi, 500-year 740 ft, Community 900 ft, 82 poles, 32 trees). "+6 more turns: follow the route line" for both 11-street routes; 10.3 mi route lists all 7 lines; no-route and on-entry lines wrap in full.
+- **Network (iPhone 13, raw bytes, local server does not gzip):** landing 4 data JSON files 1,057 KB (meta 4, index 30, search 744 [237 KB gzip], all_areas 304); search 1 homes shard 112-650 KB; story: places 738 KB (161 KB gzip) + 1-11 block shards (Longest 11 shards 285 KB, Kingwood 3 / 903 KB, Lindale 1 / 448 KB). Nothing fetches all shards. Largest shards: blocks 658 KB, homes 552 KB.
+- **Site:** `build_site.sh` OK: 1,397 files, 277 MB, largest canopy.pmtiles 47 MB, no private/, fixtures or v1 files; no "tomtom". `?fixtures=1` works (test banner, 311 Fairbanks 2,262 ft / 23 poles, 0 requests to data/). Preview builder: Lindale Park cut, 19.2 MiB / 43 files, loads and walks 311 Fairbanks.
+- **Error handling:** 404 on a blocks shard -> toast "The route data could not be loaded ..." and stays on the landing; 404 on a homes shard -> "Search is not available right now ..."; 404 on places -> story still works, "none found nearby". Negative grid keys (`-1_8`, `28_-1`) parse correctly in `cellKey`/`cellOrigin`.
+
+### Findings
+- **R17-1 - major: 7,602 homes cannot be found by their own label, and their deep links fail.** 8,109 homes have a house number with a space ("2407 B", "911 A", "412 8"). `searchAddresses` takes only one number token as the house number; the suffix must then prefix-match a street word, which fails for 7,602 of them. Typing "2407 B Anita Street" or "911 A West 22Nd Street" gives "No matching street in the map data", and `?addr=2407 B Anita Street&zip=77004` (the URL the app itself writes after choosing that home) toasts "That address was not found in the map data." (2/140 in the random sample.) Typing only "2407 Anita" does list them. Fix: treat a number token followed by a 1-2 character token as one house number ("2407 b"), and match `num` on that; re-check that every label in the shards finds itself through `homeByLabel`.
+- **R17-2 - minor: abbreviations over-match.** `tokMatch` tests prefixes with the abbreviated form, so "south" matches any word starting with "s", "north" -> "n", "drive" -> "dr...", "street" -> "st...". Example: "171 south" lists "171 Sage Road". Exact homes still sort first, so the full-label results above are fine. Fix: allow the abbreviation only as a whole word.
+- **R17-3 - minor: "FM 1960" alone says "No home with that house number on this street in the map data."** The 1960 is taken as a house number. It should list the FM 1960 streets ("3200 FM 1960" works).
+- **R17-4 - minor: the city-wide free map shows no street colors.** Browse opens at z8-9.6, below roads.pmtiles' z10, but the legend lists exposure levels (phone shows only "High exposure"). Either say "Zoom in to see street exposure" or hide the legend below z10.
+- **R17-5 - minor (code):** `walkRoute` sets `r.broken` on a missing next hop (and stops at 20,000 hops) but nothing reads it. A broken chain would draw a partial route with the stored `rlen`, without saying so. The pipeline guarantees 0 such cases; a toast or a thrown error would make a future bad build visible. The `drivenBlocks` exit-pop and its "Round-3 contract" comment are v1 leftovers (harmless).
+- **R17-6 - judgment, not counted:** `grep -ri quintero site/` is not empty. The hit is "Quintero Drive", a real public street name in blocks/7_7.json's street list (no homes, not in search.json), not a person's name. It cannot be removed without dropping a real street; the orchestrator should decide whether the check means personal data only.
+- **Data notes (pipeline, not web):** "Hydraulic Instrumentation and Controls" (6235 Corporate Dr) is a gas place and appears as nearest gas for 9306 Rowan Lane on the card and the PDF. Some area names read oddly in "Your route out of Lakewood Heights Committee". Cosmetic: a canopy raster tile seam is visible in one pitched phone view (no-route home).
+- **Limits:** headless SwiftShader; real-phone frame rate and real-network latency were not measured (local server, no gzip).
+
+### Verdict: **FAIL**
+Routes, counts, exit wording, places, cards, PDF and story UX all match the contract and the plan. Measured: 17/17 routes exact, 24/24 PDFs one page, 32/32 story runs clean, 0 console/HTTP errors. Browse, network and site size are within the plan. The verdict is FAIL on R17-1 alone: 1.2 % of homes (7,602) cannot be found by typing their address, and their shareable deep link is broken. The fix is small and local to `searchAddresses`. R17-2 to R17-5 are quick follow-ups.
+
+## Round 18 (citywide web app re-check) - reviewer - 2026-12-14
+Independent re-check of the citywide web app after the Round 17 FAIL, against docs/citywide-plan.md, contract "v2 citywide", the UX addendum and D183-D191. Data: web/data built at 2026-12-14T04:02:25Z (places changed only). web/ code and data were not edited. Evidence and scripts are in scratchpad/review18/:
+- `js/harness.js` runs app.js's own search code, sliced verbatim, in Node against web/data.
+- `r/` holds the Round 17 reader and Playwright scripts, reused because the contract text has not changed since that reader was written, plus `bsearch.js`, `broken.js` and new picks.
+
+### What was run
+- **Search in Node with the app's code.** Every one of the 8,109 spaced-number homes, plus random samples of 400 spaced, 400 ordinary and 297 road-name homes (3 per street across 114 streets such as Ave I, East Ave L, FM 1960 West, I 10, Loop 494, North Loop, Sh 6 South, US 59, Hwy 3). Four forms each: full label, street then number, abbreviated (St/Ave/Dr/Rd/N/S/E/W...), and the deep-link lookup `homeByLabel(label, zip)`. Plus about 26 hand queries for R17-2 and R17-3.
+- **Search in the browser** (desktop and iPhone 13): 40 spaced, 25 ordinary and 30 road-name homes, 3 typed forms each; 15 spaced homes opened from the list; 50 deep links `?addr=&zip=` (25 spaced, 15 ordinary, 10 road-name).
+- **End to end, 23 homes.** The 17 homes of Round 17, plus:
+  - 2 spaced-number homes: 1728 A Michigan St, 8,967 ft, 71 blocks; 2407 B Anita St.
+  - 3 new random homes: 3725 Main Plaza Dr, 5602 Ransom St, 12757 Westheimer Rd.
+  - 7748 FM 1960 West.
+  - Each opened by deep link and compared with my own next-hop walk: driven blocks, exit, length, geometry, the counts on every card, exit wording, nearest places and the PDF.
+- **Story runs:** 24 runs = 6 homes × desktop 1280x800 / iPhone 13 × with and without reduced motion. The 6 homes: Longest (10.3 mi), No-route, On-entry, 2407 B Anita, Kingwood, Lindale Park.
+- **Other runs:** browse on desktop and phone, with the legend read at each zoom; broken-route injection (R17-5); 404 injection; `?fixtures=1`; `build_site.sh`; preview builder; personal-data grep.
+- **Area names:** the D184 before/after list, all 557 names (`areas_changed.tsv`, `areas_kept.tsv`).
+
+### Round 17 findings
+- **R17-1 - fixed.**
+  - **Node, every spaced-number home:** 8,109 / 8,109 found by full label, street-first and abbreviated, and 8,109 / 8,109 deep-link lookups return the right home (label and ZIP). The right home is first for all full-label queries.
+  - **Node samples:**
+    - spaced 400/400 in all 4 forms;
+    - ordinary 400/400 full, abbreviated and deep link, 399/400 street-first;
+    - road-name 297/297 full, abbreviated and deep link, 281/297 street-first (see R18-1).
+  - **Browser:**
+    - spaced 40/40 in all three typed forms;
+    - ordinary 25/25 full and abbreviated, 24/25 street-first;
+    - road-name 30/30 full and abbreviated, 29/30 street-first;
+    - 15/15 spaced homes opened from the list land on the right home, and the URL the app writes (e.g. `?addr=3216+D+Bostic+Street&zip=77093`) is a working deep link;
+    - deep links 50/50 on desktop and 50/50 on phone, with 0 console or HTTP errors.
+  - "2407 Anita" still lists 2407 A-D.
+- **R17-2 - fixed.**
+  - "171 south" no longer lists Sage Road.
+  - "12 street" lists St… streets only because "st" is a prefix of the typed word, which is the intended behaviour.
+- **R17-3 - fixed.** Street lists are offered for:
+  - "fm 1960", "fm 1960 west", "sh 6" (North and South), "us 59", "hwy 3", "i 10", "i 45", "loop 494";
+  - "ave i", which lists Ave I, Ave I Street and East Ave I.
+
+  These find the home: "3200 FM 1960", "7140 ave i", "ave i 7140", "829 north loop". "loop 610" finds no street because no street in the data is named that.
+- **R17-4 - fixed.** On the free map below z10 (desktop z9.3, phone z8) the legend reads "Zoom in to see the street colors". At z10.5 and z11.8 it lists High/Moderate/Low exposure. At z15.5 it adds "Home: click to plan its route out".
+- **R17-5 - fixed.** I used Playwright route interception to serve a modified blocks shard in three ways: next hop set to null (Lindale Park, Kingwood) and a 2-block cycle (Lindale Park). Each time:
+  - `routeInfo.none = 'broken'` and 0 route features are drawn;
+  - the route card reads "The route for this address could not be followed through the map data, so it is not shown. Plan your way out with local knowledge, and check conditions before you leave.";
+  - the hazard cards read "No route to count along";
+  - the PDF says "none to show: it could not be followed through the map data" (still 1 Letter page);
+  - there is one console warning ("no next block after block 252227" / "no freeway entry after 20,000 blocks") and 0 errors.
+
+### Passing
+- **Routes, 23/23 exact:**
+  - same driven blocks in order, same exit block, `length_ft` = `rlen`;
+  - the drawn route follows the walk within 0.12 m, and the route end equals the entry node;
+  - trees, poles and flood feet per zone are identical;
+  - "(N blocks)" = driven + 1 (Longest 10.3 mi, 117 blocks).
+- **Exit wording:** e.g. "the SH-288 on-ramp from Hamilton Street", "Tomball Parkway Frontage Road, the SH-249 feeder".
+- **No-route home:** "No route to show … no drivable street within 600 ft".
+- **On-entry home:** "On the SH-288 feeder … already at freeway access".
+- **Area names in the text** now read as places, e.g. "Your route out of Lakewood Heights" (it was "…Heights Committee").
+- **Nearest 3 gas + 2 supermarkets:**
+  - the same places as my list in 23/23 homes;
+  - distances within 0.5 % of WGS84 geodesic, as in Round 17;
+  - the one order swap, Gulf 4,625 ft vs Citgo at the on-entry home, is right by geodesic (4,635 vs 4,649).
+- **9306 Rowan Lane** now shows Shell 3,023, Chevron 3,050 and Exxon 3,594 ft.
+- **Places file:** a scan of all 2,824 gas names for business words finds only stations (Bell Petro Gas LLC, Amco Gulf LLC, Star Mart & Auto Repair, West Bury Clark Service Station). The 452 supermarkets carry 12 brands and no warehouse, office, fuel, curbside, bakery or deli listings.
+- **PDF:** 26/26 are exactly 1 Letter page (612x792): the 23 homes plus 3 broken-route exports. Metrics and directions match the walk (e.g. 2407 B Anita: 0.6 mi, Community flooding 0.3 mi, 33 poles, 13 trees, 4 turns).
+- **Story, 24/24 runs:**
+  - start pitch 55 and bearing = home -> route end to the degree (0 for no-route and on-entry);
+  - route summary pitch 45 on desktop and 38 on phone;
+  - phone route y max 235-245 against card top 285-296, so 0 route points under the card and 0 off screen;
+  - reduced motion settles in 1.4 s and keeps the tilt; the fly-along takes 2.7-11.8 s;
+  - card opacity steps at most 0.10-0.13 per 1/24 of a step, overlays at most 0.14-0.22;
+  - step order start>route>flood>poles>trees>total>finale every time;
+  - 0 console errors and 0 HTTP errors.
+- **Browse:** the landing shows the whole city (desktop z9.6, phone z8.5), and browse opens at z9.3 / z8. The hint reads "Zoom in to click a home (or click the map to zoom in there)." Clicks zoom 9.3 -> 11.8 -> 15.5 (phone 8 -> 10.5 -> 15.5), the hint becomes "Click a home to plan its route out.", and the next click or tap opens 415 Graceland Street's story.
+- **Tone:** "closed" appears only in "this map never marks a road closed". Flood advice follows the addendum wording per zone ("Find another way" for 100-year, "Check conditions first" for others). There is no reroute or drive-through wording.
+- **Favicons (D189):** favicon.svg (636 B), favicon-32.png (1,227 B) and apple-touch-icon.png (6,770 B) are served with 200. They are linked in index.html and present in site/ and in the preview.
+- **Site:**
+  - `build_site.sh` OK: 1,400 files, 277,446,215 bytes (269 MiB); largest canopy.pmtiles 47 MB; 0 files over 100 MB.
+  - Shards: blocks 533 (82 MB), homes 318 (43 MB).
+  - No private/, fixtures or v1 files; no warnings.
+- **Personal-data grep of site/:**
+  - "Thomas" occurs only as public street names in data/ (Thomas Street/Road/Avenue…, and a street named just "Thomas").
+  - The only "@" strings are encoded polylines, address text such as "733 N Loop 610 @ Durham", and CSS at-rules; there are no e-mail addresses.
+  - "Quintero Drive" is still in blocks/7_7.json; it is public data and acceptable.
+- **Preview builder:** Lindale Park cut, 19.2 MiB / 46 files (+ marker), 0 .pmtiles. It loads with the preview banner and walks 311 Fairbanks (2,262 ft). It was not published.
+- **`?fixtures=1`:** banner shown; 311 Fairbanks 2,262 ft / 23 poles; 0 requests to data/.
+- **404 handling** is unchanged from Round 17 and correct for a blocks shard, a homes shard and places.
+
+### Findings
+- **R18-1 - minor: street-first queries fail when the street name ends in a road-prefix word.** D186 reads a number right after "Loop" (3 digits or fewer) or after "Highway"/"State"/"RR" (any length) as part of the road name. So "Mystic Trail Loop 438", "North Loop 829", "Beaumont Highway 12000" and "I 10 Katy Highway 12402" find nothing.
+  - **Message:** the UI says "No matching street in the map data. Check the spelling.", which is misleading.
+  - **Scope:** 231 homes (0.04 %) are affected, by count over all shards with the D186 rule: North Loop 72, Mystic Glen Loop 51, Mystic Trail Loop 48, Beaumont Highway 35, …
+  - **Not affected:** the full address, the abbreviated address and the deep link work for all of them.
+  - **Fix:** only treat the number as a road number when the prefix word is not the last word of a known street, or also try the house-number reading when the road reading matches no street.
+- **R18-2 - minor: D184 tidy rule, 3 wrong cuts out of 397.** These leave a dangling word:
+  - "Briarhills Poa and Hoa" -> "Briarhills Poa and"
+  - "Royden Oaks Association of Property Owners" -> "Royden Oaks Association of"
+  - "Greenway Council Co-Owners" -> "Greenway Council Co"
+
+  Awkward but acceptable: "Grand Park Comm", "Indian Shores Property Owbers" (a source typo), "Walnut Bend Home", "Second Ward Residence", "Ryon Addition Action", "Museum Area Municipal", "Memorial Hollow Citizens". Kept with an organisation tail: "Raintree Place Poa", "April Village/Lakeside Place, Sec. 7, Homeowner's". The rest (about 390) read as correct place names. Fix: strip a trailing "and"/"of"/"Co" connector, or add "poa", "co-owners" and "property owners" handling.
+- **Limits:**
+  - Headless SwiftShader, local server without gzip; real-phone frame rate and network latency were not measured.
+  - The phone search run repeats the desktop sample at iPhone 13 size (same results).
+
+### Verdict: **PASS**
+- R17-1 (the major) is fixed and measured on every spaced-number home: 8,109 / 8,109 in four forms, plus 50/50 browser deep links per device.
+- R17-2 to R17-5 are fixed.
+- Regression is clean: 23/23 routes exact, 26/26 one-page PDFs, 24/24 story runs, and 0 console or HTTP errors.
+- The site is within limits and has no personal data.
+- What remains is minor: R18-1, the street-first order for 231 Loop/Highway homes, and R18-2, 3 wrong area-name cuts.
+
+## Round 19 (final web minors, credit line, repo cleanup) - orchestrator check - 2026-12-14
+
+Follow-ups to the Round 18 PASS: R18-1 (street-first on Loop/Highway streets, D192), R18-2 (area-name cuts, D193),
+the owner-approved credit line "Created by Thomas Quintero" linking to the owner's website (D194; the owner asked for it
+on 2026-12-14, reversing the earlier no-name rule for the info panel only), and the owner's repo cleanup request.
+- **Checked:** producer evidence (reviewer's own search harness re-run: 0 failures in every form over the sample and all
+  8,109 spaced-number homes; full before/after area-name list); the info panel screenshot (credit line under the sources,
+  link in the panel style, not in the PDF). Final `bash web/build_site.sh`: 1,400 files, 269 MB, largest 47 MB. Built
+  site served with byte ranges: deep link `?addr=2407 B Anita Street` opens the story at pitch 55 with 3D buildings on
+  desktop and iPhone 13, three favicons linked, 0 console/HTTP errors.
+- **Repo cleanup:** removed `pipeline/pull_mapillary_poles.py` (superseded by `pull_houston_utility_poles.py`, which made
+  the dataset in use; the bronze fallback path it fed is gone, no output change), `web/tools/make_fixtures.py` (v1 only,
+  replaced by `cut_v2.py`) and `STATUS.md` (folded into README). Moved `DECISIONS.md`/`REVIEW.md` to `docs/`, the old
+  specs and the v1 contract to `docs/history/` (with an index); `docs/contract.md` now holds only the v2 contract.
+  README rewritten (plain overview, lessons learned, future improvements, still open).
+- **Tools re-run:** `web/tools/check_colors.py` PASS; `web/tools/vendor.sh` re-vendored byte-identical libraries;
+  `web/tools/make_basemap.py` regenerated an identical `style.json`; `pipeline/pull_houston_utility_poles.py` installs and
+  stops cleanly without a token. Not re-run: `web/tools/fonts.sh` (needs the `build_pbf_glyphs` cargo tool, not installed
+  here), the token pull itself.
+- **Verdict:** accepted for release.

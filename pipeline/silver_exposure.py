@@ -19,18 +19,23 @@ from .common import (BRONZE, CORNER_BUMP, CRS_FT, LEVEL_CUTS, POLE_REACH_FT, SIL
                      connect, log)
 
 MIN_RATE_LEN_FT = 50.0
+TREE_PREFILTER_FT = 150.0  # countable trees: search radius before the height test (taller than any crown here)
 M_TO_FT = 3.280839895
 
 
 def run() -> None:
     con = connect()
     con.execute("SET preserve_insertion_order = false")
+    # city flood polygons come in disjoint 4 km chunks (bronze_sources.pull_flood_city): overlaps
+    # can only occur within a chunk. The pilot file has no chunk column (one chunk).
+    cols = [r[0] for r in con.execute(f"DESCRIBE SELECT * FROM '{BRONZE / 'flood_maapnext.parquet'}'").fetchall()]
+    chunk = "chunk" if "chunk" in cols else "0"
     tr = lambda col: f"ST_Transform({col}, 'EPSG:4326', '{CRS_FT}', always_xy := true)"  # noqa: E731
     con.execute(f"""
-    CREATE TABLE b AS SELECT block_id, length_ft, {tr('geometry')} AS g FROM '{SILVER / "blocks.parquet"}';
+    CREATE TABLE b AS SELECT block_id, length_ft, {tr('geometry')} AS g FROM '{SILVER / "blocks.parquet"}' WHERE scored;
     CREATE TABLE fz AS
       SELECT zone, weight, CASE zone WHEN 'Extreme' THEN 1 WHEN 'High' THEN 2 WHEN 'Moderate' THEN 3 ELSE 4 END AS prio,
-             {tr('geometry')} AS g
+             {chunk} AS chunk, {tr('geometry')} AS g
       FROM '{BRONZE / "flood_maapnext.parquet"}';
     """)
     # ---- flood: make the zones mutually exclusive FIRST (polygon priority = max weight wins:
@@ -38,12 +43,22 @@ def run() -> None:
     # Each piece of a block then belongs to exactly one zone, so zone feet never exceed length.
     con.execute("""
     CREATE TABLE fz2 AS SELECT row_number() OVER (ORDER BY prio, ST_Area(g) DESC, ST_XMin(g), ST_YMin(g)) AS ord, * FROM fz;
-    CREATE TABLE fx AS
-      SELECT a.ord, a.zone, a.weight, a.prio,
-             CASE WHEN count(b.ord) = 0 THEN any_value(a.g)
-                  ELSE ST_Difference(any_value(a.g), ST_Union_Agg(b.g)) END AS g
-      FROM fz2 a LEFT JOIN fz2 b ON b.ord < a.ord AND ST_Intersects(a.g, b.g)
-      GROUP BY a.ord, a.zone, a.weight, a.prio;
+    CREATE TABLE fx (ord BIGINT, zone VARCHAR, weight DOUBLE, prio INTEGER, g GEOMETRY);
+    """)
+    # one chunk at a time: the citywide self-join in one statement ran out of memory (D143)
+    for (c,) in con.execute("SELECT DISTINCT chunk FROM fz2 ORDER BY 1").fetchall():
+        con.execute(f"""
+        CREATE OR REPLACE TEMP TABLE fc AS SELECT * FROM fz2 WHERE chunk = {c};
+        CREATE OR REPLACE TEMP TABLE ovl AS
+          SELECT a.ord, b.g FROM fc a JOIN fc b ON ST_Intersects(a.g, b.g) WHERE b.ord < a.ord;
+        INSERT INTO fx
+          SELECT a.ord, a.zone, a.weight, a.prio,
+                 CASE WHEN count(o.ord) = 0 THEN any_value(a.g)
+                      ELSE ST_Difference(any_value(a.g), ST_Union_Agg(o.g)) END AS g
+          FROM fc a LEFT JOIN ovl o ON o.ord = a.ord
+          GROUP BY a.ord, a.zone, a.weight, a.prio;
+        """)
+    con.execute("""
     DELETE FROM fx WHERE ST_IsEmpty(g);
     CREATE TABLE pieces_g AS
       SELECT b.block_id, fx.zone, fx.weight, ST_Intersection(b.g, fx.g) AS g
@@ -76,7 +91,7 @@ def run() -> None:
     con.execute(f"""
     CREATE TABLE t AS SELECT tree_id, height_m * {M_TO_FT} AS h_ft, {tr('geometry')} AS g FROM '{SILVER / "trees.parquet"}';
     CREATE TABLE block_trees AS
-      SELECT b.block_id, t.tree_id FROM b JOIN t ON ST_DWithin(b.g, t.g, 100.0)
+      SELECT b.block_id, t.tree_id FROM b JOIN t ON ST_DWithin(b.g, t.g, {TREE_PREFILTER_FT})
       WHERE ST_Distance(b.g, t.g) <= t.h_ft;
     """)
     # ---- assemble + percentiles
@@ -89,7 +104,7 @@ def run() -> None:
              coalesce(fl.wfeet, 0) / bl.length_ft AS flood_exp,
              coalesce(po.wpoles, 0) * 100.0 / greatest(bl.length_ft, {MIN_RATE_LEN_FT}) AS pole_exp,
              (SELECT count(*) FROM block_trees k WHERE k.block_id = bl.block_id) AS n_trees
-      FROM '{SILVER / "blocks.parquet"}' bl
+      FROM (SELECT * FROM '{SILVER / "blocks.parquet"}' WHERE scored) bl
       LEFT JOIN '{SILVER / "block_tree.parquet"}' bt USING (block_id)
       LEFT JOIN flood fl USING (block_id)
       LEFT JOIN poles po USING (block_id)
@@ -102,10 +117,13 @@ def run() -> None:
       FROM x
     )
     SELECT * EXCLUDE (flood_exp, flood_exp_c), flood_exp_c AS flood_exp,
-           {WEIGHTS['tree']} * tree_pct + {WEIGHTS['flood']} * flood_pct + {WEIGHTS['pole']} * pole_pct AS total_pct
+           -- stored at 1 decimal (as published) so the level always agrees with the shown total (D182)
+           round({WEIGHTS['tree']} * tree_pct + {WEIGHTS['flood']} * flood_pct + {WEIGHTS['pole']} * pole_pct, 1) AS total_pct
     FROM y;
+    -- routing-only blocks outside the scoring extent: no hazard numbers (NULL)
+    INSERT INTO scored BY NAME SELECT * FROM '{SILVER / "blocks.parquet"}' WHERE NOT scored;
     ALTER TABLE scored ADD COLUMN total_level VARCHAR;
-    UPDATE scored SET total_level = CASE WHEN total_pct < {lo} THEN 'low' WHEN total_pct < {hi} THEN 'moderate' ELSE 'high' END;
+    UPDATE scored SET total_level = CASE WHEN total_pct IS NULL THEN NULL WHEN total_pct < {lo} THEN 'low' WHEN total_pct < {hi} THEN 'moderate' ELSE 'high' END;
     """)
     # street pieces by exclusive flood zone (lines only; for the map's flood step)
     con.execute(f"""
@@ -113,13 +131,24 @@ def run() -> None:
       SELECT block_id, zone, ST_Transform(ST_LineMerge(ST_Union_Agg(ST_CollectionExtract(g, 2))), '{CRS_FT}', 'EPSG:4326', always_xy := true) AS geometry
       FROM pieces_g WHERE ST_Length(g) >= 0.5 GROUP BY block_id, zone ORDER BY block_id, zone
     ) TO '{SILVER / 'flood_pieces.parquet'}' (FORMAT parquet)""")
+    # flood intervals along each block: [t0, t1] fractions of its length (start = from_node end) per zone
+    con.execute(f"""
+    COPY (
+      WITH parts AS (SELECT block_id, zone, unnest(ST_Dump(ST_CollectionExtract(g, 2))).geom AS p FROM pieces_g)
+      SELECT parts.block_id, parts.zone,
+             least(ST_LineLocatePoint(b.g, ST_StartPoint(p)), ST_LineLocatePoint(b.g, ST_EndPoint(p))) AS t0,
+             greatest(ST_LineLocatePoint(b.g, ST_StartPoint(p)), ST_LineLocatePoint(b.g, ST_EndPoint(p))) AS t1,
+             ST_Length(p) AS feet
+      FROM parts JOIN b USING (block_id) WHERE ST_Length(p) > 0
+      ORDER BY 1, 3, 2
+    ) TO '{SILVER / 'block_flood_iv.parquet'}' (FORMAT parquet)""")
     for name in ("block_flood_zone", "block_poles", "block_trees"):
         con.execute(f"COPY {name} TO '{SILVER / (name + '.parquet')}' (FORMAT parquet)")
     con.execute(f"COPY (SELECT * FROM scored ORDER BY block_id) TO '{SILVER / 'blocks_scored.parquet'}' (FORMAT parquet)")
     for f in ("tree_exp", "flood_exp", "pole_exp", "total_pct"):
-        r = con.execute(f"SELECT min({f}), median({f}), max({f}), avg(({f} > 0)::INT) FROM scored").fetchone()
+        r = con.execute(f"SELECT min({f}), median({f}), max({f}), avg(({f} > 0)::INT) FROM scored WHERE scored").fetchone()
         log.info("  %-9s min=%.3f median=%.3f max=%.3f share>0=%.2f", f, *r)
-    log.info("  levels: %s", con.execute("SELECT total_level, count(*) FROM scored GROUP BY 1 ORDER BY 1").fetchall())
+    log.info("  levels: %s", con.execute("SELECT total_level, count(*) FROM scored WHERE scored GROUP BY 1 ORDER BY 1").fetchall())
 
 
 if __name__ == "__main__":

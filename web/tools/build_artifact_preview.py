@@ -1,5 +1,9 @@
 """Build a private preview copy of the site for hosts that cannot serve .pmtiles files.
 
+The city build (~270 MB, ~1,400 files) does not fit such a host (one publish: 64 MiB, 256 files), so
+the preview holds a cut of it: the homes of the Lindale Park area and everything their routes need
+(web/tools/cut_v2.py, tiles from zoom 12). It refuses to finish if the result is over those limits.
+
 Some static hosts (e.g. a Claude artifact) only serve a fixed list of file types. This script
 copies site/ to an output folder, re-packs each PMTiles archive as a JSON file of base64 tiles
 (<name>.tiles.json: vector MVT, or PNG for the raster canopy), and patches the copied app.js so the
@@ -10,7 +14,7 @@ build_site.sh already strips of private and fixture data.
 Usage: bash web/build_site.sh && uv run --with pmtiles python web/tools/build_artifact_preview.py OUT_DIR
 (OUT_DIR must be outside the repository; an existing folder is replaced only if it is a previous preview.)
 """
-import argparse, base64, gzip, json, shutil, sys
+import argparse, base64, gzip, json, shutil, subprocess, sys
 from pathlib import Path
 
 from pmtiles.reader import MmapSource, Reader, all_tiles
@@ -22,6 +26,8 @@ MARKER = ".artifact-preview"  # written into every preview; only such folders ar
 
 ap = argparse.ArgumentParser(description="Build a preview copy of site/ with tiles as base64 JSON (no .pmtiles).")
 ap.add_argument("out_dir", type=Path, help="new or previous preview folder, outside the repository")
+ap.add_argument("--bbox", help="homes to keep, W,S,E,N (default: Lindale Park; see cut_v2.py)")
+ap.add_argument("--name", help="name of the cut shown in the preview banner")
 args = ap.parse_args()
 out = args.out_dir.resolve()
 if out == REPO or REPO in out.parents:
@@ -35,6 +41,14 @@ if out.exists():
 shutil.copytree(SITE, out)
 (out / MARKER).write_text("built by web/tools/build_artifact_preview.py\n")
 assert not (out / "private").exists(), "private data must never be in a preview"
+for icon in ("favicon.svg", "favicon-32.png", "apple-touch-icon.png"):  # copied with site/, kept as is
+    assert (out / icon).exists(), f"{icon} missing: rebuild site/ with build_site.sh"
+# Replace the copied city data by a cut of it (a fixtures build is small enough as it is).
+if json.loads((out / "data" / "meta.json").read_text()).get("extent") == "city":
+    cmd = [sys.executable, str(REPO / "web" / "tools" / "cut_v2.py"), str(SITE / "data"), str(out / "data"), "--tiles-min-zoom", "12"]
+    cmd += ["--bbox", args.bbox] if args.bbox else []
+    cmd += ["--name", args.name] if args.name else []
+    subprocess.run(cmd, check=True)
 
 for pm in sorted((out / "data").glob("*.pmtiles")):
     with open(pm, "rb") as f:
@@ -97,4 +111,7 @@ if glyph_dir.exists():
     print(f"glyphs: {len(glyphs)} ranges -> fonts/glyphs.json")
 (out / "app.js").write_text(app)
 total = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
-print(f"preview at {out}: {total/1e6:.1f} MB")
+files = sum(1 for p in out.rglob("*") if p.is_file() and p.name != MARKER)
+print(f"preview at {out}: {total/1e6:.1f} MB ({total/2**20:.1f} MiB), {files} files")
+if total > 64 * 2**20 or files > 256:
+    sys.exit("too big for one artifact publish (64 MiB, 256 files): use a smaller --bbox")

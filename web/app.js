@@ -1,5 +1,5 @@
 // Houston Post-Storm Route Planner: MapLibre GL JS app. Plain ES module, no build step.
-// Flow (docs/redesign-plan.md): landing search -> scroll story (Starting point, route, flood, utility poles,
+// Flow (docs/history/redesign-plan.md): landing search -> scroll story (Starting point, route, flood, utility poles,
 // trees, total exposure, fuel and food) -> free map with a segmented control. Data contract: docs/contract.md.
 // Data comes from data/ (pipeline output) or fixtures/ (?fixtures=1, or when data/ is missing).
 import * as maplibregl from './vendor/maplibre-gl.mjs';
@@ -9,7 +9,6 @@ const params = new URLSearchParams(location.search);
 const TILE_PROBE_EXT = '.pmtiles';
 const BASEMAP_STYLE = 'basemap/style.json';
 const BASEMAP_TIMEOUT_MS = 8000;
-const PILOT_NAME = /lindale/i;
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const COARSE_POINTER = matchMedia('(pointer: coarse)').matches;
 const isPhone = () => window.innerWidth <= 640;
@@ -74,13 +73,12 @@ const absUrl = (p) => new URL(p, location.href).href;
 
 const state = {
   base: 'data/', fixture: false, meta: null,
-  areas: null, areaById: new Map(),
-  addresses: [], routes: {}, poles: null, places: null, routeTrees: null,
-  have: { buildings: false, flood: false, floodPieces: false, canopy: false, basemap: true },
+  areas: emptyFC(), areaById: new Map(), index: null,
+  have: { flood: false, floodPieces: false, canopy: false, basemap: true },
   phase: 'loading', mode: 'exposure', paint: 'quiet',
   selected: null, activeStep: null, map: null, camToken: 0,
-  route: { ids: [], lines: [], complete: false, poles: emptyFC(), trees: emptyFC() },
-  routePoles: null,
+  route: { ids: [], lines: [], complete: true, poles: emptyFC(), trees: emptyFC() },
+  routeInfo: null, selToken: 0, // the selected home's walked route (walkRoute), or { none: 'far' | 'cut' }
   look: null, blend: null, lookKey: '', fades: new Map(), // what the map shows (showLooks)
 };
 
@@ -118,45 +116,256 @@ function titleCase(name) {
     if (i > 0 && SMALL_WORDS.has(w)) return w;
     if (/^(inc|llc)\.?,?$/.test(w)) return w.charAt(0).toUpperCase() + w.slice(1);
     if (/^[ivx]+$/.test(w) && w.length <= 4 && w !== 'vi') return w.toUpperCase();
-    return w.replace(/(^|[.'(])([a-z])/g, (m, p, c) => p + c.toUpperCase());
+    return w.replace(/(^|[.'(])([a-z])/g, (m, p, c, i) => (p === "'" && c === 's' && i + 2 === w.length ? m : p + c.toUpperCase())); // "Owner's", "O'Neil"
   }).join('');
 }
-const areaShort = (f) => (f ? f.properties.name.replace(/\s+civic (club|association)(,?\s+inc\.?)?$/i, '') : 'your neighborhood');
+// Area names in the text read as places, not organisations (D184): "Lakewood Heights Committee" ->
+// "Lakewood Heights", "Bell Haven Civic Assn. Inc." -> "Bell Haven". The official name stays in
+// properties.official. Trailing ", Inc." first, then a run of organisation words ending in club,
+// association, committee, council, HOA etc.; repeated; kept as is if too little would be left, or if
+// it would end on a dangling word ("Briarhills Poa and", "Greenway Council Co"; R18-2).
+const ORG_TAIL = new RegExp('[\\s,]+[\\s,-]*((civic|community|comm|neighborhood|neighbourhood|improvements?|homeowner\'s|owner\'s|homeowners?\'?|home owners?\'?|property owners?\'?|property|owners?\'?|ownes|owbers|co-owners|condominium|condo|townhouses?|townhomes?|patio homes|maintenance|residents?|garden and civic|womens?|super neighborhood|home|residence|citizens|municipal|merchants|action)\\s+)*'
+  + '(club|association|assn\\.?|assoc\\.?|organization|organisation|council|committee|fund|corp\\.?|corporation|hoa|poa|cai|owners|co-owners|citizens|league|assocation|associates|group)$', 'i');
+const DANGLING = /\s(and|of|&|the|for|in|at|co|comm|home|owbers)$/i; // a cut must not end on these
+const TOO_GENERIC = new Set(['park', 'parkway', 'model', 'place', 'village', 'oaks', 'heights']);
+function placeName(name) {
+  let n = String(name || '').trim(), prev;
+  do {
+    prev = n;
+    n = n.replace(/[\s,]+(inc|incorporated)\.?$/i, '').replace(/\s+of\s+co-owners$/i, '').replace(ORG_TAIL, '').replace(/\s+(and|of)$/i, '').replace(/[\s,&-]+$/, '').trim();
+  } while (n !== prev);
+  // Keep the full name when too little, or nothing place-like, would be left ("276", "Park", "Mlk").
+  const one = !/\s/.test(n);
+  return n.length < 3 || /\d/.test(n) || DANGLING.test(n) || (one && (n.length <= 4 || TOO_GENERIC.has(n.toLowerCase()))) ? String(name || '').trim() : n;
+}
+const areaShort = (f) => (f ? placeName(f.properties.name) : 'your neighborhood');
 
 async function loadData() {
   Object.assign(state, await pickDataSource());
   const b = state.base;
-  const [meta, areas, addresses, routes, poles, places, routeTrees, routePoles, hasBuildings, hasFlood, hasPieces, hasCanopy] = await Promise.all([
+  // First paint needs only meta + index (small). Search, areas and places load in the background
+  // (search.json as soon as the page is up, areas and places when a home is chosen) (D151).
+  const [meta, index, hasFlood, hasPieces, hasCanopy] = await Promise.all([
     state.meta ? state.meta : getJSON(b + 'meta.json', { optional: true }),
-    getJSON(b + 'areas.geojson', { optional: true }),
-    getJSON(b + 'addresses.json', { optional: true }),
-    getJSON(b + 'routes.json', { optional: true }),
-    getJSON(b + 'poles.geojson', { optional: true }),
-    getJSON(b + 'places.geojson', { optional: true }),
-    getJSON(b + 'route_trees.geojson', { optional: true }),
-    getJSON(b + 'route_poles.geojson', { optional: true }),
-    exists(b + 'buildings' + TILE_PROBE_EXT),
+    getJSON(b + 'index.json'),
     exists(b + 'flood' + TILE_PROBE_EXT),
     exists(b + 'flood_pieces' + TILE_PROBE_EXT),
     exists(b + 'canopy' + TILE_PROBE_EXT),
   ]);
   state.meta = meta;
   if (meta && meta.fixture) state.fixture = true;
-  state.areas = areas || emptyFC();
-  for (const f of state.areas.features) {
+  state.index = index;
+  Object.assign(state.have, { flood: hasFlood, floodPieces: hasPieces, canopy: hasCanopy });
+}
+const tileUrl = (name) => 'pmtiles://' + absUrl(state.base + name + '.pmtiles');
+/** Lazily loaded files, each fetched once: search index, areas, places. */
+const lazy = {};
+function once(name, fn) { return (lazy[name] ||= fn().catch((e) => { delete lazy[name]; throw e; })); }
+const loadSearch = () => once('search', async () => {
+  const s = await getJSON(state.base + 'search.json');
+  s.list = s.streets.map(([label, cells]) => ({ label, cells, toks: labelTokens(label), norm: normalize(label) }));
+  return s;
+});
+const loadAreas = () => once('areas', async () => {
+  const fc = (await getJSON(state.base + 'all_areas.geojson', { optional: true })) || emptyFC();
+  for (const f of fc.features) {
     if (f.properties.official === undefined) { f.properties.official = f.properties.name; f.properties.name = titleCase(f.properties.name); }
     state.areaById.set(f.properties.area_id, f);
   }
-  state.addresses = (addresses && addresses.addresses) || [];
-  for (const a of state.addresses) a._norm = normalize(a.label);
-  state.routes = (routes && routes.routes) || {};
-  state.poles = poles || emptyFC();
-  state.places = places || emptyFC();
-  state.routeTrees = routeTrees || emptyFC();
-  state.routePoles = routePoles || emptyFC();
-  Object.assign(state.have, { buildings: hasBuildings, flood: hasFlood, floodPieces: hasPieces, canopy: hasCanopy });
+  state.areas = fc;
+  state.map?.getSource('areas')?.setData(fc);
+  return fc;
+});
+const loadPlaces = () => once('places', async () => (await getJSON(state.base + 'places.geojson', { optional: true })) || emptyFC());
+
+// ---------------------------------------------------------------- city data (contract v2: docs/contract.md "v2 citywide")
+// Homes and the block graph come as grid shards (homes/<cx_cy>.json, blocks/<cx_cy>.json), fetched on
+// demand and cached. A route is built in the browser by walking next hops from the home's block (D152).
+const shards = { blocks: new Map(), homes: new Map() };
+function cellKey(lon, lat) {
+  const g = state.index.grid;
+  return `${Math.floor((lon - g.lon0) / g.d)}_${Math.floor((lat - g.lat0) / g.d)}`;
 }
-const tileUrl = (name) => 'pmtiles://' + absUrl(state.base + name + '.pmtiles');
+function cellOrigin(key) {
+  const g = state.index.grid;
+  const [cx, cy] = key.split('_').map(Number);
+  return [g.lon0 + cx * g.d, g.lat0 + cy * g.d];
+}
+function loadShard(kind, key) {
+  const m = shards[kind];
+  if (!m.has(key)) {
+    const cell = state.index.cells[key];
+    const n = cell ? (kind === 'blocks' ? cell.nb : cell.nh) : 0;
+    m.set(key, (n > 0 ? getJSON(`${state.base}${kind}/${key}.json`) : Promise.resolve(null)).catch((e) => { m.delete(key); throw e; }));
+  }
+  return m.get(key);
+}
+/** Shard key of a global block id: the last block_ranges entry with id0 <= id (binary search). */
+function blockCell(id) {
+  const br = state.index.block_ranges;
+  let lo = 0, hi = br.length - 1;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (br[mid][0] <= id) lo = mid; else hi = mid - 1; }
+  return br[lo][1];
+}
+async function blockAt(id) {
+  const sh = await loadShard('blocks', blockCell(id));
+  if (!sh) throw new Error(`block ${id}: shard missing`);
+  return { sh, k: id - sh.id0, id };
+}
+/** Google encoded polyline (lat, lon pairs) with `prec` decimals -> [[lon, lat], ...]. */
+function decodeLine(str, prec = 6) {
+  const f = 10 ** prec, out = [];
+  let i = 0, lat = 0, lon = 0;
+  const next = () => { let r = 0, s = 0, c; do { c = str.charCodeAt(i++) - 63; r |= (c & 31) << s; s += 5; } while (c >= 32); return r & 1 ? ~(r >> 1) : r >> 1; };
+  while (i < str.length) { lat += next(); lon += next(); out.push([lon / f, lat / f]); }
+  return out;
+}
+function geomOf({ sh, k }) {
+  sh._g ||= [];
+  return (sh._g[k] ||= decodeLine(sh.g[k], state.index.line_precision || 6));
+}
+/** Points (trees or poles) of a shard by id: {lon, lat, h?, corner?}. */
+function pointsOf(sh, kind) {
+  const key = '_' + kind;
+  if (sh[key]) return sh[key];
+  const [ox, oy] = cellOrigin(sh.cell);
+  const u = state.index.point_units || 1e6;
+  const m = new Map();
+  const ids = sh[kind === 't' ? 't_id' : 'p_id'] || [];
+  ids.forEach((id, i) => m.set(id, kind === 't'
+    ? { lon: ox + sh.t_x[i] / u, lat: oy + sh.t_y[i] / u, h: sh.t_h[i] }
+    : { lon: ox + sh.p_x[i] / u, lat: oy + sh.p_y[i] / u, corner: sh.p_c[i] }));
+  return (sh[key] = m);
+}
+function homeOf(sh, k) {
+  const ar = sh.ar[k];
+  return {
+    id: `${sh.cell}/${k}`, label: `${sh.num[k]} ${sh.streets[sh.st[k]]}`, num: sh.num[k], street: sh.streets[sh.st[k]], zip: sh.pc[k],
+    lon: sh.lon[k], lat: sh.lat[k], area_id: ar == null ? null : sh.areas[ar],
+    blk: sh.blk[k], t: sh.t[k], d: sh.d[k], rlen: sh.rlen[k], xb: sh.xb[k],
+  };
+}
+async function homeById(id) {
+  const [cell, k] = String(id).split('/');
+  const sh = await loadShard('homes', cell);
+  return sh && sh.n > +k ? homeOf(sh, +k) : null;
+}
+
+// Flat local projection in feet (as pipeline/report.py), for "within reach of the first leg".
+const FT = 3.2808;
+const toFt = (p, lat0) => [p[0] * 111319.49 * Math.cos((lat0 * Math.PI) / 180) * FT, p[1] * 110946 * FT];
+function distToLineFt(pt, line, lat0) {
+  const p = toFt(pt, lat0);
+  let best = Infinity;
+  for (let i = 1; i < line.length; i++) {
+    const a = toFt(line[i - 1], lat0), b = toFt(line[i], lat0);
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy;
+    const t = L ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L)) : 0;
+    best = Math.min(best, Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy));
+  }
+  return line.length === 1 ? Math.hypot(...toFt(line[0], lat0).map((v, i) => v - p[i])) : best;
+}
+/** The part of a line from fraction t (of its length) to its end (dir 1) or back to its start (dir -1),
+ *  starting at the point at t. */
+function sliceLine(line, t, dir) {
+  const seg = [];
+  let total = 0;
+  for (let i = 1; i < line.length; i++) { const d = metres(line[i - 1], line[i]); seg.push(d); total += d; }
+  const at = total * t;
+  let acc = 0, i = 0;
+  while (i < seg.length - 1 && acc + seg[i] < at) acc += seg[i++];
+  const f = seg[i] ? (at - acc) / seg[i] : 0;
+  const p = [line[i][0] + (line[i + 1][0] - line[i][0]) * f, line[i][1] + (line[i + 1][1] - line[i][1]) * f];
+  return dir === 1 ? [p, ...line.slice(i + 1)] : [p, ...line.slice(0, i + 1).reverse()];
+}
+/** Walk a home's route through the block graph (contract v2 "Route"). Returns a route object, or
+ *  { none: 'far' | 'cut' } when the home has no route. */
+async function walkRoute(h) {
+  if (h.blk == null) return { none: 'far' };
+  if (h.d == null) return { none: 'cut' };
+  const first = await blockAt(h.blk);
+  const fs = first.sh, fk = first.k;
+  // A street can carry several names ("South Kirkwood Road;Nguyễn Khoa Nam"): use the first.
+  const nameOf = (sh, k) => String(sh.names[sh.nm[k]] || '').split(';')[0].trim();
+  const fname = nameOf(fs, fk);
+  const fgeo = geomOf(first);
+  const lat0 = h.lat;
+  const r = { first_block: h.blk, first_leg: [], blocks: [], legs: [], length_ft: 0, exit_id: null, exit: '', exitHwy: '', exitKind: '' };
+  const exitInfo = (b) => (b.sh.exits && b.sh.exits[String(b.k)]) || [nameOf(b.sh, b.k) || 'the freeway', '', 'feeder'];
+  const setExit = (b, lastName) => {
+    const [name, hwy, kind] = exitInfo(b);
+    r.exit_id = b.id; r.exitHwy = String(hwy || '').split(';').filter(Boolean).join(' / ');
+    r.exitKind = kind; r.exitName = name; r.exit = kind === 'ramp' && lastName ? `${name} from ${lastName}` : name;
+  };
+  if (h.d === 0) { // already on a freeway entry block
+    setExit(first, fname);
+    r.exit_lonlat = sliceLine(fgeo, h.t, 1)[0];
+    r.counts = { trees: 0, poles: 0, flood_ft: { Extreme: 0, High: 0, Moderate: 0, Community: 0 }, flood_worst: null };
+    r.trees = emptyFC(); r.poles = emptyFC(); r.levels = [];
+    return r;
+  }
+  const leg = sliceLine(fgeo, h.t, h.d);
+  r.first_leg = leg;
+  const legFt = fs.len[fk] * (h.d === 1 ? 1 - h.t : h.t);
+  r.legs.push({ name: fname, coords: leg, ft: legFt });
+  const trees = new Map(), poles = new Map();
+  const zones = state.index.zones || ['Extreme', 'High', 'Moderate', 'Community'];
+  const fz = [0, 0, 0, 0];
+  // First block: only what is within reach of the leg (contract: trees within their height, poles 35 ft).
+  const ftp = pointsOf(fs, 't'), fpp = pointsOf(fs, 'p');
+  for (const id of fs.tr[fk] || []) { const p = ftp.get(id); if (p && distToLineFt([p.lon, p.lat], leg, lat0) <= p.h * FT) trees.set(id, p); }
+  for (const id of fs.pl[fk] || []) { const p = fpp.get(id); if (p && distToLineFt([p.lon, p.lat], leg, lat0) <= 35) poles.set(id, p); }
+  const [t0, t1] = h.d === 1 ? [h.t, 1] : [0, h.t];
+  for (const [a, b, z] of fs.fl[fk] || []) fz[z] += Math.max(0, Math.min(b, t1) - Math.max(a, t0)) * fs.len[fk];
+  r.levels = [fs.sc[fk] ? fs.lvl[fk] : null];
+  let node = h.d === 1 ? fs.b[fk] : fs.a[fk];
+  let next = h.d === 1 ? fs.nb[fk] : fs.na[fk];
+  let lastName = fname, len = legFt;
+  // The pipeline checks every walk (contract); a chain that breaks or never ends means a bad build: say so
+  // instead of drawing part of a route (R17-5).
+  const broken = (why) => { console.warn(`[route] ${h.label}: ${why}`); return { none: 'broken' }; };
+  for (let guard = 0; ; guard++) {
+    if (guard >= 20000) return broken('no freeway entry after 20,000 blocks');
+    if (next == null) return broken(`no next block after block ${r.blocks.at(-1) ?? h.blk}`);
+    const e = await blockAt(next);
+    const { sh, k } = e;
+    const g = geomOf(e);
+    if (sh.x[k] === 1) {
+      setExit(e, lastName);
+      r.exit_lonlat = node === sh.a[k] ? g[0] : g[g.length - 1];
+      break;
+    }
+    r.blocks.push(e.id);
+    const fwd = node === sh.a[k];
+    const name = nameOf(sh, k);
+    if (name) lastName = name;
+    r.legs.push({ name, coords: fwd ? g : [...g].reverse(), ft: sh.len[k] });
+    len += sh.len[k];
+    const tp = pointsOf(sh, 't'), pp = pointsOf(sh, 'p');
+    for (const id of sh.tr[k] || []) if (!trees.has(id)) trees.set(id, tp.get(id));
+    for (const id of sh.pl[k] || []) if (!poles.has(id)) poles.set(id, pp.get(id));
+    (sh.fz[k] || []).forEach((v, i) => { fz[i] += v || 0; });
+    r.levels.push(sh.sc[k] ? sh.lvl[k] : null);
+    if (fwd) { node = sh.b[k]; next = sh.nb[k]; } else { node = sh.a[k]; next = sh.na[k]; }
+  }
+  r.length_ft = h.rlen ?? Math.round(len);
+  const flood_ft = Object.fromEntries(zones.map((z, i) => [z, Math.round(fz[i])]));
+  r.counts = { trees: trees.size, poles: poles.size, flood_ft, flood_worst: zones.find((z) => flood_ft[z] > 0) || null };
+  const pt = (m, kind) => ({ type: 'FeatureCollection', features: [...m].filter(([, p]) => p).map(([id, p]) => ({ type: 'Feature', properties: { id, kind }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } })) });
+  r.trees = pt(trees, 'tree');
+  r.poles = pt(poles, 'pole');
+  return r;
+}
+/** Nearest 3 gas stations and 2 supermarkets, straight line (as v1, now in the browser). */
+async function nearestPlaces(h) {
+  const fc = await loadPlaces();
+  const home = [h.lon, h.lat];
+  const all = fc.features.map((f) => {
+    const [lon, lat] = f.geometry.coordinates;
+    return { kind: f.properties.kind, name: f.properties.name || f.properties.brand || 'Store', brand: f.properties.brand, lon, lat, dist_ft: Math.round(metres(home, [lon, lat]) * FT) };
+  }).sort((a, b) => a.dist_ft - b.dist_ft);
+  return { gas: all.filter((p) => p.kind === 'gas').slice(0, 3), grocery: all.filter((p) => p.kind === 'grocery').slice(0, 2) };
+}
 
 // ---------------------------------------------------------------- basemap
 // Our own style (web/basemap/style.json, from web/tools/make_basemap.py): OpenFreeMap vector tiles
@@ -210,8 +419,7 @@ async function loadIcons(map) {
 
 // ---------------------------------------------------------------- street paint
 const num = (k, d = 0) => ['to-number', ['get', k], d];
-const NONE = ['in', ['get', 'block_id'], ['literal', []]];
-const onRoute = () => ['in', ['get', 'block_id'], ['literal', state.route.ids]];
+const onRoute = () => ['in', ['get', 'id'], ['literal', state.route.ids]];
 function roadColor(paint) {
   switch (paint) {
     case 'hierarchy': { const e = ['match', num('crit_rank')]; for (const c of HIER) e.push(c.rank, c.color); e.push(NO_SCORE); return e; }
@@ -259,7 +467,7 @@ const zw = (lo, mid, hi) => ['interpolate', ['linear'], ['zoom'], 11, lo, 14, mi
 // layer pairs (ROADS.a for the outgoing look, ROADS.b for the incoming one) and every overlay fades by its
 // paint opacity. Free map, landing and PDF show a single look.
 const ROADS = { a: ['roads-casing', 'roads'], b: ['roads-b-casing', 'roads-b'] };
-const ROUTE_LAYERS = ['route-glow', 'leg-glow', 'route-line', 'leg-line'];
+const ROUTE_LAYERS = ['leg-glow', 'leg-line'];
 const FLOOD_FILL_OPACITY = ['match', ['get', 'zone'], 'Moderate', 0.38, 'Extreme', 0.22, 0.28];
 const DOTS = { 'circle-opacity': 1, 'circle-stroke-opacity': 1 };
 /** Paint opacities at full strength; an overlay at strength k gets k times these. */
@@ -268,8 +476,7 @@ const FADE = {
   'flood-pieces': { 'line-opacity': 1 }, 'flood-pieces-casing': { 'line-opacity': 1 },
   canopy: { 'raster-opacity': 1 },
   'route-trees': DOTS, 'poles-all': DOTS, 'poles-route': DOTS,
-  'route-glow': { 'line-opacity': 0.9 }, 'leg-glow': { 'line-opacity': 0.9 },
-  'route-line': { 'line-opacity': 1 }, 'leg-line': { 'line-opacity': 1 },
+  'leg-glow': { 'line-opacity': 0.9 }, 'leg-line': { 'line-opacity': 1 },
   'exit-icon': { 'icon-opacity': 1 }, 'exit-label': { 'icon-opacity': 1, 'text-opacity': 1 },
   'pts-icon': { 'icon-opacity': 1 }, 'pts-label': { 'text-opacity': 1 },
 };
@@ -333,7 +540,7 @@ function showLooks(a, b = a, t = 0, { force = false } = {}) {
     for (const id of Object.keys(oa)) setVis(id, oa[id] > 0 || ob[id] > 0);
     if (map.getLayer('flood-pieces')) {
       const w = state.selected && state.route.ids.length
-        ? boosted(['in', ['get', 'block_id'], ['literal', state.route.ids]], [3, 8, 16], zw(1.2, 3.4, 8)) : zw(1.2, 3.4, 8);
+        ? boosted(onRoute(), [3, 8, 16], zw(1.2, 3.4, 8)) : zw(1.2, 3.4, 8);
       map.setPaintProperty('flood-pieces', 'line-width', w);
       map.setPaintProperty('flood-pieces-casing', 'line-width', plus(w, 1.4));
     }
@@ -401,10 +608,10 @@ function addLayers(map) {
 
   map.addSource('roads', { type: 'vector', url: tileUrl('roads'),
     attribution: 'Scores: Houston Post-Storm Route Planner (Overture Maps, City of Houston, Meta/WRI, HCFCD, Mapillary, OSM)' });
+  // The route is drawn from the block shards (walkRoute), not from tiles, so it is whole at every zoom (D153).
   map.addSource('leg', { type: 'geojson', data: emptyFC() });
   // Route glow: a soft pale-honey halo BELOW the street colors (D97, D119), so hazard colors stay readable on top of it.
   const glow = { 'line-color': GLOW, 'line-width': zw(12, 24, 42), 'line-blur': zw(2, 4, 7), 'line-opacity': 0.9 };
-  map.addLayer({ id: 'route-glow', type: 'line', source: 'roads', 'source-layer': 'blocks', filter: NONE, layout: rl, paint: glow }, before);
   map.addLayer({ id: 'leg-glow', type: 'line', source: 'leg', layout: rl, paint: glow }, before);
 
   map.addLayer({ id: 'roads-casing', type: 'line', source: 'roads', 'source-layer': 'blocks', layout: rl,
@@ -431,38 +638,37 @@ function addLayers(map) {
 
   // Route line: 3 px coffee on top of everything street-shaped.
   const line = { 'line-color': COFFEE, 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 2, 14, 3, 17, 4] };
-  map.addLayer({ id: 'route-line', type: 'line', source: 'roads', 'source-layer': 'blocks', filter: NONE, layout: rl, paint: line }, before);
   map.addLayer({ id: 'leg-line', type: 'line', source: 'leg', layout: rl, paint: line }, before);
 
-  if (state.have.buildings) {
-    // 3D buildings in paper tones: height_m (pipeline: Overture height, else floors x 3.5 m, else 6 m).
-    map.addSource('buildings', { type: 'vector', url: tileUrl('buildings') });
-    const h = ['to-number', ['coalesce', ['get', 'height_m'], ['get', 'height'], 6], 6];
-    map.addLayer({ id: 'buildings-3d', type: 'fill-extrusion', source: 'buildings', 'source-layer': 'buildings', minzoom: 14,
+  if (state.have.basemap && map.getSource('openmaptiles')) {
+    // 3D buildings in paper tones from the basemap's own building layer (OpenMapTiles render_height, D157).
+    const h = ['to-number', ['coalesce', ['get', 'render_height'], 6], 6];
+    map.addLayer({ id: 'buildings-3d', type: 'fill-extrusion', source: 'openmaptiles', 'source-layer': 'building', minzoom: 14,
+      filter: ['!=', ['get', 'hide_3d'], true],
       paint: { 'fill-extrusion-color': ['interpolate', ['linear'], h, 3, '#EDE3D1', 12, '#E2D5BE', 40, '#CDBDA2'],
-        'fill-extrusion-height': h, 'fill-extrusion-base': 0,
+        'fill-extrusion-height': h, 'fill-extrusion-base': ['to-number', ['coalesce', ['get', 'render_min_height'], 0], 0],
         'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0, 14.6, 0.88] } });
   }
 
-  map.addSource('poles', { type: 'geojson', data: state.poles });
-  map.addLayer({ id: 'poles-all', type: 'circle', source: 'poles', minzoom: 14, layout: hidden,
+  map.addSource('poles', { type: 'vector', url: tileUrl('poles') });
+  map.addLayer({ id: 'poles-all', type: 'circle', source: 'poles', 'source-layer': 'poles', minzoom: 14, layout: hidden,
     paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 14, 1.6, 16, 2.6, 18, 4.5],
       'circle-color': PENCIL, 'circle-stroke-color': PAPER, 'circle-stroke-width': 0.8 } });
   map.addSource('route-poles', { type: 'geojson', data: emptyFC() });
   // Counted poles and trees sit UNDER the route line, so they never hide it.
   map.addLayer({ id: 'poles-route', type: 'circle', source: 'route-poles', layout: hidden,
     paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 2.2, 15, 3.8, 18, 6.5],
-      'circle-color': POLE_DOT, 'circle-stroke-color': COFFEE, 'circle-stroke-width': 1.2 } }, 'route-line');
+      'circle-color': POLE_DOT, 'circle-stroke-color': COFFEE, 'circle-stroke-width': 1.2 } }, 'leg-line');
   map.addSource('route-trees', { type: 'geojson', data: emptyFC() });
   map.addLayer({ id: 'route-trees', type: 'circle', source: 'route-trees', layout: hidden,
     paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 2.2, 15, 3.8, 18, 6.5],
-      'circle-color': TREE_DOT, 'circle-stroke-color': PAPER, 'circle-stroke-width': 1.2 } }, 'route-line');
+      'circle-color': TREE_DOT, 'circle-stroke-color': PAPER, 'circle-stroke-width': 1.2 } }, 'leg-line');
 
   // Homes you can click (browse and free map): small coffee dots from zoom 14.5.
-  map.addSource('homes', { type: 'geojson', data: { type: 'FeatureCollection', features: state.addresses.map((a) => ({
-    type: 'Feature', properties: { id: a.id, label: a.label }, geometry: { type: 'Point', coordinates: [a.lon, a.lat] } })) } });
-  map.addLayer({ id: 'homes', type: 'circle', source: 'homes', minzoom: 14.5, layout: hidden,
-    paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 14.5, 2.6, 17, 5.5], 'circle-color': COFFEE,
+  // Every home of the city as vector tiles (z15, over-zoomed above): c = shard cell, k = index in it (D156).
+  map.addSource('homes', { type: 'vector', url: tileUrl('homes') });
+  map.addLayer({ id: 'homes', type: 'circle', source: 'homes', 'source-layer': 'homes', minzoom: 15, layout: hidden,
+    paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 15, 2.6, 17, 5.5], 'circle-color': COFFEE,
       'circle-opacity': 0.75, 'circle-stroke-color': PAPER, 'circle-stroke-width': 1.2 } });
 
   // Points drawn in the canvas (so they also appear in the PDF): home, route end, gas, groceries.
@@ -503,68 +709,43 @@ function addLayers(map) {
 
 // ---------------------------------------------------------------- route geometry
 const metres = (p, q) => Math.hypot((p[0] - q[0]) * 111_320 * Math.cos((p[1] * Math.PI) / 180), (p[1] - q[1]) * 110_570);
-/** Whole blocks actually driven. Round-3 contract: the last element of `blocks` is the exit block
- *  (== exit_id), the destination, not driven road; the route stops at `exit_lonlat`. */
-function drivenBlocks(r) {
-  const b = [...((r && r.blocks) || [])];
-  if (b.length && r.exit_id && b[b.length - 1] === r.exit_id) b.pop();
-  return b;
-}
+/** Whole blocks driven (walkRoute never includes the exit block itself). */
+const drivenBlocks = (r) => [...((r && r.blocks) || [])];
 const legHasLength = (r) => !!(r && Array.isArray(r.first_leg) && r.first_leg.length >= 2 && metres(r.first_leg[0], r.first_leg.at(-1)) > 1);
 function routeBlockIds(r, { withEnds = true } = {}) {
   if (!r) return [];
   const ids = drivenBlocks(r);
-  if (withEnds && r.first_block && legHasLength(r) && r.first_block !== r.exit_id && !ids.includes(r.first_block)) ids.unshift(r.first_block);
+  if (withEnds && r.first_block != null && legHasLength(r) && r.first_block !== r.exit_id && !ids.includes(r.first_block)) ids.unshift(r.first_block);
   return ids;
 }
 const routeBlockCount = (r) => routeBlockIds(r).length;
 /** Home already on the feeder: no street to drive (empty blocks, first leg without length). */
 const zeroRoute = (r) => !!r && !drivenBlocks(r).length && !legHasLength(r);
-const exitShort = (name) => (String(name || '').match(/\(([^)]+)\)\s*$/) || [null, name])[1];
-const exitPlain = (name) => { const m = String(name || '').match(/^(.*?)\s*\(([^)]+)\)\s*$/); return m ? `${m[1]}, the ${m[2]}` : name; };
-/** Route-end label: "North Loop East Frontage Road (I-610 feeder)" -> "To I-610". */
-const exitTo = (name) => `To ${String(exitShort(name) || '').replace(/\s+(feeder|frontage( road)?)$/i, '')}`;
-const curRoute = () => (state.selected ? state.routes[state.selected.route_id] || null : null);
+/** Exit wording from the walked route: name ("North Freeway Frontage Road (I-45 feeder)", or
+ *  "I-610 on-ramp from Fulton Street"), highway ("I-45") and kind (feeder | ramp). */
+const exitShort = (r) => (r.exitKind === 'feeder' ? `${r.exitHwy || 'freeway'} feeder` : r.exitName || r.exit);
+const exitPlain = (r) => { const m = String(r.exit || '').match(/^(.*?)\s*\(([^)]+)\)\s*$/); return m ? `${m[1]}, the ${m[2]}` : `the ${r.exit}`; };
+/** Route-end label: "To I-610". */
+const exitTo = (r) => `To ${r && r.exitHwy ? r.exitHwy : 'the freeway'}`;
+const curRoute = () => (state.selected && state.routeInfo && !state.routeInfo.none ? state.routeInfo : null);
+const noRoute = () => (state.selected && state.routeInfo && state.routeInfo.none ? state.routeInfo : null);
 
+/** Show the selected home's route: the first leg and every driven block from the shard data (no tiles
+ *  needed, so it is complete at any zoom), plus the counted trees and poles. */
 function setRoute(r) {
   const ids = r ? drivenBlocks(r) : [];
-  state.route = { ids, lines: [], complete: !ids.length, poles: emptyFC(), trees: emptyFC() };
-  const f = ids.length ? ['in', ['get', 'block_id'], ['literal', ids]] : NONE;
-  for (const id of ['route-glow', 'route-line']) state.map.setFilter(id, f);
+  const lines = r && !zeroRoute(r) ? r.legs.map((l) => l.coords).filter((c) => c.length >= 2) : [];
+  state.route = { ids, lines, complete: true, poles: (r && r.poles) || emptyFC(), trees: (r && r.trees) || emptyFC() };
   const feats = [];
   const line = (coords) => feats.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: coords } });
   if (r && !zeroRoute(r)) {
     const a = state.selected;
-    const fl = legHasLength(r) ? r.first_leg : null;
-    if (a && fl && metres([a.lon, a.lat], fl[0]) > 1) line([[a.lon, a.lat], fl[0]]);
-    if (fl) line(fl);
+    if (a && lines.length && metres([a.lon, a.lat], lines[0][0]) > 1) line([[a.lon, a.lat], lines[0][0]]);
+    for (const l of lines) line(l);
   }
   state.map.getSource('leg')?.setData({ type: 'FeatureCollection', features: feats });
-  // Exactly the counted trees and poles (pipeline route_trees / route_poles: `route_ids` lists).
-  const rid = state.selected && r && !zeroRoute(r) ? state.selected.route_id : null;
-  const onThis = (f) => { const p = f.properties; return (Array.isArray(p.route_ids) ? p.route_ids : [p.route_id]).includes(rid); };
-  state.route.trees = { type: 'FeatureCollection', features: rid ? state.routeTrees.features.filter(onThis) : [] };
-  state.route.poles = { type: 'FeatureCollection', features: rid ? state.routePoles.features.filter(onThis) : [] };
   state.map.getSource('route-trees')?.setData(state.route.trees);
   state.map.getSource('route-poles')?.setData(state.route.poles);
-  refreshRouteGeometry();
-}
-/** Read the driven blocks' geometry from the loaded road tiles (framing, route-end arrow direction). */
-function refreshRouteGeometry() {
-  const r = curRoute();
-  if (!r || state.route.complete && state.route.lines.length) return;
-  const lines = [];
-  if (legHasLength(r)) lines.push(r.first_leg);
-  const found = new Set();
-  if (state.route.ids.length && state.map.getSource('roads')) {
-    for (const f of state.map.querySourceFeatures('roads', { sourceLayer: 'blocks', filter: ['in', ['get', 'block_id'], ['literal', state.route.ids]] })) {
-      found.add(f.properties.block_id);
-      const g = f.geometry;
-      for (const l of g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : []) lines.push(l);
-    }
-  }
-  state.route.lines = lines;
-  state.route.complete = found.size >= state.route.ids.length;
 }
 // ---------------------------------------------------------------- points
 function bearing(from, to) {
@@ -603,7 +784,7 @@ function setPoints(kinds) {
     add('home', [a.lon, a.lat], { prio: 0, hlabel: nextDoor.length ? `Your home\n(${nextDoor[0][1].name} next door)` : 'Your home',
       ...hp });
   }
-  if (a && r && kinds.includes('exit') && Array.isArray(r.exit_lonlat) && !zeroRoute(r)) add('exit', r.exit_lonlat, { label: exitTo(r.exit).replace(/ /g, '\u00a0'), prio: 1, rot: exitBearing(r) });
+  if (a && r && kinds.includes('exit') && Array.isArray(r.exit_lonlat) && !zeroRoute(r)) add('exit', r.exit_lonlat, { label: exitTo(r).replace(/ /g, '\u00a0'), prio: 1, rot: exitBearing(r) });
   const far = new Set(state.printFar || []); // print only: supermarkets too far out to frame get an edge arrow (D120)
   places.forEach(([kind, g], i) => {
     if (nextDoor.includes(places[i])) return;
@@ -655,7 +836,7 @@ function placeEndLabel(f, at, r, placed) {
   const g = (r + 6) / fs, d = (r * 0.75 + 5) / fs;
   const cands = [['left', [g, 0]], ['right', [-g, 0]], ['top', [0, g]], ['bottom', [0, -g]],
     ['top-left', [d, d]], ['bottom-left', [d, -d]], ['top-right', [-d, d]], ['bottom-right', [-d, -d]]];
-  const lineLayers = ['roads', 'route-line', 'leg-line', 'flood-pieces'].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
+  const lineLayers = ['roads', 'leg-line', 'flood-pieces'].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
   let best = null;
   cands.forEach(([an, off], i) => {
     const ax = at.x + off[0] * fs, ay = at.y + off[1] * fs;
@@ -665,7 +846,7 @@ function placeEndLabel(f, at, r, placed) {
     const outside = Math.max(0, view[0] - box[0]) + Math.max(0, box[2] - view[2]) + Math.max(0, view[1] - box[1]) + Math.max(0, box[3] - view[3]);
     const hits = placed.filter((o) => (o.box ? overlaps(o.box, box) : circleHitsBox(o, box))).length;
     let streets = 0;
-    try { streets = new Set(map.queryRenderedFeatures([[box[0], box[1]], [box[2], box[3]]], { layers: lineLayers }).map((q) => q.properties?.block_id ?? q.layer.id)).size; } catch { /* layers not ready */ }
+    try { streets = new Set(map.queryRenderedFeatures([[box[0], box[1]], [box[2], box[3]]], { layers: lineLayers }).map((q) => q.properties?.id ?? q.layer.id)).size; } catch { /* layers not ready */ }
     const score = (outside > 0 ? 200 + outside : 0) + hits * 400 + streets * 6 + i * 0.5;
     if (!best || score < best.score) best = { score, an, off, box };
   });
@@ -778,7 +959,7 @@ function padding() {
       const stepPadBottom = cardEl ? parseFloat(getComputedStyle(cardEl.parentElement).paddingBottom) || 74 : 74;
       const cardH = cardEl ? cardEl.getBoundingClientRect().height : H * 0.45;
       const top = 60;
-      let bottom = Math.round(cardH + stepPadBottom + 16); // the card's resting top, plus a small margin
+      let bottom = Math.round(cardH + stepPadBottom + 40); // the card's resting top, plus a margin for resting a little past the step (R13-1)
       bottom = Math.min(bottom, H - top - 150);
       return { top, bottom, left: 28, right: 28 };
     }
@@ -842,7 +1023,7 @@ function pitchedFit(corners, center, zoom, pitch, br, pd, maxZoom) {
 }
 function routeBbox() {
   const a = state.selected;
-  if (!a) return pilotBbox();
+  if (!a) return cityBbox();
   const r = curRoute();
   const pts = [[a.lon, a.lat], ...state.route.lines.flat()];
   if (r && Array.isArray(r.exit_lonlat)) pts.push(r.exit_lonlat);
@@ -853,7 +1034,7 @@ function routeBbox() {
  *  its distance (state.printFar), so every supermarket listed is also drawn (D120). */
 function nearestBbox({ print = false } = {}) {
   const a = state.selected;
-  if (!a) return pilotBbox();
+  if (!a) return cityBbox();
   const pts = [[a.lon, a.lat]];
   const r = curRoute();
   if (r && Array.isArray(r.exit_lonlat)) pts.push(r.exit_lonlat);
@@ -870,7 +1051,18 @@ function nearestBbox({ print = false } = {}) {
   }
   return box;
 }
-function pilotBbox() { const p = pilotArea(); return p ? areaBbox(p) : null; }
+/** The whole city: the cells that have homes (index.json). */
+function cityBbox() {
+  if (state._city) return state._city;
+  const g = state.index.grid;
+  let b = null;
+  for (const [key, c] of Object.entries(state.index.cells)) {
+    if (!(c.nh > 0)) continue;
+    const [x, y] = cellOrigin(key);
+    b = unionBbox(b, [x, y, x + g.d, y + g.d]);
+  }
+  return (state._city = b || [-95.6, 29.6, -95.1, 30.0]);
+}
 /** Starting point: a tilted view (START_PITCH) from the home toward the route end. */
 function startCamera() {
   const a = state.selected;
@@ -900,9 +1092,21 @@ async function flyAlong(token) {
   const keys = [home];
   // A short first leg would swing the camera one way and straight back (review R12-4): skip it.
   if (legHasLength(r) && metres(home, r.first_leg.at(-1)) > 80) keys.push(r.first_leg.at(-1));
+  // Long routes (citywide, up to ~16 mi): follow the route through points at 1/3 and 2/3 of its length,
+  // higher up, so the flight stays over the route instead of cutting across (D160).
+  const path = r.legs.flatMap((l) => l.coords);
+  let total = 0;
+  for (let i = 1; i < path.length; i++) total += metres(path[i - 1], path[i]);
+  if (total > 2000) {
+    let acc = 0, j = 1;
+    for (const f of [1 / 3, 2 / 3]) {
+      while (j < path.length - 1 && acc + metres(path[j - 1], path[j]) < f * total) acc += metres(path[j - 1], path[j++]);
+      if (metres(keys.at(-1), path[j]) > 300) keys.push(path[j]);
+    }
+  }
   keys.push(r.exit_lonlat);
-  const span = metres(home, r.exit_lonlat);
-  const zoom = span > 900 ? 16.2 : 16.8;
+  const span = Math.max(metres(home, r.exit_lonlat), total / 2);
+  const zoom = span > 6000 ? 14.2 : span > 2500 ? 15.2 : span > 900 ? 16.2 : 16.8;
   // Look-ahead bearings: each key faces the rest of the route (half its next leg, half the route end), and
   // the camera turns at most 60 degrees between keys, the shorter way.
   let last = null;
@@ -934,20 +1138,114 @@ function labelTokens(label) {
   const raw = rawTokens(label);
   return [...new Set([...raw, ...raw.map((t) => ABBR[t] || t)])];
 }
-function searchAddresses(q, limit = 8) {
-  const qt = rawTokens(q);
-  if (!qt.length) return [];
-  const nq = normalize(q);
+const NUM_RE = /^\d+[a-z]?$/;
+/** A typed word matches a label word it starts ("oak" -> "oaks"); a known long form also matches its
+ *  abbreviation, but only as a whole word ("south" -> "s", never "sage"; R17-2). */
+const tokMatch = (toks, t) => { const f = ABBR[t]; return toks.some((w) => w.startsWith(t) || (f && w === f)); };
+// Words before a number that make it part of a road name ("FM 1960", "SH 6", "US 90"), not a house number (R17-3).
+const SHORT_ROAD = new Set(['i', 'ih', 'loop', 'spur']);
+const ROAD_PREFIX = new Set(['fm', 'sh', 'us', 'cr', 'hwy', 'highway', 'spur', 'i', 'ih', 'loop', 'state', 'county', 'rm', 'rr', 'farm-to-market']);
+/** Possible house numbers in the query: a number token, alone or with up to 3 short tokens after it
+ *  ("2407 b", "412 8", "1234 1/2", "911 a&b"), since 8,000+ homes have such numbers (R17-1). Each comes
+ *  with the other tokens, which must name the street. */
+function numberCandidates(qt, roadNumbers = true) {
   const out = [];
-  for (const a of state.addresses) {
-    a._toks ||= labelTokens(a.label);
-    if (qt.every((t) => { const f = ABBR[t] || t; return a._toks.some((w) => w.startsWith(t) || w.startsWith(f)); })) {
-      out.push({ a, starts: a._norm.startsWith(nq) || a.label.toLowerCase().startsWith(q.trim().toLowerCase()) ? 0 : 1 });
-      if (out.length >= 400) break;
+  qt.forEach((t, i) => {
+    // After "I", "Loop" or "Spur" only a short number is the road's ("I 45", "Loop 610"); "Ave I 7140" is a house.
+    const road = roadNumbers && i > 0 && ROAD_PREFIX.has(qt[i - 1]) && !(SHORT_ROAD.has(qt[i - 1]) && t.length > 3);
+    if (!NUM_RE.test(t) || road) return;
+    for (let j = i; j < Math.min(qt.length, i + 4); j++) {
+      if (j > i && !/^<\w+>$/.test(qt[j]) && (qt[j].length > 3 || (qt[j].length > 1 && ROAD_PREFIX.has(qt[j])))) break; // "2810 I" is a number, "<Null>" a data oddity
+      out.push({ n: qt.slice(i, j + 1).join(' '), rest: [...qt.slice(0, i), ...qt.slice(j + 1)] });
+    }
+  });
+  return out;
+}
+const numKey = (num) => rawTokens(num).join(' ');
+/** Cells of a street whose house-number range can hold a number starting with `n` (the user may still
+ *  be typing it: "48" can become 4810). */
+function cellsForNumber(ranges, n) {
+  const p = parseInt(n, 10);
+  return ranges.filter(([, lo, hi]) => {
+    for (let m = 1, k = 0; k < 7 && p * m <= hi; m *= 10, k++) if (p * m + m - 1 >= lo) return true;
+    return false;
+  });
+}
+const SEARCH_SHARDS = 6; // homes shards fetched per query at most (~140 KB each, cached)
+/** Address search over the whole city (D154): street names from search.json, then the homes shards of
+ *  the cells whose number range fits. Tokens in any order ("oaks 4810 avenue"). Without a house
+ *  number it suggests streets. Returns { homes, streets, more }. */
+async function searchAddresses(q, limit = 8) {
+  const s = await loadSearch();
+  const qt = rawTokens(q);
+  if (!qt.length) return { homes: [], streets: [] };
+  const streetsFor = (rest) => {
+    if (!rest.length) return [];
+    const nq = normalize(rest.join(' '));
+    const out = [];
+    for (const st of s.list) if (rest.every((t) => tokMatch(st.toks, t))) out.push({ st, starts: st.norm.startsWith(nq) ? 0 : 1 });
+    out.sort((x, y) => x.starts - y.starts || x.st.label.length - y.st.label.length || x.st.label.localeCompare(y.st.label));
+    return out;
+  };
+  // Every number-looking token (and the short tokens after it) could be the house number.
+  let plans = [], streetHit = false;
+  const planFor = (cands) => {
+    for (const { n, rest } of cands) {
+      for (const { st, starts } of streetsFor(rest)) {
+        streetHit = true;
+        const cells = cellsForNumber(st.cells, n).map(([ci]) => s.cells[ci]);
+        if (cells.length) plans.push({ n, st, starts, cells, words: rest.length });
+      }
+    }
+  };
+  planFor(numberCandidates(qt));
+  // Street first, with a street ending in a road word: "Mystic Trail Loop 438", "Beaumont Highway 12000".
+  // When reading the number as the road's names no street, read it as the house number (R18-1).
+  if (!plans.length && !streetsFor(qt).length) planFor(numberCandidates(qt, false));
+  if (!plans.length) {
+    // No house number found: list the streets (road-name numbers such as "FM 1960" are part of them).
+    const streets = streetHit ? [] : streetsFor(qt).slice(0, limit).map((x) => x.st);
+    return { homes: [], streets, streetHit };
+  }
+  // Streets that use more of the typed words first ("100 n main": North Main before Main with number "100 n").
+  plans.sort((x, y) => y.words - x.words || x.starts - y.starts || x.st.label.length - y.st.label.length);
+  const want = new Set();
+  const used = [];
+  for (const pl of plans) {
+    const add = pl.cells.filter((c) => !want.has(c));
+    if (want.size + add.length > SEARCH_SHARDS && used.length) break;
+    add.forEach((c) => want.add(c));
+    used.push(pl);
+  }
+  const sh = new Map(await Promise.all([...want].map(async (c) => [c, await loadShard('homes', c)])));
+  const found = new Map(); // id -> best match (a home can match "1106" and, better, "1106 p")
+  for (const pl of used) {
+    const n = pl.n;
+    for (const c of pl.cells) {
+      const h = sh.get(c);
+      if (!h) continue;
+      const si = h._st ||= new Map(h.streets.map((x, i) => [x, i]));
+      const st = si.get(pl.st.label);
+      if (st == null) continue;
+      for (let k = 0; k < h.n; k++) {
+        if (h.st[k] !== st) continue;
+        const num = numKey(h.num[k]);
+        if (!num.startsWith(n)) continue;
+        const id = `${c}/${k}`, exact = num === n ? 0 : 1, prev = found.get(id);
+        if (!prev || exact < prev.exact || (exact === prev.exact && pl.starts < prev.starts)) found.set(id, { h: prev ? prev.h : homeOf(h, k), exact, starts: pl.starts });
+      }
     }
   }
-  out.sort((x, y) => x.starts - y.starts || x.a.label.localeCompare(y.a.label, 'en', { numeric: true }));
-  return out.slice(0, limit).map((x) => x.a);
+  const out = [...found.values()];
+  out.sort((x, y) => x.exact - y.exact || x.starts - y.starts || x.h.label.localeCompare(y.h.label, 'en', { numeric: true }) || x.h.zip.localeCompare(y.h.zip));
+  return { homes: out.slice(0, limit).map((x) => x.h), streets: [], streetHit: true, more: out.length > limit };
+}
+/** A home by its label (deep links: ?addr=4810 Avenue of Oaks Street[&zip=77009]). */
+async function homeByLabel(label, zip) {
+  const { homes } = await searchAddresses(label, 40);
+  const L = String(label).trim().toLowerCase();
+  const m = homes.filter((h) => h.label.toLowerCase() === L);
+  return m.find((h) => !zip || h.zip === zip) || m[0] || null;
 }
 function highlight(label, q) {
   const toks = rawTokens(q);
@@ -962,32 +1260,61 @@ function setupSearch(inputId, listId, onChoose) {
   const list = $(listId);
   let items = [];
   let active = -1;
-  const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); active = -1; };
+  const close = () => { shownQ = null; list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); active = -1; };
   const paint = () => {
     [...list.children].forEach((li, i) => li.setAttribute('aria-selected', i === active ? 'true' : 'false'));
     if (active >= 0 && list.children[active]) { input.setAttribute('aria-activedescendant', list.children[active].id); list.children[active].scrollIntoView({ block: 'nearest' }); }
   };
-  const render = () => {
+  let seq = 0;
+  let timer = 0;
+  let shownQ = null;
+  const show = (html) => { list.innerHTML = html; list.hidden = false; input.setAttribute('aria-expanded', 'true'); };
+  const render = async () => {
     const q = input.value;
-    items = searchAddresses(q);
-    if (!q.trim()) { close(); return; }
-    list.innerHTML = items.length
-      ? items.map((a, i) => {
-        const area = state.areaById.get(a.area_id);
-        return `<li id="${listId}-o${i}" role="option" data-i="${i}"><span>${highlight(a.label, q)}</span>${area ? `<span class="area">${esc(areaShort(area))}</span>` : ''}</li>`;
+    const my = ++seq;
+    if (!q.trim()) { items = []; close(); return; }
+    let res;
+    input.setAttribute('aria-busy', 'true');
+    try { res = await searchAddresses(q); } catch (e) {
+      console.warn('[search]', e);
+      if (my === seq) { items = []; show('<li class="empty" role="option" aria-disabled="true">Search is not available right now. Check your connection and try again.</li>'); input.removeAttribute('aria-busy'); }
+      return;
+    }
+    if (my !== seq) return;
+    input.removeAttribute('aria-busy');
+    shownQ = q;
+    items = [...res.homes.map((h) => ({ home: h })), ...res.streets.map((st) => ({ street: st.label }))];
+    const opt = (i, body) => `<li id="${listId}-o${i}" role="option" data-i="${i}">${body}</li>`;
+    show(items.length
+      ? items.map((it, i) => {
+        if (it.street) return opt(i, `<span>${highlight(it.street, q)}</span><span class="area">add a house number</span>`);
+        const area = state.areaById.get(it.home.area_id);
+        return opt(i, `<span>${highlight(it.home.label, q)}</span>${area ? `<span class="area">${esc(areaShort(area))}</span>` : it.home.zip ? `<span class="area">${esc(it.home.zip)}</span>` : ''}`);
       }).join('')
-      : `<li class="empty" role="option" aria-disabled="true">${state.addresses.length ? 'No matching address in the mapped area yet' : 'Address list not available yet'}</li>`;
-    list.hidden = false;
-    input.setAttribute('aria-expanded', 'true');
+      : `<li class="empty" role="option" aria-disabled="true">${!rawTokens(q).some((t) => !NUM_RE.test(t)) ? 'Type a house number and a street name'
+        : res.streetHit ? 'No home with that house number on this street in the map data.'
+        : 'No matching street in the map data. Check the spelling.'}</li>`);
     active = items.length ? 0 : -1;
     paint();
   };
-  const choose = (i) => { const a = items[i]; if (!a) return; input.value = a.label; close(); input.blur(); onChoose(a); };
-  input.addEventListener('input', render);
+  const schedule = () => { clearTimeout(timer); timer = setTimeout(render, 90); };
+  const choose = (i) => {
+    const it = items[i];
+    if (!it) return;
+    if (it.street) { input.value = `${it.street} `; input.focus(); render(); return; } // street chosen: now the number
+    input.value = it.home.label; close(); input.blur(); onChoose(it.home);
+  };
+  input.addEventListener('input', schedule);
   input.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) render(); else { active = Math.min(items.length - 1, active + 1); paint(); } }
     else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(0, active - 1); paint(); }
-    else if (e.key === 'Enter') { e.preventDefault(); if (list.hidden) render(); choose(active >= 0 ? active : 0); }
+    else if (e.key === 'Enter') {
+      e.preventDefault();
+      clearTimeout(timer);
+      // Enter right after typing: wait for this query's results, then take the first.
+      if (!list.hidden && shownQ === input.value) choose(active >= 0 ? active : 0);
+      else render().then(() => choose(active >= 0 ? active : 0));
+    }
     else if (e.key === 'Escape') close();
   });
   list.addEventListener('mousedown', (e) => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); choose(+li.dataset.i); } });
@@ -1022,21 +1349,37 @@ function enterLanding() {
   window.scrollTo(0, 0);
   setUrl((p) => { p.delete('addr'); p.delete('mode'); });
   $('search').value = ''; $('search2').value = '';
-  const pb = pilotBbox();
-  state.map.easeTo({ center: pb ? [(pb[0] + pb[2]) / 2, (pb[1] + pb[3]) / 2] : [-95.365, 29.81], zoom: 13.2, pitch: 0, bearing: 0, duration: REDUCED_MOTION ? 0 : 800 });
+  fitView(cityBbox(), { maxZoom: 12, duration: REDUCED_MOTION ? 0 : 800 });
   setTimeout(() => $('search').focus(), 50);
 }
 function showAreaOutline(areaId) { state.map.setFilter('area-line', ['==', ['get', 'area_id'], areaId || '']); }
 
-function selectAddress(a) {
+/** Choose a home: walk its route through the block shards and find its nearest places (both lazy,
+ *  cached), then show it. Resolves false if another home was chosen meanwhile or loading failed. */
+async function selectAddress(a) {
+  const tok = ++state.selToken;
+  document.body.classList.add('busy');
+  let ri, near;
+  try {
+    [ri, near] = await Promise.all([
+      walkRoute(a).catch((e) => { console.warn('[route]', e); return { none: 'error' }; }),
+      nearestPlaces(a).catch((e) => { console.warn('[places]', e); return {}; }),
+      loadAreas().catch((e) => console.warn('[areas]', e)),
+    ]);
+  } finally { if (tok === state.selToken) document.body.classList.remove('busy'); }
+  if (tok !== state.selToken) return false;
+  if (ri.none === 'error') { toast('The route data could not be loaded. Check your connection and try again.', 6000); return false; }
+  a.nearest = near;
   state.selected = a;
-  setUrl((p) => p.set('addr', a.id));
+  state.routeInfo = ri;
+  setUrl((p) => { p.set('addr', a.label); if (a.zip) p.set('zip', a.zip); else p.delete('zip'); });
   setRoute(curRoute());
   const area = state.areaById.get(a.area_id);
   showAreaOutline(area ? area.properties.area_id : '');
   fillRouteCard();
+  return true;
 }
-function startStoryForAddress(a) { selectAddress(a); startStory(); }
+async function startStoryForAddress(a) { if (await selectAddress(a)) startStory(); }
 
 function startStory() {
   setPhase('story');
@@ -1058,23 +1401,29 @@ function enterFree() {
   state.camToken++;
   setPhase('free');
   window.scrollTo(0, 0);
-  $('fixture-banner-2').hidden = !state.fixture;
+  $('fixture-banner-2').hidden = !state.fixture && !state.meta?.cut;
   const m = params.get('mode');
   setMode(['exposure', 'flood', 'trees', 'poles', 'hierarchy'].includes(m) ? m : state.mode || 'exposure');
   if (isPhone() && !state.panelSeen && state.selected) $('panel-toggle').click(); // phones: fold the panel once a home is shown
   state.panelSeen = true;
-  if (!state.selected) {
-    const pilot = pilotArea();
-    if (pilot) showAreaOutline(pilot.properties.area_id);
-  }
-  $('pick-hint').textContent = state.selected ? 'Click another home to plan its route out.' : 'Click a home to plan its route out.';
+  if (!state.selected) showAreaOutline('');
+  pickHint();
   setPoints(state.selected ? ['exit', 'nearest'] : []);
   if (state.selected) {
     $('search2').value = state.selected.label;
     fitView(nearestBbox(), { maxZoom: 16 });
-    state.map.once('idle', () => { if (state.phase !== 'free') return; refreshRouteGeometry(); setPoints(['exit', 'nearest']); renderLegend(); });
+    state.map.once('idle', () => { if (state.phase !== 'free') return; setPoints(['exit', 'nearest']); renderLegend(); });
   }
-  else fitView(pilotBbox(), { maxZoom: 16 });
+  else fitView(cityBbox(), { maxZoom: 12 });
+}
+/** Below zoom 15 homes are not drawn: the hint says so (D156). */
+function pickHint() {
+  const el = $('pick-hint');
+  if (!el || !state.map) return;
+  const near = state.map.getZoom() >= 15;
+  el.textContent = !near ? 'Zoom in to click a home (or click the map to zoom in there).'
+    : state.selected ? 'Click another home to plan its route out.' : 'Click a home to plan its route out.';
+  el.classList.toggle('zoom', !near);
 }
 
 // ---------------------------------------------------------------- story
@@ -1107,10 +1456,6 @@ function activateStep(name) {
   cfg.cam(tok);
   state.map.once('idle', () => {
     if (state.phase !== 'story' || state.activeStep !== name) return;
-    const had = state.route.complete && state.route.lines.length;
-    refreshRouteGeometry();
-    if (!had && state.route.complete) { reshow(); if (state.ptsArgs) setPoints(state.ptsArgs); }
-    fillStoryText();
     renderStoryLegends();
   });
   renderStoryLegends();
@@ -1213,17 +1558,23 @@ function legendRows() {
   // While the story cross-fades, a layer of the other step may be drawn: list only this step's look.
   const strength = state.look ? overlays(state.look) : {};
   const vis = (id) => layerShown(id) && (strength[id] ?? 1) > 0;
-  if (p === 'exposure') for (const x of [...EXPO].reverse()) rows.push(li(swLine(x.color, x.level === 'high' ? 6 : 4, true), `${x.label} exposure`));
-  if (p === 'hierarchy') for (const x of [...HIER].reverse()) rows.push(li(swLine(x.color, 1 + x.rank), x.label));
-  if (p === 'trees') {
-    rows.push(li(swLine('#2F4A2A', 5, true), 'Street with many tall trees'), li(swLine('#A9BE8C', 3, true), 'Street with few trees'));
-    if (vis('canopy')) rows.push(li(swFill(CANOPY), 'Tree canopy (taller is darker)'));
-    if (vis('route-trees') && state.route.trees.features.length) rows.push(li(swDot(TREE_DOT), 'Tree counted along your route'));
-  }
-  if (p === 'flood') {
-    for (const z of FLOOD_ZONES) rows.push(li(swLine(z.color, 5, true), `Street in a ${z.label.replace(/^Community flooding$/, 'community flooding area')}`.replace('in a Floodway', 'in the floodway')));
-    if (vis('flood-fill')) rows.push(li(swFill(FLOOD_ZONES[1].color, 0.35), 'Shaded: flood zone area (color by zone)'));
-    rows.push(li(swLine(DIM, 3), 'Not in a flood zone'));
+  // Street tiles start at zoom 10 (12 in the test cut): below that the city view has no street colors (R17-4).
+  const roadsMin = state.map.getSource('roads')?.minzoom ?? 0;
+  if (state.map.getZoom() < roadsMin && p !== 'quiet' && p !== 'poles') {
+    rows.push(`<li class="muted">${swLine(QUIET, 3)}Zoom in to see the street colors</li>`);
+  } else {
+    if (p === 'exposure') for (const x of [...EXPO].reverse()) rows.push(li(swLine(x.color, x.level === 'high' ? 6 : 4, true), `${x.label} exposure`));
+    if (p === 'hierarchy') for (const x of [...HIER].reverse()) rows.push(li(swLine(x.color, 1 + x.rank), x.label));
+    if (p === 'trees') {
+      rows.push(li(swLine('#2F4A2A', 5, true), 'Street with many tall trees'), li(swLine('#A9BE8C', 3, true), 'Street with few trees'));
+      if (vis('canopy')) rows.push(li(swFill(CANOPY), 'Tree canopy (taller is darker)'));
+      if (vis('route-trees') && state.route.trees.features.length) rows.push(li(swDot(TREE_DOT), 'Tree counted along your route'));
+    }
+    if (p === 'flood') {
+      for (const z of FLOOD_ZONES) rows.push(li(swLine(z.color, 5, true), `Street in a ${z.label.replace(/^Community flooding$/, 'community flooding area')}`.replace('in a Floodway', 'in the floodway')));
+      if (vis('flood-fill')) rows.push(li(swFill(FLOOD_ZONES[1].color, 0.35), 'Shaded: flood zone area (color by zone)'));
+      rows.push(li(swLine(DIM, 3), 'Not in a flood zone'));
+    }
   }
   if (p === 'poles') {
     if (vis('poles-route') && state.route.poles.features.length) rows.push(li(swDot(POLE_DOT, COFFEE), 'Utility pole counted along your route'));
@@ -1232,10 +1583,10 @@ function legendRows() {
   }
   const r = curRoute();
   if (state.selected) rows.push(li(swIcon('house'), 'Your home'));
-  if (r && !zeroRoute(r) && vis('route-line')) rows.push(li(swRoute(), 'Your route out'));
+  if (r && !zeroRoute(r) && vis('leg-line')) rows.push(li(swRoute(), 'Your route out'));
   const want = (state.look && state.look.points) || ['exit', 'nearest'];
   const k = new Set([...(state.ptsKinds || [])].filter((x) => want.includes(x === 'exit' ? 'exit' : 'nearest') || x === 'home'));
-  if (k.has('exit')) rows.push(li(swIcon('arrow'), `${exitTo(r && r.exit)}: where your route meets the freeway`));
+  if (k.has('exit')) rows.push(li(swIcon('arrow'), `${exitTo(r)}: where your route meets the freeway`));
   if (k.has('gas')) rows.push(li(swIcon('pump'), 'Gas station'));
   if (k.has('grocery') || k.has('edge')) rows.push(li(swIcon('basket'), 'Supermarket'));
   if (k.has('edge')) rows.push(li(swIcon('offmap'), 'Supermarket off this map (pointer at the edge)'));
@@ -1277,6 +1628,13 @@ function watchItems(c) {
     `${plural(c.trees, 'tree')} that could reach the road`,
   ];
 }
+/** Honest wording for a home without a route (D158): why, in the map data's terms. Never "closed". */
+const NO_ROUTE = {
+  far: 'The map data has no drivable street within 600 ft of this address, so there is no route out to show.',
+  broken: 'The route for this address could not be followed through the map data, so it is not shown.',
+  cut: 'The street at this address does not connect to a freeway entry in the map data (for example a one-way or private road), so there is no route out to show.',
+};
+const noRouteText = (nr) => NO_ROUTE[nr && nr.none] || NO_ROUTE.cut;
 function fillStoryText() {
   const a = state.selected;
   if (!a) return;
@@ -1286,18 +1644,20 @@ function fillStoryText() {
   const zero = zeroRoute(rr);
   const r = zero ? null : rr;
   const c = (r && r.counts) || null;
-  const onFeeder = zero ? `Your home is right on ${exitPlain(rr.exit)}, so you are already at freeway access.` : '';
-  const noStreet = '<small>No street to drive before the freeway</small>';
+  const nr = noRoute();
+  const onFeeder = zero ? `Your home is right on ${exitPlain(rr)}, so you are already at freeway access.`
+    : nr ? 'With no route to show, nothing is counted here.' : '';
+  const noStreet = nr ? '<small>No route to count along</small>' : '<small>No street to drive before the freeway</small>';
 
   $('s-start-title').textContent = a.label;
 
   // Route summary
-  $('s-route-title').textContent = zero ? `On the ${exitShort(rr.exit)}` : 'Your route out';
+  $('s-route-title').textContent = zero ? `On the ${exitShort(rr)}` : nr ? 'No route to show' : 'Your route out';
   $('s-route-text').innerHTML = zero
     ? esc(onFeeder)
     : r
-    ? `Your route out of ${esc(areaName)} runs <strong>${dist(r.length_ft)}</strong> (${plural(routeBlockCount(r), 'block')}) to <strong>${esc(exitPlain(r.exit))}</strong>. Here is what to watch for along it:`
-    : 'No route out is available for this address yet.';
+    ? `Your route out of ${esc(areaName)} runs <strong>${dist(r.length_ft)}</strong> (${plural(routeBlockCount(r), 'block')}) to <strong>${esc(exitPlain(r))}</strong>. Here is what to watch for along it:`
+    : `${esc(noRouteText(nr))} Plan your way out with local knowledge, and check conditions before you leave.`;
   $('s-route-watch').innerHTML = c ? watchItems(c).map((t) => `<li>${esc(t)}</li>`).join('') : '';
 
   // Flood
@@ -1322,7 +1682,7 @@ function fillStoryText() {
   } else {
     $('s-flood-count').innerHTML = noStreet;
     $('s-flood-text').textContent = `${onFeeder} Streets nearby are colored by flood zone; the soft shading shows the zones themselves.`;
-    $('s-flood-advice').textContent = 'After heavy rain, check conditions on the feeder first.';
+    $('s-flood-advice').textContent = nr ? 'After heavy rain, check conditions first.' : 'After heavy rain, check conditions on the feeder first.';
   }
 
   // Utility poles
@@ -1345,17 +1705,19 @@ function fillStoryText() {
       : 'No tall trees are close enough to reach your route out. The green shading is the tree canopy around it.';
   } else {
     $('s-trees-count').innerHTML = noStreet;
-    $('s-trees-text').textContent = `${onFeeder} Trees along the feeder can still fall in high winds. ${treeHope}`;
+    $('s-trees-text').textContent = `${onFeeder} Trees along ${nr ? 'nearby streets' : 'the feeder'} can still fall in high winds. ${treeHope}`;
   }
 
   // Total exposure
   let totalText = 'Putting flood zones, trees and utility poles together, each street gets a low, moderate or high exposure. Exposure means something is possible, not that it will happen; this map never marks a road closed.';
   if (r) {
-    const ids = routeBlockIds(r);
-    const seen = new Map();
-    for (const f of state.map.querySourceFeatures('roads', { sourceLayer: 'blocks', filter: ['in', ['get', 'block_id'], ['literal', ids]] })) seen.set(f.properties.block_id, f.properties.total_level);
-    const hi = [...seen.values()].filter((l) => l === 'high').length;
-    if (seen.size && seen.size === ids.length) totalText = `${hi ? `${plural(hi, 'block')} of your route out ${hi === 1 ? 'has' : 'have'} high exposure.` : 'Your route out has no high-exposure blocks.'} ` + totalText;
+    // Levels of the blocks driven (from the shards; the first block only if the home is not at its end).
+    const lv = (legHasLength(r) ? r.levels : r.levels.slice(1)) || [];
+    const names = state.index.levels || ['low', 'moderate', 'high'];
+    const hi = lv.filter((l) => l != null && names[l] === 'high').length;
+    const out = lv.filter((l) => l == null).length;
+    totalText = `${hi ? `${plural(hi, 'block')} of your route out ${hi === 1 ? 'has' : 'have'} high exposure.` : 'Your route out has no high-exposure blocks.'} `
+      + (out ? `${plural(out, 'block')} ${out === 1 ? 'lies' : 'lie'} outside the scored area, so ${out === 1 ? 'it has' : 'they have'} no hazard data. ` : '') + totalText;
   }
   $('s-total-text').textContent = totalText;
 
@@ -1370,8 +1732,8 @@ function nearestLines() {
   const howOf = (k) => (/network|by road|along the route/i.test(state.meta?.distances?.[k] || state.meta?.nearest_distance || '') ? 'by road' : 'straight line');
   const out = [];
   const home = [a.lon, a.lat];
-  if (r && zeroRoute(r)) out.push({ icon: 'arrow', title: `${exitTo(r.exit)}: ${exitPlain(r.exit)}`, text: 'your home is right on it' });
-  else if (r) out.push({ icon: 'arrow', title: `${exitTo(r.exit)}: ${exitPlain(r.exit)}`, text: `${dist(r.length_ft)} along your route out, ${bearingWord(home, r.exit_lonlat || home)} of home` });
+  if (r && zeroRoute(r)) out.push({ icon: 'arrow', title: `${exitTo(r)}: ${exitPlain(r)}`, text: 'your home is right on it' });
+  else if (r) out.push({ icon: 'arrow', title: `${exitTo(r)}: ${exitPlain(r)}`, text: `${dist(r.length_ft)} along your route out, ${bearingWord(home, r.exit_lonlat || home)} of home` });
   const n = a.nearest || {};
   for (const g of asList(n.gas).slice(0, 3)) out.push({ icon: 'pump', title: `Gas: ${g.name}`, text: `${dist(g.dist_ft)} ${bearingWord(home, [g.lon, g.lat])} (${howOf('gas')})` });
   for (const g of asList(n.grocery)) out.push({ icon: 'basket', title: `Supermarket: ${g.name}`, text: `${dist(g.dist_ft)} ${bearingWord(home, [g.lon, g.lat])} (${howOf('grocery')})${(state.printFar || []).includes(g) ? '; off this map, the green pointer at its edge aims at it' : ''}` });
@@ -1394,11 +1756,12 @@ function fillRouteCard() {
   const area = state.areaById.get(a.area_id);
   const r = curRoute();
   $('route-address').textContent = a.label + (area ? ` · ${areaShort(area)}` : '');
+  $('route-address').title = area ? titleCase(area.properties.official || area.properties.name) : ''; // full name on hover
   $('route-summary').innerHTML = zeroRoute(r)
-    ? `Your home is right on <strong>${esc(exitPlain(r.exit))}</strong>: already at freeway access.`
+    ? `Your home is right on <strong>${esc(exitPlain(r))}</strong>: already at freeway access.`
     : r
-    ? `<strong>${dist(r.length_ft)}</strong> to <strong>${esc(exitPlain(r.exit))}</strong> <span class="muted">(${plural(routeBlockCount(r), 'block')})</span>`
-    : 'No route out is available for this address yet.';
+    ? `<strong>${dist(r.length_ft)}</strong> to <strong>${esc(exitPlain(r))}</strong> <span class="muted">(${plural(routeBlockCount(r), 'block')})</span>`
+    : esc(noRouteText(noRoute()));
   const c = r && !zeroRoute(r) && r.counts;
   $('route-watch').textContent = c ? `Watch for: ${watchItems(c).join('; ')}.` : '';
 }
@@ -1416,10 +1779,15 @@ function levelPill(level) {
 }
 const bar = (pct) => `<span class="bar" aria-hidden="true"><i style="width:${Math.max(0, Math.min(100, +pct || 0))}%"></i></span>`;
 function blockPopupHTML(p) {
-  const name = p.name ? esc(p.name) : 'Unnamed street';
+  const name = p.name ? esc(String(p.name).split(';').join(' / ')) : 'Unnamed street';
   const len = p.length_ft != null ? `${fmtInt(p.length_ft)} ft block` : '';
   const hier = p.crit_label ? `${esc(p.crit_label)} (road hierarchy ${esc(p.crit_rank)} of 5)` : '';
   const pct = (v) => (v == null ? '–' : ordinal(v));
+  const homes = +p.homes_out > 0 ? `<p class="foot">On the route out of ${plural(+p.homes_out, 'home')}.</p>` : '';
+  if (p.scored != null && +p.scored === 0) { // routing-only block outside the scored area (D159)
+    return `<div class="pop"><h3>${name}</h3><p class="muted">${[hier, len].filter(Boolean).join(' · ')}</p>
+    <div>${levelPill(null)}</div><p class="foot">Outside the scored area: used for routing only, so no flood, tree or pole numbers here.</p>${homes}</div>`;
+  }
   return `<div class="pop">
     <h3>${name}</h3>
     <p class="muted">${[hier, len].filter(Boolean).join(' · ')}</p>
@@ -1432,7 +1800,7 @@ function blockPopupHTML(p) {
         <tr><td>Utility poles</td><td class="num">${fmtNum(p.pole_exp)} /100 ft</td><td class="num">${pct(p.pole_pct)}${bar(p.pole_pct)}</td></tr>
       </tbody>
     </table>
-    ${+p.on_route === 1 ? '<p class="foot">Part of at least one home’s route out.</p>' : ''}
+    ${homes || (+p.on_route === 1 ? '<p class="foot">Part of at least one home’s route out.</p>' : '')}
     <p class="foot">Percentile: share of scored blocks with less exposure. Weights: flood 45%, trees 45%, utility poles 10%. Possible, not certain.</p>
   </div>`;
 }
@@ -1471,7 +1839,8 @@ const nullish = (v) => v == null || v === '' || /^null$/i.test(String(v).trim())
 function fillInfo() {
   const m = state.meta;
   const built = m ? [m.built_at && `Built ${fmtTimestamp(m.built_at)}`, m.scoring_extent && `Scoring extent: ${m.scoring_extent}`].filter(Boolean).join(' · ') : 'Data details not available.';
-  $('info-built').textContent = built + (state.fixture ? ' · Showing FIXTURE data (invented, for testing).' : '') + (m && m.note ? ` · ${publicText(m.note)}` : '');
+  const cut = m && m.cut ? `${state.fixture ? 'Test data' : 'Preview'}: only the homes of the ${m.cut.name} (a cut of the city build)` : state.fixture ? 'Test data' : '';
+  $('info-built').textContent = built + (cut ? ` · ${cut}.` : '') + (m && m.note ? ` · ${publicText(m.note)}` : '');
   // Old OpenStreetMap "Power poles" row (replaced by the Mapillary utility poles) is not listed when it has no date.
   const srcs = ((m && m.sources) || []).filter((s) => !(/^power poles/i.test(s.name || '') && nullish(s.date)));
   $('info-sources').innerHTML = srcs.map((s) => `<li>
@@ -1493,11 +1862,13 @@ function printMetrics() {
   const home = [a.lon, a.lat];
   const row = (k, v) => `<dt>${esc(k)}</dt><dd>${v}</dd>`;
   const out = [];
-  if (!r) out.push(row('Route out', 'not available for this address yet'));
-  else if (zeroRoute(r)) out.push(row('Route out', `none needed: your home is right on ${esc(exitPlain(r.exit))}`));
+  const why = { far: 'no drivable street within 600 ft in the map data', broken: 'it could not be followed through the map data' }[noRoute()?.none]
+    || 'the street does not connect to a freeway entry in the map data';
+  if (!r) out.push(row('Route out', esc(`none to show: ${why}`)));
+  else if (zeroRoute(r)) out.push(row('Route out', `none needed: your home is right on ${esc(exitPlain(r))}`));
   else {
     const c = r.counts || {};
-    out.push(row('Route length', `<strong>${dist(r.length_ft)}</strong> to ${esc(exitPlain(r.exit))}`));
+    out.push(row('Route length', `<strong>${dist(r.length_ft)}</strong> to ${esc(exitPlain(r))}`));
     const zones = FLOOD_ZONES.filter((z) => +(c.flood_ft || {})[z.zone] > 0);
     out.push(row('In flood zones', zones.length
       ? zones.map((z) => `<span class="nw">${swInline(z.color)}${esc(ZONE_PRINT[z.zone])} <strong>${dist(+c.flood_ft[z.zone])}</strong></span>`).join(' · ')
@@ -1512,42 +1883,18 @@ function printMetrics() {
   return out.join('');
 }
 const turnWord = (d) => (Math.abs(d) < 30 ? 'Continue onto' : Math.abs(d) <= 135 ? `Turn ${d > 0 ? 'right' : 'left'} onto` : `Make a sharp ${d > 0 ? 'right' : 'left'} onto`);
-/** Turn list for the PDF from the route's blocks in the loaded road tiles: each block is entered at the end
- *  nearest to where the route is and left at its far end; a new line where the street name changes, with
+/** Turn list for the PDF from the walked route (block shards, so it does not depend on loaded tiles): a new line where the street name changes, with
  *  left or right from the change in heading. Capped at 7 lines ("+N more turns") so the page never
  *  overflows (D128). */
 function printDirections(max = 7) {
   const a = state.selected;
   const r = curRoute();
+  if (a && !r && noRoute()) return [{ html: `${esc(noRouteText(noRoute()))} Check conditions before you leave.`, wrap: true }];
   if (!a || !r) return [];
-  if (zeroRoute(r)) return [{ html: `Your home is right on ${esc(exitPlain(r.exit))}: already at freeway access.`, wrap: true }];
-  const ids = routeBlockIds(r);
-  const blocks = new Map();
-  for (const f of state.map.querySourceFeatures('roads', { sourceLayer: 'blocks', filter: ['in', ['get', 'block_id'], ['literal', ids]] })) {
-    const g = f.geometry;
-    const e = blocks.get(f.properties.block_id) || { name: f.properties.name || '', len: +f.properties.length_ft || 0, ends: [] };
-    for (const l of g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : []) e.ends.push(l[0], l[l.length - 1]);
-    blocks.set(f.properties.block_id, e);
-  }
-  const legs = [];
-  let at = [a.lon, a.lat];
-  for (const id of ids) {
-    const e = blocks.get(id);
-    if (id === r.first_block && legHasLength(r)) {
-      const fl = r.first_leg;
-      let len = 0;
-      for (let i = 1; i < fl.length; i++) len += metres(fl[i - 1], fl[i]);
-      legs.push({ name: e ? e.name : '', from: fl[0], to: fl.at(-1), ft: len * 3.281 });
-      at = fl.at(-1);
-      continue;
-    }
-    if (!e || !e.ends.length) continue;
-    const near = e.ends.reduce((m, q) => (metres(q, at) < metres(m, at) ? q : m));
-    const far = e.ends.reduce((m, q) => (metres(q, near) > metres(m, near) ? q : m));
-    legs.push({ name: e.name, from: near, to: far, ft: e.len });
-    at = far;
-  }
-  if (!legs.length) return [{ html: `Follow the route line to ${esc(exitPlain(r.exit))} (${dist(r.length_ft)}).` }];
+  if (zeroRoute(r)) return [{ html: `Your home is right on ${esc(exitPlain(r))}: already at freeway access.`, wrap: true }];
+  // The walked legs, each already oriented in driving direction (walkRoute, D155).
+  const legs = r.legs.filter((l) => l.coords.length >= 2).map((l) => ({ name: l.name, from: l.coords[0], to: l.coords.at(-1), ft: l.ft }));
+  if (!legs.length) return [{ html: `Follow the route line to ${esc(exitPlain(r))} (${dist(r.length_ft)}).` }];
   // Same street (or an unnamed piece of it) in a row: one line.
   const groups = [];
   for (const l of legs) {
@@ -1563,7 +1910,7 @@ function printDirections(max = 7) {
     const d = ((bearing(first.from, first.to) - bearing(prev.from, prev.to) + 540) % 360) - 180;
     return { html: `${turnWord(d)} <strong>${street(g.name)}</strong>${for_}` };
   });
-  lines.push({ html: `Reach <strong>the ${esc(exitShort(r.exit))}</strong>: freeway access, ${dist(r.length_ft)} in all` });
+  lines.push({ html: `Reach <strong>the ${esc(exitShort(r))}</strong>: freeway access, ${dist(r.length_ft)} in all` });
   if (lines.length > max) {
     const keep = max - 2;
     const n = lines.length - 1 - keep;
@@ -1622,7 +1969,7 @@ function prepareExport() {
   map.setPaintProperty('poles-route', 'circle-radius', 2.4);
   map.setPaintProperty('poles-route', 'circle-stroke-width', 0.8);
   // Frame home + route + places; the padding leaves room for the house and its label on every side.
-  const box = state.selected ? nearestBbox({ print: true }) : pilotBbox();
+  const box = state.selected ? nearestBbox({ print: true }) : cityBbox();
   if (box) {
     const [w, s, e, n] = box;
     map.jumpTo({ pitch: 0, bearing: 0 });
@@ -1656,7 +2003,7 @@ function prepareExport() {
     map.jumpTo({ center: prev.center, zoom: prev.zoom, pitch: prev.pitch, bearing: prev.bearing });
   };
   const a = state.selected;
-  $('print-sub').textContent = [a ? a.label : areaShort(pilotArea()),
+  $('print-sub').textContent = [a ? a.label : 'Houston',
     'Streets colored by total exposure (possible, not certain)', state.meta?.built_at ? `Data built ${fmtTimestamp(state.meta.built_at).replace(/,?( at)? \d{1,2}:\d{2}.*$/, '')}` : ''].filter(Boolean).join(' · ');
   $('print-metrics').innerHTML = printMetrics();
   $('print-directions').innerHTML = '';
@@ -1685,11 +2032,6 @@ function toast(msg, ms = 4500) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { t.hidden = true; }, ms);
 }
-function pilotArea() {
-  const f = state.areas.features;
-  return f.find((x) => x.properties.built && x.properties.kind === 'civic_club' && PILOT_NAME.test(x.properties.name))
-    || f.find((x) => x.properties.built && x.properties.kind === 'civic_club') || f.find((x) => x.properties.built);
-}
 function setupPanelToggle() {
   const btn = $('panel-toggle');
   const panel = $('panel');
@@ -1707,12 +2049,17 @@ async function main() {
   maplibregl.addProtocol('pmtiles', protocol.tile);
 
   const [style] = await Promise.all([loadBasemapStyle(), loadData()]);
-  $('fixture-banner').hidden = !state.fixture;
+  const cut = state.meta && state.meta.cut;
+  if (cut && !state.fixture) { // preview build (build_artifact_preview.py): say what it holds
+    $('fixture-banner').innerHTML = `<strong>Preview.</strong> Only homes in the ${esc(cut.name)} are in this copy of the map.`;
+    $('fixture-banner-2').innerHTML = `<strong>Preview:</strong> ${esc(cut.name)} only.`;
+  }
+  $('fixture-banner').hidden = !state.fixture && !cut;
   fillInfo();
 
-  const pb = pilotBbox();
+  const cb = cityBbox();
   const map = new maplibregl.Map({
-    container: 'map', style, center: pb ? [(pb[0] + pb[2]) / 2, (pb[1] + pb[3]) / 2] : [-95.365, 29.81], zoom: 13.2, minZoom: 9, maxZoom: 18.5,
+    container: 'map', style, bounds: cb, fitBoundsOptions: { padding: 20 }, minZoom: 8, maxZoom: 18.5,
     maxPitch: 70, attributionControl: { compact: true },
     canvasContextAttributes: { preserveDrawingBuffer: true }, // lets the PDF export snapshot the map
   });
@@ -1725,7 +2072,7 @@ async function main() {
   map.on('resize', () => setTimeout(foldAttrib, 0));
   map.on('error', (e) => {
     const sid = e.sourceId || e.source?.id;
-    const ours = ['roads', 'poles', 'pts', 'areas', 'buildings', 'flood', 'flood-pieces', 'canopy', 'homes'].includes(sid);
+    const ours = ['roads', 'poles', 'pts', 'areas', 'flood', 'flood-pieces', 'canopy', 'homes'].includes(sid);
     (ours ? console.error : console.warn)(`[map${sid ? ':' + sid : ''}]`, e.error?.message || e.error || e);
   });
   await new Promise((res) => (map.loaded() ? res() : map.once('load', res)));
@@ -1733,7 +2080,7 @@ async function main() {
   addLayers(map);
   foldAttrib();
   map.once('idle', foldAttrib);
-  map.on('zoomend', () => { if (!state.fitting) { renderLegend(); renderStoryLegends(); } });
+  map.on('zoomend', () => { if (!state.fitting) { renderLegend(); renderStoryLegends(); pickHint(); } });
   map.on('moveend', () => { if (state.ptsArgs && !state.exporting && !state.fitting && state.phase !== 'landing') setPoints(state.ptsArgs); });
 
   // Wire UI
@@ -1742,7 +2089,7 @@ async function main() {
   setupPanelToggle();
   setupStoryObserver();
   document.querySelectorAll('input[name=mode]').forEach((r) => r.addEventListener('change', () => setMode(r.value)));
-  $('browse-btn').addEventListener('click', () => { state.selected = null; setRoute(null); fillRouteCard(); setUrl((p) => p.delete('addr')); enterFree(); });
+  $('browse-btn').addEventListener('click', () => { state.selToken++; state.selected = null; state.routeInfo = null; setRoute(null); fillRouteCard(); setUrl((p) => { p.delete('addr'); p.delete('zip'); }); enterFree(); });
   $('explore-btn').addEventListener('click', enterFree);
   $('skip-btn').addEventListener('click', enterFree);
   $('restart-btn').addEventListener('click', enterLanding);
@@ -1757,8 +2104,21 @@ async function main() {
     if (state.phase === 'landing' || state.phase === 'loading') return;
     if (state.phase === 'free' && layerShown('homes')) {
       const home = map.queryRenderedFeatures(hitBox(e.point, COARSE_POINTER ? 12 : 6), { layers: ['homes'] })[0];
-      const a = home && state.addresses.find((x) => x.id === home.properties.id);
-      if (a) { popup.remove(); chooseHomeFree(a); return; }
+      if (home) {
+        popup.remove();
+        homeById(`${home.properties.c}/${home.properties.k}`).then((a) => { if (a) chooseHomeFree(a); })
+          .catch((err) => { console.warn('[homes]', err); toast('That home could not be loaded. Check your connection and try again.'); });
+        return;
+      }
+    }
+    // Free map below zoom 15: homes are not drawn yet, so a click zooms in there (below zoom 13 always,
+    // from 13 unless it is right on a street, which opens the street's popup) (D156).
+    const z = map.getZoom();
+    if (state.phase === 'free' && z < 15 && (z < 13 || !map.queryRenderedFeatures(hitBox(e.point, 4), { layers: ['roads-hit'] }).length)) {
+      popup.remove();
+      const pd = padding(); // land the spot in the part of the map the panel does not cover
+      map.easeTo({ center: e.lngLat, zoom: z < 10 ? z + 2.5 : 15.5, offset: [(pd.left - pd.right) / 2, (pd.top - pd.bottom) / 2], duration: REDUCED_MOTION ? 0 : 600 });
+      return;
     }
     const poleLayers = ['poles-route', 'poles-all'].filter(layerShown);
     const pole = poleLayers.length && map.queryRenderedFeatures(hitBox(e.point, 5), { layers: poleLayers })[0];
@@ -1777,14 +2137,20 @@ async function main() {
 
   // Initial phase from the URL: ?addr=<id>, ?view=free; else the landing page.
   const view = params.get('view');
-  const addr = params.get('addr') && state.addresses.find((x) => x.id === params.get('addr'));
-  if (addr) selectAddress(addr);
+  // Search index and area names load right after first paint (they are not needed to draw the map).
+  const warm = Promise.all([loadSearch(), loadAreas()]).catch((e) => { console.warn('[data]', e); toast('Address search is not available right now.', 6000); });
+  let addr = null;
+  if (params.get('addr')) {
+    await warm;
+    addr = await homeByLabel(params.get('addr'), params.get('zip')).catch(() => null);
+    if (addr && !(await selectAddress(addr))) addr = null;
+    if (!addr) toast('That address was not found in the map data.', 6000);
+  }
   if (view === 'free') enterFree();
   else if (addr) startStory();
   else { setPhase('landing'); setRoadPaint('quiet'); setTimeout(() => $('search').focus(), 50); }
 
   if (!state.have.basemap) toast('Basemap unavailable: showing streets on a plain background.', 6000);
-  if (!state.addresses.length) toast('Address list not available yet.', 6000);
   document.body.dataset.ready = '1';
 }
 

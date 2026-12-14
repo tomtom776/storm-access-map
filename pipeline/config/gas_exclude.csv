@@ -1,7 +1,10 @@
-pattern,reason
-charg(e|ing)\b,EV charger (no fuel)
-\bbank\b,street-intersection or bank name
-washateria,laundromat
-petroleum|\boil\b|\binc\b|distribut|partners|\bservices\b,fuel company office or depot
-\bterminal\b|chemicals|\blng\b|biodiesel|clean energy|mxenergy|aramco,terminal / industrial / CNG
-firestone|cat scale|bitcoin|^atm$,not a fuel station
+pattern,reason,scope
+charg(e|ing)\b,EV charger (no fuel),all
+\bbank\b,street-intersection or bank name,all
+washateria,laundromat,all
+petroleum|\boil\b|\binc\b|distribut|partners|\bservices\b,fuel company office or depot,all
+\bterminal\b|chemicals|\blng\b|biodiesel|clean energy|mxenergy|aramco,terminal / industrial / CNG,all
+firestone|cat scale|bitcoin|^atm$,not a fuel station,all
+refiner|\bdocks?\b|\bomcc\b|\bcdcc\b|oilfield|\bresources\b|\benergy\b|operating|ferrellgas|propane|\bcng\b|biofuel|additech,"refinery, oil/energy company, propane or CNG supplier (D190)",unbranded
+hydraulic|instrument|\bcontrols\b|construction|equipment|rental|hewlett|tiger trac|\bsupply\b|trading|international|\bgroup\b|industries|business|\bltd\b,industrial or office business (D190),unbranded
+garage door|carpet|motorworks|transmission|\blube\b|car wash|trucks service|hobby|\bbbq\b|taqueria|bread &|curbside|\bmoney\b|\batm\b|coinsource|evgo,"other business: repair, car wash, restaurant, shop, ATM, EV charging (D190)",unbranded
