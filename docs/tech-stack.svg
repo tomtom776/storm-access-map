@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 600" font-family="Helvetica, Arial, sans-serif" fill="#222">
+  <title>Houston Post-Storm Route Planner: technology stack</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#555"/>
+    </marker>
+    <style>
+      .grp { fill: none; stroke: #888; stroke-width: 1.5; stroke-dasharray: 6 5; }
+      .box { fill: #fff; stroke: #333; stroke-width: 1.5; }
+      .soft { fill: #f4f4f4; stroke: #333; stroke-width: 1.5; }
+      .h { font-size: 15px; font-weight: 700; letter-spacing: 1.5px; fill: #555; }
+      .t { font-size: 14px; font-weight: 700; }
+      .s { font-size: 12px; fill: #555; }
+      .ln { stroke: #555; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+      .dl { stroke: #555; stroke-width: 1.5; fill: none; stroke-dasharray: 4 4; marker-end: url(#a); }
+    </style>
+  </defs>
+  <rect width="1240" height="600" fill="#fff"/>
+  <text x="30" y="40" font-size="20" font-weight="700">Houston Post-Storm Route Planner — technology stack</text>
+  <text x="30" y="62" class="s">A one-time data snapshot, built offline and served as static files. No app server, no API keys.</text>
+
+  <!-- 1 Sources -->
+  <rect class="grp" x="20" y="90" width="250" height="490" rx="10"/>
+  <text class="h" x="36" y="116">1  DATA SOURCES</text>
+  <rect class="box" x="36" y="132" width="218" height="72" rx="6"/>
+  <text class="t" x="48" y="156">Overture Maps</text>
+  <text class="s" x="48" y="175">roads, addresses, places</text>
+  <text class="s" x="48" y="192">GeoParquet on AWS S3</text>
+  <rect class="box" x="36" y="216" width="218" height="72" rx="6"/>
+  <text class="t" x="48" y="240">HCFCD MAAPNext</text>
+  <text class="s" x="48" y="259">flood hazard zones</text>
+  <text class="s" x="48" y="276">ArcGIS image tile service</text>
+  <rect class="box" x="36" y="300" width="218" height="72" rx="6"/>
+  <text class="t" x="48" y="324">Meta / WRI canopy</text>
+  <text class="s" x="48" y="343">tree height raster</text>
+  <text class="s" x="48" y="360">GeoTIFF tiles on AWS S3</text>
+  <rect class="box" x="36" y="384" width="218" height="72" rx="6"/>
+  <text class="t" x="48" y="408">Mapillary</text>
+  <text class="s" x="48" y="427">utility pole detections</text>
+  <text class="s" x="48" y="444">pulled once → datasets/*.parquet</text>
+  <rect class="box" x="36" y="468" width="218" height="72" rx="6"/>
+  <text class="t" x="48" y="492">City of Houston GIS</text>
+  <text class="s" x="48" y="511">civic clubs, super neighborhoods</text>
+  <text class="s" x="48" y="528">ArcGIS feature services</text>
+
+  <!-- 2 Pipeline -->
+  <rect class="grp" x="300" y="90" width="300" height="490" rx="10"/>
+  <text class="h" x="316" y="116">2  DATA PIPELINE</text>
+  <text class="s" x="316" y="136">Python · uv · DuckDB (spatial, httpfs)</text>
+  <rect class="box" x="316" y="152" width="268" height="88" rx="6"/>
+  <text class="t" x="328" y="176">Bronze</text>
+  <text class="s" x="328" y="196">raw downloads, cached as</text>
+  <text class="s" x="328" y="213">GeoParquet (data/bronze, local)</text>
+  <rect class="box" x="316" y="276" width="268" height="104" rx="6"/>
+  <text class="t" x="328" y="300">Silver</text>
+  <text class="s" x="328" y="320">DuckDB SQL: street blocks,</text>
+  <text class="s" x="328" y="337">flood / tree / pole scoring,</text>
+  <text class="s" x="328" y="354">one shortest-path pass → "next</text>
+  <text class="s" x="328" y="371">block to the freeway" per block</text>
+  <rect class="box" x="316" y="416" width="268" height="104" rx="6"/>
+  <text class="t" x="328" y="440">Gold</text>
+  <text class="s" x="328" y="460">tippecanoe → PMTiles (roads,</text>
+  <text class="s" x="328" y="477">flood, poles, homes, canopy)</text>
+  <text class="s" x="328" y="494">+ JSON shards (block graph,</text>
+  <text class="s" x="328" y="511">homes, search index) · web/data</text>
+  <path class="ln" d="M450 240 V274"/>
+  <path class="ln" d="M450 380 V414"/>
+  <text class="s" x="316" y="552">run: bash pipeline/run.sh</text>
+
+  <!-- 3 Hosting -->
+  <rect class="grp" x="630" y="90" width="250" height="490" rx="10"/>
+  <text class="h" x="646" y="116">3  HOSTING</text>
+  <rect class="box" x="646" y="152" width="218" height="104" rx="6"/>
+  <text class="t" x="658" y="176">GitHub · main</text>
+  <text class="s" x="658" y="196">code and docs only</text>
+  <text class="s" x="658" y="213">(pipeline/, web/, docs/)</text>
+  <text class="s" x="658" y="230">no data tiers committed</text>
+  <rect class="soft" x="646" y="300" width="218" height="140" rx="6"/>
+  <text class="t" x="658" y="324">GitHub Pages · gh-pages</text>
+  <text class="s" x="658" y="344">static site: HTML, JS, CSS</text>
+  <text class="s" x="658" y="361">+ gold data (~270 MB)</text>
+  <text class="s" x="658" y="378">one fresh commit per publish</text>
+  <text class="s" x="658" y="395">files fetched on demand</text>
+  <text class="s" x="658" y="412">(HTTP range requests)</text>
+  <text class="s" x="646" y="476">publish: web/build_site.sh</text>
+  <text class="s" x="646" y="493">then web/publish_pages.sh</text>
+
+  <!-- 4 Browser -->
+  <rect class="grp" x="910" y="90" width="310" height="490" rx="10"/>
+  <text class="h" x="926" y="116">4  BROWSER (the app)</text>
+  <rect class="box" x="926" y="132" width="278" height="88" rx="6"/>
+  <text class="t" x="938" y="156">App: plain JavaScript</text>
+  <text class="s" x="938" y="176">index.html · app.js · style.css</text>
+  <text class="s" x="938" y="193">search, scroll story, route walk</text>
+  <text class="s" x="938" y="210">(no build step, no framework)</text>
+  <rect class="box" x="926" y="232" width="278" height="72" rx="6"/>
+  <text class="t" x="938" y="256">MapLibre GL JS + PMTiles.js</text>
+  <text class="s" x="938" y="275">vector/raster map, 3D tilt and</text>
+  <text class="s" x="938" y="292">buildings (vendored, no CDN)</text>
+  <rect class="box" x="926" y="316" width="278" height="72" rx="6"/>
+  <text class="t" x="938" y="340">Self-hosted fonts</text>
+  <text class="s" x="938" y="359">Fraunces, Work Sans (woff2)</text>
+  <text class="s" x="938" y="376">+ map label glyphs (PBF)</text>
+  <rect class="box" x="926" y="400" width="278" height="72" rx="6"/>
+  <text class="t" x="938" y="424">Print CSS → PDF</text>
+  <text class="s" x="938" y="443">one-page field map from the</text>
+  <text class="s" x="938" y="460">browser's own print dialog</text>
+  <rect class="soft" x="926" y="496" width="278" height="64" rx="6" stroke-dasharray="5 4"/>
+  <text class="t" x="938" y="520">OpenFreeMap (external)</text>
+  <text class="s" x="938" y="539">basemap tiles + 3D building heights</text>
+
+  <!-- flows -->
+  <path class="ln" d="M254 168 C 285 168, 285 196, 314 196"/>
+  <path class="ln" d="M254 252 C 285 252, 285 200, 314 200"/>
+  <path class="ln" d="M254 336 C 290 336, 290 206, 314 206"/>
+  <path class="ln" d="M254 420 C 294 420, 294 212, 314 212"/>
+  <path class="ln" d="M254 504 C 298 504, 298 218, 314 218"/>
+  <path class="ln" d="M584 468 C 615 468, 615 370, 644 370"/>
+  <text class="s" x="590" y="500">gold</text>
+  <path class="ln" d="M864 370 C 895 370, 895 176, 924 176"/>
+  <path class="dl" d="M1204 528 H1214 V268 H1208"/>
+</svg>

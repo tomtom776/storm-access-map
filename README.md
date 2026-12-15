@@ -16,6 +16,8 @@ Created by [Thomas Quintero](https://www.thomasrquintero.com) as a GIS capstone.
 
 ## How it works
 
+![Technology stack: data sources, the Python/DuckDB pipeline, GitHub Pages hosting and the MapLibre app in the browser](docs/tech-stack.svg)
+
 1. **Roads, addresses and places** come from Overture Maps. Every street is cut into blocks between
    intersections.
 2. **Each block is scored** for flood (HCFCD MAAPNext flood hazard zones), falling trees (Meta/WRI
